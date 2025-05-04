@@ -1,0 +1,22 @@
+/* styles/About.css */
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--main-bg-color-4);
+  text-align: center;
+  position: relative;
+  padding: 156px;
+}
+
+.contact .heading {
+  color: var(--text-color-white);
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1024px;
+  gap: 24px;
+}

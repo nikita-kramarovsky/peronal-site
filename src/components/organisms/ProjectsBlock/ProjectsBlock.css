@@ -1,0 +1,23 @@
+/* styles/About.css */
+.projects {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--main-bg-color-3);
+  text-align: center;
+  position: relative;
+  padding: 156px;
+}
+
+
+.projects .heading {
+  color: var(--text-color-3);
+}
+
+.projects-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1024px;
+  gap: 24px;
+}

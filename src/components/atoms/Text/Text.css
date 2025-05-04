@@ -1,0 +1,16 @@
+.text {
+  color: var(--text-color-2);
+  font-family: 'Inter', sans-serif;
+}
+
+.text.small {
+  font-size: var(--font-size-small);
+}
+
+.text.medium {
+  font-size: var(--font-size-medium);
+}
+
+.text.large {
+  font-size: var(--font-size-large);
+}

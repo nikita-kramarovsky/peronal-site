@@ -1,0 +1,28 @@
+.button {
+  padding: 16px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button.primary {
+  background-color: var(--action-button-bg-color-1);
+  color: var(--action-button-color-1);
+}
+
+.button.primary:hover {
+  background-color: #e0a23b; /* darker on hover (adjust if you want) */
+}
+
+.button.secondary {
+  background-color: transparent;
+  color: var(--action-button-bg-color-1);
+  border: 2px solid var(--action-button-bg-color-1);
+}
+
+.button.secondary:hover {
+  background-color: var(--action-button-bg-color-1);
+  color: var(--action-button-color-1);
+}

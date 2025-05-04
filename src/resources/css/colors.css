@@ -1,0 +1,17 @@
+:root {
+    --top-nav-bg-color: #EFB04D;
+    --bottom-footer-bg-color: #434343;
+    --main-bg-color-1: #F7DDAD;
+    --main-bg-color-2: #FCF2DE;
+    --main-bg-color-3: #F3EBDE;
+    --main-bg-color-4: #85AF9F;
+
+    --text-color-1: #524939;
+    --text-color-2: #535049;
+    --text-color-3: #504E49;
+    --text-color-4: #212121;
+    --text-color-white: #ffffff;
+
+    --action-button-bg-color-1: #EFB04D;
+    --action-button-color-1: #4F3A19;
+}

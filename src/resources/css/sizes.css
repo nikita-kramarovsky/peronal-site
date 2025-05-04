@@ -1,0 +1,17 @@
+:root {
+  --top-nav-height: 80px;
+
+  --font-size-nav-link: 24px;
+
+  /* Font Sizes (fixed to match your mockup) */
+  --font-size-small: 16px;          /* tiny supporting text */
+  --font-size-medium: 18px;         /* normal paragraph text */
+  --font-size-large: 24px;          /* hero subtitle */
+  
+  --font-size-h1: 64px;             /* main landing hero heading */
+  --font-size-h2: 40px;             /* section titles: About, Projects */
+  --font-size-h3: 32px;             /* sub-subheadings if any */
+  --font-size-h4: 24px;             /* not heavily used, matches hero subtitle */
+  --font-size-h5: 18px;             /* nav links, small headings */
+  --font-size-h6: 16px;             /* fallback small text */
+}

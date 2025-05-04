@@ -1,0 +1,59 @@
+/* styles/About.css */
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--main-bg-color-2);
+  text-align: center;
+  position: relative;
+  padding: 156px;
+}
+
+.about .heading {
+  color: var(--text-color-2);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1024px;
+  gap: 24px;
+}
+
+.about-sections-container {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  width: 100%;
+}
+
+.about-section {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  gap: 24px;
+}
+
+.about-skills-section {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: fit-content;
+  gap: 24px;
+}
+
+.about-skill-groups-container {
+  /* display: grid;
+  grid-template-columns: repeat(2, 1fr); */
+
+  column-count: 2;
+  column-gap: 24px;
+  /* gap: 24px; */
+}
+
+.about-skill-groups-container * {
+  break-inside: avoid;
+  margin-bottom: 10px;
+}

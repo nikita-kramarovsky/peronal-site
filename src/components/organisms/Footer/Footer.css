@@ -1,0 +1,14 @@
+.footer {
+  background-color: var(--bottom-footer-bg-color);
+  padding: 0 32px;
+  height: 320px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-left,
+.footer-right {
+  display: flex;
+  align-items: center;
+}
