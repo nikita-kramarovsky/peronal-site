@@ -1,4 +1,6 @@
+import { Button } from "../../atoms/Button";
 import { Heading } from "../../atoms/Heading";
+import { Link } from "../../atoms/Link";
 import MouseScrollAnimation from "../../atoms/MouseScrollAnimation";
 import { Text } from "../../atoms/Text";
 import avatarUrl from '../../../assets/Avatar.svg';
@@ -14,8 +16,26 @@ export const HeroBlock = () => {
             Hey, I'm Nikita Kramarovsky
           </Heading>
           <Text size="large" className="hero-subtitle">
-            description goes here
+            An Engineering Leader building high-impact Web and Mobile products
           </Text>
+          <div className="hero-buttons">
+            <Link href="/resume.pdf" target="_blank" className="hero-button-link">
+              <Button 
+                variant="primary" 
+                size="medium"
+              >
+                Download Resume
+              </Button>
+            </Link>
+            <Link href="#projects" className="hero-button-link">
+              <Button 
+                variant="secondary" 
+                size="medium"
+              >
+                View Projects
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
       <MouseScrollAnimation />

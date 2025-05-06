@@ -1,7 +1,12 @@
 .icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: inherit;
-  }
-  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.icon-image {
+  width: 24px;
+  height: 24px;
+  display: block;
+}

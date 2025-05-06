@@ -1,0 +1,1 @@
+export { TechnicalSkillsBlock } from './TechnicalSkillsBlock';

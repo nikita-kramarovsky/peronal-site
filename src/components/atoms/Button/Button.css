@@ -1,19 +1,38 @@
 .button {
-  padding: 16px 24px;
-  border: none;
   border-radius: 10px;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
 }
 
+/* Size Variants */
+.button.small {
+  padding: 8px 16px;
+  font-size: var(--font-size-small);
+}
+
+.button.medium {
+  padding: 12px 20px;
+  font-size: var(--font-size-medium);
+}
+
+.button.large {
+  padding: 16px 24px;
+  font-size: var(--font-size-large);
+}
+
+/* Style Variants */
 .button.primary {
   background-color: var(--action-button-bg-color-1);
   color: var(--action-button-color-1);
+  border: none;
 }
 
 .button.primary:hover {
-  background-color: #e0a23b; /* darker on hover (adjust if you want) */
+  background-color: #e0a23b; /* darker on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .button.secondary {
@@ -25,4 +44,14 @@
 .button.secondary:hover {
   background-color: var(--action-button-bg-color-1);
   color: var(--action-button-color-1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Disabled State */
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
 }

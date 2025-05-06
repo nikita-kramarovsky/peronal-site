@@ -1,17 +1,18 @@
-import { JSX } from 'react';
 import './Icon.css';
 
 type IconProps = {
-  name: 'github' | 'linkedin';
+  name: string;
+  className?: string;
 };
 
-const icons: Record<string, JSX.Element> = {
-  github: <svg width="24" height="24" fill="currentColor"><path d="..."/></svg>,
-  linkedin: <svg width="24" height="24" fill="currentColor"><path d="..."/></svg>,
+export const Icon = ({ name, className = '' }: IconProps) => {
+  return (
+    <span className={`icon ${className}`}>
+      <img 
+        src={`/icons/${name}.svg`} 
+        alt={`${name} icon`} 
+        className="icon-image"
+      />
+    </span>
+  );
 };
-
-const Icon = ({ name }: IconProps) => {
-  return <span className="icon">{icons[name]}</span>;
-};
-
-export default Icon;

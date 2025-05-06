@@ -1,0 +1,44 @@
+.technical-skills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--main-bg-color-3);
+  text-align: center;
+  position: relative;
+  padding: 64px 156px;
+}
+
+.technical-skills-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1024px;
+  gap: 40px;
+}
+
+.technical-skills-intro {
+  text-align: center;
+  line-height: 1.6;
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 768px) {
+  .technical-skills {
+    padding: 48px 24px;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .technical-skills-intro {
+    max-width: 100%;
+  }
+}

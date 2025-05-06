@@ -13,14 +13,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 32px;
 }
 
 .hero-title-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
 }
 
 .hero-title {
@@ -34,4 +34,27 @@
   font-size: var(--font-size-large);
   color: var(--text-color-2);
   margin: 0;
+  margin-bottom: 8px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.hero-button-link {
+  text-decoration: none;
+}
+
+.hero-button-link:hover {
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
 }

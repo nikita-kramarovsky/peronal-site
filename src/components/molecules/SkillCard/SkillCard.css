@@ -1,0 +1,30 @@
+.skill-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.skill-card-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--action-button-bg-color-1);
+}
+
+.skill-card-title {
+  margin: 0;
+  color: var(--text-color-1);
+}
+
+.skill-card-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

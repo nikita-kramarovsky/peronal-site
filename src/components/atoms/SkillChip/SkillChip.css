@@ -1,0 +1,10 @@
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background-color: var(--action-button-bg-color-1);
+  color: var(--action-button-color-1);
+  border-radius: 16px;
+  font-size: var(--font-size-small);
+  font-weight: 500;
+}
