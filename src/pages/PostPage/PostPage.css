@@ -1,0 +1,51 @@
+.post-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--main-bg-color-3);
+  flex-grow: 1;
+}
+
+.post-content {
+  text-align: left;
+  padding: 48px 64px;
+  display: flex;
+  justify-content: center;
+}
+
+.post-content__body {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.post-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-color-1);
+}
+
+.post-content p, .post-content ul, .post-content ol {
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-color-2);
+}
+
+.post-not-found {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  font-size: 1.5rem;
+  color: var(--text-color-3);
+  width: 100%;
+  padding: 48px;
+  background-color: var(--main-bg-color-3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .post-layout {
+    flex-direction: column;
+    min-height: auto;
+  }
+}

@@ -11,9 +11,7 @@ const MainLayout = (props: PropsWithChildren) => {
         </header>
         <main>
           {props.children}
-          <footer>
-            <Footer />
-          </footer>
+          <Footer />
         </main>
       </div>
     )

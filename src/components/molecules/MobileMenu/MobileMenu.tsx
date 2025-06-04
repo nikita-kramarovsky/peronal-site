@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { Link } from '../../atoms/Link';
+import { useActiveSection } from '../../../hooks/useActiveSection';
+import './MobileMenu.css';
+
+type MobileMenuProps = {
+  links: Array<{
+    href: string;
+    label: string;
+    sectionId?: string;
+  }>;
+};
+
+export const MobileMenu = ({ links }: MobileMenuProps) => {
+  const sectionIds = links
+    .filter(link => link.sectionId)
+    .map(link => link.sectionId!);
+  
+  const activeSection = useActiveSection(sectionIds);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="mobile-menu">
+      <button 
+        className={`mobile-menu-toggle ${isOpen ? 'open' : ''}`} 
+        onClick={toggleMenu}
+        aria-label="Toggle menu"
+      >
+        <span className="mobile-menu-bar"></span>
+        <span className="mobile-menu-bar"></span>
+        <span className="mobile-menu-bar"></span>
+      </button>
+      
+      <div className={`mobile-menu-panel ${isOpen ? 'open' : ''}`}>
+        <ul className="mobile-menu-links">
+          {links.map((link, index) => (
+            <li key={index} className="mobile-menu-link-item">
+              <Link 
+                href={link.href} 
+                className={`mobile-menu-link ${link.sectionId === activeSection ? 'active' : ''}`}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      {isOpen && <div className="mobile-menu-backdrop" onClick={closeMenu}></div>}
+    </div>
+  );
+};

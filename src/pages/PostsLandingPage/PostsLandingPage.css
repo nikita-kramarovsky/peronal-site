@@ -1,0 +1,41 @@
+.posts-landing-wrapper {
+  background-color: var(--main-bg-color-3);
+  width: 100%;
+  flex-grow: 1;
+}
+
+.posts-landing {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 2rem;
+  padding-bottom: 4rem;
+}
+
+.posts-landing__title {
+  margin-bottom: 0;
+  color: var(--color-text-primary);
+}
+
+.posts-landing__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .posts-landing {
+    padding: 1rem;
+  }
+  
+  .posts-landing__header {
+    margin-bottom: 2rem;
+  }
+  
+  .posts-landing__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

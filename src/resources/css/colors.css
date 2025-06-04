@@ -11,7 +11,15 @@
     --text-color-3: #504E49;
     --text-color-4: #212121;
     --text-color-white: #ffffff;
+    --text-color-white-80: rgba(255, 255, 255, 0.8);
+    --text-color-white-70: rgba(255, 255, 255, 0.7);
 
     --action-button-bg-color-1: #EFB04D;
     --action-button-color-1: #4F3A19;
+    
+    /* Border and shadow colors */
+    --color-border-light: rgba(255, 255, 255, 0.1);
+    --color-shadow-light: rgba(0, 0, 0, 0.1);
+    --color-shadow-medium: rgba(0, 0, 0, 0.15);
+    --color-overlay-dark: rgba(0, 0, 0, 0.5);
 }

@@ -5,6 +5,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px var(--color-shadow-light);
 }
 
 .navbar-left,
@@ -20,7 +24,7 @@
   color: var(--action-button-color-1);
 }
 
-.navbar-logo .navbar-link:hover {
+.navbar-logo:hover {
   text-decoration: none;
 }
 
@@ -34,7 +38,7 @@
 }
 
 .navbar-link-item {
-  /* still optional */
+  position: relative;
 }
 
 .navbar-link {
@@ -47,4 +51,16 @@
 
 .navbar-link:hover {
   color: var(--text-color-3);
+}
+
+.navbar-link.active {
+  color: var(--action-button-color-1);
+  font-weight: 600;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
 }

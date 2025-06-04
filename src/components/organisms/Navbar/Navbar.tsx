@@ -1,36 +1,50 @@
 import { Link } from '../../atoms/Link';
+import { MobileMenu } from '../../molecules/MobileMenu';
+import { useActiveSection } from '../../../hooks/useActiveSection';
 import './Navbar.css';
 
-export const Navbar = () => (
-  <nav className="navbar">
-    <div className="navbar-left">
-      <Link href="/" className="navbar-logo">
-        It's Compilicated
-      </Link>
-    </div>
-    <div className="navbar-right">
-      <ul className="navbar-links">
-        <li className="navbar-link-item">
-          <Link href="/#about" className="navbar-link">
-            About
-          </Link>
-        </li>
-        <li className="navbar-link-item">
-          <Link href="/#projects" className="navbar-link">
-            Projects
-          </Link>
-        </li>
-        <li className="navbar-link-item">
-          <Link href="/#contact" className="navbar-link">
-            Contact
-          </Link>
-        </li>
-        <li className="navbar-link-item">
-          <Link href="/blog" className="navbar-link">
-            Blog
-          </Link>
-        </li>
-      </ul>
-    </div>
-  </nav>
-);
+// Define navigation links to use in both desktop and mobile
+const navLinks = [
+  { href: '/#about', label: 'About', sectionId: 'about' },
+  { href: '/#skills', label: 'Skills', sectionId: 'skills' },
+  { href: '/#projects', label: 'Projects', sectionId: 'projects' },
+  { href: '/#contact', label: 'Contact', sectionId: 'contact' },
+  { href: '/posts', label: 'Blog' }
+];
+
+// Extract section IDs for the active section hook
+const sectionIds = navLinks
+  .filter(link => link.sectionId)
+  .map(link => link.sectionId!);
+
+export const Navbar = () => {
+  const activeSection = useActiveSection(sectionIds);
+  
+  return (
+    <nav className="navbar">
+      <div className="navbar-left">
+        <Link href="/" className="navbar-logo">
+          It's Compilicated
+        </Link>
+      </div>
+      <div className="navbar-right">
+        {/* Desktop navigation */}
+        <ul className="navbar-links">
+          {navLinks.map((link, index) => (
+            <li key={index} className="navbar-link-item">
+              <Link 
+                href={link.href} 
+                className={`navbar-link ${link.sectionId === activeSection ? 'active' : ''}`}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        
+        {/* Mobile navigation */}
+        <MobileMenu links={navLinks} />
+      </div>
+    </nav>
+  );
+};

@@ -1,4 +1,3 @@
-import { Heading } from "../../atoms/Heading";
 import { Text } from "../../atoms/Text";
 import { HeadingWithUnderline } from "../../molecules/HeadingWithUnderline";
 import { ProjectCard } from "../../molecules/ProjectCard";
