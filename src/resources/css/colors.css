@@ -1,21 +1,89 @@
 :root {
-    --top-nav-bg-color: #EFB04D;
-    --bottom-footer-bg-color: #434343;
-    --main-bg-color-1: #F7DDAD;
-    --main-bg-color-2: #FCF2DE;
-    --main-bg-color-3: #F3EBDE;
-    --main-bg-color-4: #85AF9F;
+    /* Amber Orange color ramp */
+    --amber-orange-50: #fff8e1;
+    --amber-orange-100: #ffecb3;
+    --amber-orange-200: #ffe082;
+    --amber-orange-300: #ffd54f;
+    --amber-orange-400: #ffca28;
+    --amber-orange-500: #ffc107;
+    --amber-orange-600: #ffb300;
+    --amber-orange-700: #ffa000;
+    --amber-orange-800: #ff8f00;
+    --amber-orange-900: #ff6f00;
 
-    --text-color-1: #524939;
-    --text-color-2: #535049;
-    --text-color-3: #504E49;
-    --text-color-4: #212121;
+    /* Red Orange color ramp */
+    --red-orange-50: #ffe8e6;
+    --red-orange-100: #ffc9b9;
+    --red-orange-200: #ffa58b;
+    --red-orange-300: #ff7f5c;
+    --red-orange-400: #ff5d37;
+    --red-orange-500: #ff340d;
+    --red-orange-600: #ff2c07;
+    --red-orange-700: #ff2200;
+    --red-orange-800: #f11300;
+    --red-orange-900: #da0000;
+
+    /* Pastel Orange color ramp */
+    --pastel-orange-50: #FFFBF5;
+    --pastel-orange-100: #FFFAE9;
+    --pastel-orange-200: #FFF4D2;
+    --pastel-orange-300: #FFEFC7;
+    --pastel-orange-400: #FFE9BC;
+    --pastel-orange-500: #F7DDAD;
+    --pastel-orange-600: #E0C99E;
+    --pastel-orange-700: #C8B490;
+    --pastel-orange-800: #B09F81;
+    --pastel-orange-900: #988A72;
+
+    --background-default: var(--pastel-orange-100);
+    --background-paper: #ffffff;
+    --background-alt1: var(--pastel-orange-200);
+    --background-alt2: var(--pastel-orange-100);
+    --background-accent: var(--pastel-orange-500);
+
+    --primary-color: var(--amber-orange-700);
+    --primary-color-light: var(--amber-orange-400);
+    --primary-color-dark: var(--amber-orange-900);
+
+    --secondary-color: var(--red-orange-400);
+    --secondary-color-light: var(--red-orange-100);
+    --secondary-color-dark: var(--red-orange-700);
+
+    --primary-text-color: rgba(0, 0, 0, 0.87);
+
+    --bottom-footer-bg-color: #434343;
+    --background-color-1: var(--background-accent);
+    --background-color-2: var(--background-alt2);
+    --background-color-3: var(--background-alt1);
+    --background-color-4: #85AF9F;
+
+    --text-primary: rgba(0, 0, 0, 0.87);   /* 87% opacity black for primary text */
+    --text-secondary: rgba(0, 0, 0, 0.6);  /* 60% opacity black for secondary text, hints, captions */
+    --text-disabled: rgba(0, 0, 0, 0.38); /* 38% opacity black for disabled elements or very subtle hints */
+
+    --text-primary-dark: #ffffff;   /* Pure white, provides excellent contrast on your darker oranges */
+    --text-secondary-dark: rgba(255, 255, 255, 0.7); /* 70% opacity white for secondary text on dark */
+    --text-disabled-dark: rgba(255, 255, 255, 0.5);  /* 50% opacity white for disabled on dark */
+
     --text-color-white: #ffffff;
     --text-color-white-80: rgba(255, 255, 255, 0.8);
     --text-color-white-70: rgba(255, 255, 255, 0.7);
-
-    --action-button-bg-color-1: #EFB04D;
-    --action-button-color-1: #4F3A19;
+    
+    /* Structural colors */
+    --color-white: #ffffff;
+    --color-transparent: transparent;
+    --color-black: #000000;
+    --color-gray: #666666;
+    
+    /* Syntax highlighting colors */
+    --syntax-comment: #708090;
+    --syntax-punctuation: #999999;
+    --syntax-property: #905;
+    --syntax-string: #690;
+    --syntax-operator: #9a6e3a;
+    --syntax-keyword: #07a;
+    --syntax-function: #dd4a68;
+    --syntax-regex: #e90;
     
     /* Border and shadow colors */
     --color-border-light: rgba(255, 255, 255, 0.1);

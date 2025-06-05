@@ -1,12 +1,12 @@
 .link {
-  color: var(--action-button-bg-color-1);
+  color: var(--primary-color);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
 }
   
 .link:hover {
-  color: var(--text-color-4); /* darker text color for hover */
+  color: var(--text-primary); /* darker text color for hover */
   text-decoration: underline;
 }
   

@@ -10,13 +10,13 @@
 .mdx-title {
   margin-bottom: 0.5rem !important;
   font-size: 2.8rem !important;
-  color: var(--text-color-1) !important;
+  color: var(--text-primary) !important;
   font-weight: 800 !important;
   letter-spacing: -0.5px !important;
 }
 
 .mdx-date {
-  color: var(--text-color-3) !important;
+  color: var(--text-primary) !important;
   font-style: italic;
 }
 
@@ -33,7 +33,7 @@
 .mdx-body h6 {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  color: var(--text-color-1);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -43,7 +43,7 @@
 
 .mdx-body h2 {
   font-size: 2rem;
-  border-bottom: 2px solid var(--main-bg-color-1);
+  border-bottom: 2px solid var(--background-color-1);
   padding-bottom: 0.3em;
 }
 
@@ -53,13 +53,13 @@
 
 .mdx-body p {
   margin-bottom: 1.5rem;
-  color: var(--text-color-2);
+  color: var(--text-primary);
   font-size: 1.1rem;
 }
 
 .mdx-body strong {
   font-weight: 600;
-  color: var(--text-color-1);
+  color: var(--text-primary);
 }
 
 .mdx-body em {
@@ -69,7 +69,7 @@
 .mdx-body ul, 
 .mdx-body ol {
   margin: 1.5rem 0 1.5rem 1.5rem;
-  color: var(--text-color-2);
+  color: var(--text-primary);
 }
 
 .mdx-body li {
@@ -78,18 +78,18 @@
 }
 
 .mdx-body a {
-  color: var(--action-button-bg-color-1);
+  color: var(--primary-color);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--color-transparent);
   transition: border-color 0.2s ease;
 }
 
 .mdx-body a:hover {
-  border-bottom-color: var(--action-button-bg-color-1);
+  border-bottom-color: var(--primary-color);
 }
 
 .mdx-body pre {
-  background-color: var(--main-bg-color-2);
+  background-color: var(--background-color-2);
   border-radius: 8px;
   padding: 1.2rem;
   overflow-x: auto;
@@ -100,23 +100,23 @@
 .mdx-body code {
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   font-size: 0.9rem;
-  color: var(--text-color-4);
-  background-color: var(--main-bg-color-2);
+  color: var(--text-primary);
+  background-color: var(--background-color-2);
   padding: 0.2em 0.4em;
   border-radius: 3px;
 }
 
 .mdx-body pre code {
   padding: 0;
-  background-color: transparent;
+  background-color: var(--color-transparent);
 }
 
 .mdx-body blockquote {
-  border-left: 4px solid var(--action-button-bg-color-1);
+  border-left: 4px solid var(--primary-color);
   padding-left: 1.5rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: var(--text-color-3);
+  color: var(--text-primary);
 }
 
 .mdx-body img {
@@ -129,7 +129,7 @@
 
 .mdx-body hr {
   height: 2px;
-  background-color: var(--main-bg-color-1);
+  background-color: var(--background-color-1);
   border: none;
   margin: 2rem 0;
 }
@@ -142,8 +142,8 @@
 }
 
 .mdx-body th {
-  background-color: var(--main-bg-color-1);
-  color: var(--text-color-1);
+  background-color: var(--background-color-1);
+  color: var(--text-primary);
   font-weight: 600;
   text-align: left;
   padding: 0.75rem 1rem;
@@ -151,9 +151,9 @@
 
 .mdx-body td {
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--main-bg-color-1);
+  border-top: 1px solid var(--background-color-1);
 }
 
 .mdx-body tr:nth-child(even) {
-  background-color: var(--main-bg-color-2);
+  background-color: var(--background-color-2);
 }

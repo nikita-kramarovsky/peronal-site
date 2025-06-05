@@ -8,7 +8,7 @@
   justify-content: space-between;
   width: 30px;
   height: 21px;
-  background: transparent;
+  background: var(--color-transparent);
   border: none;
   cursor: pointer;
   padding: 0;
@@ -18,7 +18,7 @@
 .mobile-menu-bar {
   width: 30px;
   height: 3px;
-  background-color: var(--action-button-color-1);
+  background-color: var(--text-primary);
   border-radius: 3px;
   transition: all 0.3s ease;
 }
@@ -41,7 +41,7 @@
   right: -100%;
   width: 250px;
   height: calc(100vh - var(--top-nav-height));
-  background-color: var(--top-nav-bg-color);
+  background-color: var(--primary-color);
   transition: right 0.3s ease;
   z-index: 20;
   box-shadow: -2px 0 5px var(--color-shadow-light);
@@ -73,7 +73,7 @@
 .mobile-menu-link {
   font-size: var(--font-size-large);
   text-decoration: none;
-  color: var(--action-button-color-1);
+  color: var(--text-primary);
   font-weight: 500;
   display: block;
   padding: 8px 0;

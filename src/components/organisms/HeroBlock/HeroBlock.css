@@ -3,8 +3,8 @@
   align-items: center;
   justify-content: center;
   height: calc(100vh - var(--top-nav-height));
-  background-color: var(--main-bg-color-1);
-  color: var(--text-color-1);
+  background-color: var(--background-color-1);
+  color: var(--text-primary);
   text-align: center;
   position: relative;
 }
@@ -27,12 +27,12 @@
   font-size: var(--font-size-h1);
   font-weight: bold;
   margin: 0;
-  color: var(--text-color-4);
+  color: var(--text-primary);
 }
 
 .hero-subtitle {
   font-size: var(--font-size-large);
-  color: var(--text-color-2);
+  color: var(--text-primary);
   margin: 0;
   margin-bottom: 8px;
 }

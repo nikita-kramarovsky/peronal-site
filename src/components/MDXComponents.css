@@ -40,20 +40,20 @@
 
 /* Links */
 .mdx-link {
-  color: var(--action-button-bg-color-1) !important;
+  color: var(--primary-color) !important;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--color-transparent);
   transition: border-color 0.2s;
 }
 
 .mdx-link:hover {
-  border-bottom-color: var(--action-button-bg-color-1);
+  border-bottom-color: var(--primary-color);
 }
 
 /* Text formatting */
 .mdx-strong {
   font-weight: 600;
-  color: var(--text-color-1);
+  color: var(--text-primary);
 }
 
 .mdx-emphasis {
@@ -62,7 +62,7 @@
 
 /* Code blocks */
 .mdx-pre {
-  background-color: var(--main-bg-color-2);
+  background-color: var(--background-color-2);
   border-radius: 8px;
   padding: 1.2rem;
   overflow-x: auto;
@@ -73,24 +73,24 @@
 .mdx-code {
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   font-size: 0.9rem;
-  color: var(--text-color-4);
-  background-color: var(--main-bg-color-2);
+  color: var(--text-primary);
+  background-color: var(--background-color-2);
   padding: 0.2em 0.4em;
   border-radius: 3px;
 }
 
 .mdx-pre .mdx-code {
   padding: 0;
-  background-color: transparent;
+  background-color: var(--color-transparent);
 }
 
 /* Blockquotes */
 .mdx-blockquote {
-  border-left: 4px solid var(--action-button-bg-color-1);
+  border-left: 4px solid var(--primary-color);
   padding-left: 1.5rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: var(--text-color-3);
+  color: var(--text-primary);
 }
 
 /* Images */
@@ -105,7 +105,7 @@
 /* Horizontal rule */
 .mdx-hr {
   height: 2px;
-  background-color: var(--main-bg-color-1);
+  background-color: var(--background-color-1);
   border: none;
   margin: 2rem 0;
 }
@@ -124,8 +124,8 @@
 }
 
 .mdx-th {
-  background-color: var(--main-bg-color-1);
-  color: var(--text-color-1);
+  background-color: var(--background-color-1);
+  color: var(--text-primary);
   font-weight: 600;
   text-align: left;
   padding: 0.75rem 1rem;
@@ -133,11 +133,11 @@
 
 .mdx-td {
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--main-bg-color-1);
+  border-top: 1px solid var(--background-color-1);
 }
 
 .mdx-tr:nth-child(even) {
-  background-color: var(--main-bg-color-2);
+  background-color: var(--background-color-2);
 }
 
 /* Code syntax highlighting styles */
@@ -145,11 +145,11 @@
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #708090;
+  color: var(--syntax-comment);
 }
 
 .token.punctuation {
-  color: #999;
+  color: var(--syntax-punctuation);
 }
 
 .token.namespace {
@@ -162,7 +162,7 @@
 .token.number,
 .token.constant,
 .token.symbol {
-  color: #905;
+  color: var(--syntax-property);
 }
 
 .token.selector,
@@ -170,7 +170,7 @@
 .token.string,
 .token.char,
 .token.builtin {
-  color: #690;
+  color: var(--syntax-string);
 }
 
 .token.operator,
@@ -179,23 +179,23 @@
 .language-css .token.string,
 .style .token.string,
 .token.variable {
-  color: #9a6e3a;
+  color: var(--syntax-operator);
 }
 
 .token.atrule,
 .token.attr-value,
 .token.keyword {
-  color: #07a;
+  color: var(--syntax-keyword);
 }
 
 .token.function,
 .token.class-name {
-  color: #dd4a68;
+  color: var(--syntax-function);
 }
 
 .token.regex,
 .token.important {
-  color: #e90;
+  color: var(--syntax-regex);
 }
 
 .token.important,

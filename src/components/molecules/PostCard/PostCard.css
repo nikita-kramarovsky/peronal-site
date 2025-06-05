@@ -2,7 +2,7 @@
   display: block;
   text-decoration: none;
   color: inherit;
-  background: var(--main-bg-color-3);
+  background: var(--color-white);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px var(--color-shadow-light);
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 1rem;
   margin-bottom: 1rem;
-  color: var(--text-color-2);
+  color: var(--text-primary);
 }
 
 .post-card__date,
@@ -58,7 +58,7 @@
 
 .post-card__summary {
   line-height: 1.6;
-  color: var(--text-color-2);
+  color: var(--text-primary);
 }
 
 @media (max-width: 768px) {

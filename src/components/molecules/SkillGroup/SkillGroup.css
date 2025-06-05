@@ -9,7 +9,7 @@
   font-size: var(--font-size-h5);
   margin-bottom: 10px;
   font-weight: bold;
-  color: var(--text-color-2);
+  color: var(--text-primary);
 }
 
 .skill-group-icons {
