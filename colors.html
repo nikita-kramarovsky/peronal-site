@@ -104,7 +104,7 @@
         .color-ramp {
             display: flex;
             width: 100%;
-            min-height: 1000px;
+            height: 400px;
             /* Increased height for better visibility */
             border-radius: 8px;
             overflow: hidden;
@@ -142,14 +142,14 @@
         }
 
         .contrast-info {
-            position: absolute;
             font-size: 10px;
             bottom: 0;
             /* Adjust position to not overlap hex */
             text-align: left;
             white-space: nowrap;
+            height: 100%;
             max-width: 90%;
-            overflow: hidden;
+            overflow: auto;
         }
 
         .contrast-info span {
@@ -847,15 +847,26 @@
                 const baseColor = parseHexColor(baseColorHex);
 
                 const complementaryColor = convertToStandardColor(adjustHue(getColorHue(baseColor), 180));
+                const splitComplementaryColors = [
+                    convertToStandardColor(adjustHue(getColorHue(baseColor), 180 - 22.5)),
+                    convertToStandardColor(adjustHue(getColorHue(baseColor), 180 + 22.5)),
+                ];
 
                 const analogousHue = getColorHue(baseColor);
                 const analogousColors = [convertToStandardColor(adjustHue(analogousHue, -30)), convertToStandardColor(adjustHue(analogousHue, 30))];
 
                 const triadicHue = getColorHue(baseColor);
-                const triadicColors = [convertToStandardColor(adjustHue(triadicHue, 60)), convertToStandardColor(adjustHue(triadicHue, 120))];
+                const triadicColors = [
+                    convertToStandardColor(adjustHue(triadicHue, 60)), 
+                    convertToStandardColor(adjustHue(triadicHue, 120)), 
+                    convertToStandardColor(adjustHue(triadicHue, -60)),
+                    convertToStandardColor(adjustHue(triadicHue, -120))
+                ];
 
                 // First, generate all palettes in their own loop
-                const allColors = [baseColor, complementaryColor, ...analogousColors, ...triadicColors];
+                const whiteColor = parseHexColor('ffffff');
+                const blackColor = parseHexColor('000000');
+                const allColors = [baseColor, complementaryColor, ...splitComplementaryColors, ...analogousColors, ...triadicColors, whiteColor, blackColor];
                 const allGeneratedPalettes = [];
                 
                 allColors.forEach((color) => {
@@ -865,8 +876,11 @@
                 const colorSets = [
                     { colors: [baseColor], title: 'Primary Palette', paletteIndex: 0 },
                     { colors: [complementaryColor], title: 'Complementary Palette', paletteIndex: 1 },
-                    { colors: analogousColors, title: 'Analogous Palette', paletteIndex: 2 },
-                    { colors: triadicColors, title: 'Triadic Palette', paletteIndex: 4 }
+                    { colors: splitComplementaryColors, title: 'Split Complementary Palette', paletteIndex: 2 },
+                    { colors: analogousColors, title: 'Analogous Palette', paletteIndex: 4 },
+                    { colors: triadicColors, title: 'Triadic Palette', paletteIndex: 6 },
+                    { colors: [whiteColor], title: 'White Palette', paletteIndex: 10 },
+                    { colors: [blackColor], title: 'Black Palette', paletteIndex: 11 }
                 ];
 
                 paletteDisplay.innerHTML = ''; // Clear previous palettes
@@ -920,19 +934,13 @@
                             // Function to create color sample with text
                             function createColorSample(textColor, backgroundColor, label, ratio, isPass) {
                                 return `
-                                <div class="contrast-sample" style="background-color: ${formatColorValue(backgroundColor)}; color: ${formatColorValue(textColor)}; padding: 2px 4px; margin: 1px 0; border-radius: 2px; font-size: 14px;">
+                                <div class="contrast-sample" style="background-color: ${formatColorValue(backgroundColor)}; color: ${formatColorValue(textColor)}; padding: 2px 4px; margin: 1px 0; border-radius: 2px; font-size: 12px;">
                                     <span>${label}: ${ratio.toFixed(2)}:1</span>
                                 </div>
                             `;
                             }
 
-                            // Check contrast with white text
-                            const whiteContrast = calculateContrastRatio(WHITE_COLOR, color);
-                            const whiteContrastPass = whiteContrast >= 4.5;
-
-                            // Check contrast with black text
-                            const blackContrast = calculateContrastRatio(BLACK_COLOR, color);
-                            const blackContrastPass = blackContrast >= 4.5;
+                            // White and black contrast will be handled by the palette system
 
                             // Test with colors from all generated palettes for variety
                             const paletteTestColors = [];
@@ -953,25 +961,7 @@
                             // Collect all contrast samples with their ratios for sorting
                             const allContrastSamples = [];
 
-                            // Add white and black samples
-                            if (whiteContrastPass) {
-                                allContrastSamples.push({
-                                    textColor: WHITE_COLOR,
-                                    label: 'White',
-                                    ratio: whiteContrast,
-                                    passes: whiteContrastPass
-                                });
-                            }
-                            if (blackContrastPass) {
-                                allContrastSamples.push({
-                                    textColor: BLACK_COLOR,
-                                    label: 'Black',
-                                    ratio: blackContrast,
-                                    passes: blackContrastPass
-                                });
-                            }
-
-                            // Add ALL palette color samples that pass accessibility
+                            // Add ALL palette color samples that pass accessibility (including white and black palettes)
                             paletteTestColors.forEach(testColor => {
                                 const contrast = calculateContrastRatio(testColor.color, color);
                                 const passes = contrast >= 4.5;
