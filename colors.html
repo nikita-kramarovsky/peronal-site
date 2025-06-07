@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Material-Inspired Color Palette Generator</title>
     <style>
         body {
-            font-family: 'Roboto', sans-serif; /* A common Material Design font */
+            font-family: 'Roboto', sans-serif;
+            /* A common Material Design font */
             margin: 0;
             padding: 20px;
             background-color: #f5f5f5;
@@ -22,7 +24,7 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             padding: 30px;
             width: 100%;
-            max-width: 900px;
+            max-width: 1200px;
             box-sizing: border-box;
             margin-bottom: 20px;
         }
@@ -102,7 +104,8 @@
         .color-ramp {
             display: flex;
             width: 100%;
-            min-height: 120px; /* Increased height for better visibility */
+            min-height: 1000px;
+            /* Increased height for better visibility */
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -112,37 +115,41 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            color: white; /* Default text color, will be overridden by JS */
-            font-size: 0.85rem;
+            color: white;
+            /* Default text color, will be overridden by JS */
+            font-size: 14px;
             font-weight: bold;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3); /* For readability */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            /* For readability */
             box-sizing: border-box;
             padding: 5px;
-            position: relative; /* For overlay text */
+            position: relative;
+            /* For overlay text */
         }
 
         .step-label {
-            position: absolute;
             top: 5px;
-            font-size: 0.75rem;
+            font-size: 14px;
             font-weight: normal;
         }
 
         .hex-label {
-            position: absolute;
             bottom: 5px;
-            font-size: 0.7rem;
+            font-size: 14px;
             font-weight: normal;
         }
 
         .contrast-info {
             position: absolute;
-            font-size: 0.65rem;
-            bottom: 25px; /* Adjust position to not overlap hex */
-            text-align: center;
+            font-size: 10px;
+            bottom: 0;
+            /* Adjust position to not overlap hex */
+            text-align: left;
             white-space: nowrap;
+            max-width: 90%;
+            overflow: hidden;
         }
 
         .contrast-info span {
@@ -150,12 +157,35 @@
             margin-top: 2px;
         }
 
-        .contrast-pass { color: limegreen; }
-        .contrast-fail { color: orange; } /* Warning */
-        .contrast-crit-fail { color: red; } /* Critical failure */
+        .contrast-sample {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 16px;
+            font-weight: 500;
+        }
+
+        .contrast-pass {
+            color: limegreen;
+            font-weight: bold;
+        }
+
+        .contrast-fail {
+            color: orange;
+            font-weight: bold;
+        }
+
+        /* Warning */
+        .contrast-crit-fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Critical failure */
 
         .contrast-status {
-            font-size: 0.6em;
+            font-size: 10px;
             font-weight: normal;
             display: block;
         }
@@ -165,17 +195,24 @@
             .container {
                 padding: 20px;
             }
+
             .color-ramp {
                 flex-wrap: wrap;
                 min-height: auto;
             }
+
             .color-step {
-                flex-basis: 20%; /* 5 columns on smaller screens */
+                flex-basis: 20%;
+                /* 5 columns on smaller screens */
                 min-height: 80px;
                 font-size: 0.7rem;
             }
-            .step-label, .hex-label, .contrast-info {
-                position: static; /* Let them flow naturally */
+
+            .step-label,
+            .hex-label,
+            .contrast-info {
+                position: static;
+                /* Let them flow naturally */
                 font-size: 0.6rem;
                 text-align: center;
                 margin: 2px 0;
@@ -184,12 +221,14 @@
 
         @media (max-width: 480px) {
             .color-step {
-                flex-basis: 33.33%; /* 3 columns on very small screens */
+                flex-basis: 33.33%;
+                /* 3 columns on very small screens */
             }
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <h1>Material-Inspired Color Palette Generator</h1>
@@ -203,7 +242,7 @@
         </div>
 
         <div class="palette-display" id="paletteDisplay">
-            </div>
+        </div>
     </div>
 
     <script>
@@ -254,9 +293,9 @@
         // Check if two colors are equal
         function areColorsEqual(colorA, colorB) {
             return Math.abs(colorA.red - colorB.red) < ALPHA_THRESHOLD &&
-            Math.abs(colorA.green - colorB.green) < ALPHA_THRESHOLD &&
-            Math.abs(colorA.blue - colorB.blue) < ALPHA_THRESHOLD &&
-            Math.abs(colorA.alpha - colorB.alpha) < ALPHA_THRESHOLD;
+                Math.abs(colorA.green - colorB.green) < ALPHA_THRESHOLD &&
+                Math.abs(colorA.blue - colorB.blue) < ALPHA_THRESHOLD &&
+                Math.abs(colorA.alpha - colorB.alpha) < ALPHA_THRESHOLD;
         }
 
         // Get opaque version of color
@@ -321,7 +360,7 @@
                 case 3: r = 0; g = x; b = c; break;
                 case 4: r = x; g = 0; b = c; break;
                 case 5: r = c; g = 0; b = x; break;
-                default: r=0; g=0; b=0; // Should not happen
+                default: r = 0; g = 0; b = 0; // Should not happen
             }
             return new ColorRGBA(r + m, g + m, b + m, saturation); // saturation parameter used as alpha in this specific function call. This is unusual.
         }
@@ -375,8 +414,8 @@
                 hexParts = hexString.split('').map(part => part + part);
                 if (hexString.length === 3) hexParts.push('ff'); // Add full alpha if not present
             } else if (hexString.length === 6 || hexString.length === 8) {
-                hexParts = [hexString.substring(0,2), hexString.substring(2,4), hexString.substring(4,6)];
-                if (hexString.length === 8) hexParts.push(hexString.substring(6,8));
+                hexParts = [hexString.substring(0, 2), hexString.substring(2, 4), hexString.substring(4, 6)];
+                if (hexString.length === 8) hexParts.push(hexString.substring(6, 8));
                 else hexParts.push('ff'); // Add full alpha if not present
             } else {
                 throw Error('Invalid hex color string length: ' + hexString);
@@ -391,7 +430,7 @@
         }
 
         var WHITE_COLOR = new ColorRGBA(1, 1, 1),
-        BLACK_COLOR = new ColorRGBA(0, 0, 0);
+            BLACK_COLOR = new ColorRGBA(0, 0, 0);
 
         // Parse hex string to number
         function parseHexValue(hexString) {
@@ -627,7 +666,7 @@
             var hueDelta = baseColorLch.hue - targetColorLch.hue;
             var baseLightnessFactor = LIGHTNESS_VALUES[paletteIndex];
             var baseChromaFactor = CHROMA_VALUES[paletteIndex];
-            
+
             // This `maxLightness` variable seems to be a local variable for clamping,
             // reset within the loop for each color.
             let maxLightnessClamping = 100; // Initialize for use in the loop
@@ -640,7 +679,7 @@
                 }
 
                 var currentLch = convertLabToLch(paletteColor);
-                
+
                 // Adjust lightness based on the difference from the target base color
                 let adjustedLightness = currentLch.lightness - (LIGHTNESS_VALUES[index] / baseLightnessFactor) * lightnessDelta;
                 adjustedLightness = Math.min(adjustedLightness, maxLightnessClamping); // Clamp against maxLightnessClamping
@@ -709,7 +748,7 @@
                     var c1 = Math.sqrt(Math.pow(paletteColor.a, 2) + Math.pow(paletteColor.b, 2));
                     var c2 = Math.sqrt(Math.pow(targetLab.a, 2) + Math.pow(targetLab.b, 2));
                     var deltaC = c2 - c1;
-                    
+
                     var h1 = calculateAngle(paletteColor.b, paletteColor.a);
                     var h2 = calculateAngle(targetLab.b, targetLab.a);
 
@@ -728,19 +767,19 @@
                     var avgC = (c1 + c2) / 2;
 
                     var G = 0.5 * (1 - Math.sqrt(Math.pow(avgC, 7) / (Math.pow(avgC, 7) + Math.pow(25, 7))));
-                    
+
                     var a1_prime = paletteColor.a * (1 + G);
                     var a2_prime = targetLab.a * (1 + G);
 
                     var c1_prime = Math.sqrt(Math.pow(a1_prime, 2) + Math.pow(paletteColor.b, 2));
                     var c2_prime = Math.sqrt(Math.pow(a2_prime, 2) + Math.pow(targetLab.b, 2));
-                    
+
                     var h1_prime = calculateAngle(paletteColor.b, a1_prime);
                     var h2_prime = calculateAngle(targetLab.b, a2_prime);
 
                     var deltaL_prime = paletteColor.lightness - targetLab.lightness;
                     var deltaC_prime = c2_prime - c1_prime;
-                    
+
                     var deltaH_prime_final;
                     if (Math.abs(h1_prime - h2_prime) <= 180) {
                         deltaH_prime_final = h2_prime - h1_prime;
@@ -762,11 +801,11 @@
                     } else {
                         avgH_prime_temp = (h1_prime + h2_prime - 360) / 2;
                     }
-                    
-                    var T = 1 - 0.17 * Math.cos( (avgH_prime_temp - 30) * Math.PI / 180) +
-                            0.24 * Math.cos( (avgH_prime_temp * 2) * Math.PI / 180) +
-                            0.32 * Math.cos( (avgH_prime_temp * 3 + 6) * Math.PI / 180) -
-                            0.20 * Math.cos( (avgH_prime_temp * 4 - 63) * Math.PI / 180);
+
+                    var T = 1 - 0.17 * Math.cos((avgH_prime_temp - 30) * Math.PI / 180) +
+                        0.24 * Math.cos((avgH_prime_temp * 2) * Math.PI / 180) +
+                        0.32 * Math.cos((avgH_prime_temp * 3 + 6) * Math.PI / 180) -
+                        0.20 * Math.cos((avgH_prime_temp * 4 - 63) * Math.PI / 180);
 
                     var Sl = 1 + ((0.015 * Math.pow(avgL_prime - 50, 2)) / Math.sqrt(20 + Math.pow(avgL_prime - 50, 2)));
                     var Sc = 1 + 0.045 * avgC_prime;
@@ -806,7 +845,7 @@
 
             try {
                 const baseColor = parseHexColor(baseColorHex);
-                
+
                 const complementaryColor = convertToStandardColor(adjustHue(getColorHue(baseColor), 180));
 
                 const analogousHue = getColorHue(baseColor);
@@ -815,86 +854,157 @@
                 const triadicHue = getColorHue(baseColor);
                 const triadicColors = [convertToStandardColor(adjustHue(triadicHue, 60)), convertToStandardColor(adjustHue(triadicHue, 120))];
 
+                // First, generate all palettes in their own loop
+                const allColors = [baseColor, complementaryColor, ...analogousColors, ...triadicColors];
+                const allGeneratedPalettes = [];
+                
+                allColors.forEach((color) => {
+                    allGeneratedPalettes.push(generateColorPalette(color));
+                });
+
                 const colorSets = [
-                    { colors: [baseColor], title: 'Primary Palette' },
-                    { colors: [complementaryColor], title: 'Complementary Palette' },
-                    { colors: analogousColors, title: 'Analogous Palette' },
-                    { colors: triadicColors, title: 'Triadic Palette' }
+                    { colors: [baseColor], title: 'Primary Palette', paletteIndex: 0 },
+                    { colors: [complementaryColor], title: 'Complementary Palette', paletteIndex: 1 },
+                    { colors: analogousColors, title: 'Analogous Palette', paletteIndex: 2 },
+                    { colors: triadicColors, title: 'Triadic Palette', paletteIndex: 4 }
                 ];
 
                 paletteDisplay.innerHTML = ''; // Clear previous palettes
-                
+
                 colorSets.forEach((colorSet) => {
                     // Create section wrapper for each palette type
                     const sectionDiv = document.createElement('div');
                     sectionDiv.className = 'palette-section';
-                    
+
                     // Add title for this palette
                     const titleDiv = document.createElement('h2');
                     titleDiv.className = 'palette-title';
                     titleDiv.textContent = colorSet.title;
                     sectionDiv.appendChild(titleDiv);
-                    
+
                     // Generate ramps for all colors in this set
-                    colorSet.colors.forEach((color) => {
-                        const generatedPalette = generateColorPalette(color);
+                    colorSet.colors.forEach((color, colorIndex) => {
+                        const paletteIndex = colorSet.paletteIndex + colorIndex;
+                        const generatedPalette = allGeneratedPalettes[paletteIndex];
 
                         const rampDiv = document.createElement('div');
                         rampDiv.className = 'color-ramp';
 
-                    generatedPalette.forEach((color, i) => {
-                        const stepDiv = document.createElement('div');
-                        stepDiv.className = 'color-step';
-                        stepDiv.style.backgroundColor = formatColorValue(color);
+                        generatedPalette.forEach((color, i) => {
+                            const stepDiv = document.createElement('div');
+                            stepDiv.className = 'color-step';
+                            stepDiv.style.backgroundColor = formatColorValue(color);
 
-                        const stepValue = paletteSteps[i];
+                            const stepValue = paletteSteps[i];
 
-                        // Determine text color for contrast
-                        const isLightText = getColorLightness(color) === 0; // 0 for white, 1 for black
-                        stepDiv.style.color = isLightText ? '#FFFFFF' : '#000000';
+                            // Determine text color for contrast
+                            const isLightText = getColorLightness(color) === 0; // 0 for white, 1 for black
+                            stepDiv.style.color = isLightText ? '#FFFFFF' : '#000000';
 
-                        // Add step label
-                        const labelSpan = document.createElement('span');
-                        labelSpan.className = 'step-label';
-                        labelSpan.textContent = stepValue;
-                        stepDiv.appendChild(labelSpan);
+                            // Add step label
+                            const labelSpan = document.createElement('span');
+                            labelSpan.className = 'step-label';
+                            labelSpan.textContent = stepValue;
+                            stepDiv.appendChild(labelSpan);
 
-                        // Add hex code
-                        const hexSpan = document.createElement('span');
-                        hexSpan.className = 'hex-label';
-                        hexSpan.textContent = getHexValue(color).toUpperCase();
-                        stepDiv.appendChild(hexSpan);
+                            // Add hex code
+                            const hexSpan = document.createElement('span');
+                            hexSpan.className = 'hex-label';
+                            hexSpan.textContent = getHexValue(color).toUpperCase();
+                            stepDiv.appendChild(hexSpan);
 
-                        // Add contrast info (for AA accessibility)
-                        const contrastInfoDiv = document.createElement('div');
-                        contrastInfoDiv.className = 'contrast-info';
+                            // Add contrast info with color samples (for AA accessibility)
+                            const contrastInfoDiv = document.createElement('div');
+                            contrastInfoDiv.className = 'contrast-info';
 
-                        // Check contrast with white text
-                        const whiteContrast = calculateContrastRatio(WHITE_COLOR, color);
-                        const whiteContrastPass = whiteContrast >= 4.5; // AA standard for normal text
-                        const whiteContrastStatus = whiteContrastPass ? 'Pass' : 'Fail';
-                        const whiteContrastClass = whiteContrastPass ? 'contrast-pass' : (whiteContrast >= 3 ? 'contrast-fail' : 'contrast-crit-fail'); // 3.0 is for large text/UI components
+                            // Function to create color sample with text
+                            function createColorSample(textColor, backgroundColor, label, ratio, isPass) {
+                                return `
+                                <div class="contrast-sample" style="background-color: ${formatColorValue(backgroundColor)}; color: ${formatColorValue(textColor)}; padding: 2px 4px; margin: 1px 0; border-radius: 2px; font-size: 14px;">
+                                    <span>${label}: ${ratio.toFixed(2)}:1</span>
+                                </div>
+                            `;
+                            }
 
-                        // Check contrast with black text
-                        const blackContrast = calculateContrastRatio(BLACK_COLOR, color);
-                        const blackContrastPass = blackContrast >= 4.5;
-                        const blackContrastStatus = blackContrastPass ? 'Pass' : 'Fail';
-                        const blackContrastClass = blackContrastPass ? 'contrast-pass' : (blackContrast >= 3 ? 'contrast-fail' : 'contrast-crit-fail');
+                            // Check contrast with white text
+                            const whiteContrast = calculateContrastRatio(WHITE_COLOR, color);
+                            const whiteContrastPass = whiteContrast >= 4.5;
 
-                    contrastInfoDiv.innerHTML = `
-                        White: ${whiteContrast.toFixed(2)}:1 <span class="${whiteContrastClass}">${whiteContrastStatus}</span><br>
-                        Black: ${blackContrast.toFixed(2)}:1 <span class="${blackContrastClass}">${blackContrastStatus}</span>
-                    `;
-                    stepDiv.appendChild(contrastInfoDiv);
+                            // Check contrast with black text
+                            const blackContrast = calculateContrastRatio(BLACK_COLOR, color);
+                            const blackContrastPass = blackContrast >= 4.5;
 
-                        rampDiv.appendChild(stepDiv);
-                    });
+                            // Test with colors from all generated palettes for variety
+                            const paletteTestColors = [];
+                            
+                            // Add ALL colors from all palettes for testing
+                            allGeneratedPalettes.forEach((palette, palIdx) => {
+                                // Add all shades from each palette
+                                palette.forEach((paletteColor, shadeIdx) => {
+                                    const shadeName = paletteSteps[shadeIdx];
+                                    const hexValue = getHexValue(paletteColor).replace('#', '');
+                                    paletteTestColors.push({
+                                        color: paletteColor, 
+                                        name: `${hexValue}`
+                                    });
+                                });
+                            });
+
+                            // Collect all contrast samples with their ratios for sorting
+                            const allContrastSamples = [];
+
+                            // Add white and black samples
+                            if (whiteContrastPass) {
+                                allContrastSamples.push({
+                                    textColor: WHITE_COLOR,
+                                    label: 'White',
+                                    ratio: whiteContrast,
+                                    passes: whiteContrastPass
+                                });
+                            }
+                            if (blackContrastPass) {
+                                allContrastSamples.push({
+                                    textColor: BLACK_COLOR,
+                                    label: 'Black',
+                                    ratio: blackContrast,
+                                    passes: blackContrastPass
+                                });
+                            }
+
+                            // Add ALL palette color samples that pass accessibility
+                            paletteTestColors.forEach(testColor => {
+                                const contrast = calculateContrastRatio(testColor.color, color);
+                                const passes = contrast >= 4.5;
+                                if (passes) {
+                                    allContrastSamples.push({
+                                        textColor: testColor.color,
+                                        label: testColor.name,
+                                        ratio: contrast,
+                                        passes: passes
+                                    });
+                                }
+                            });
+
+                            // Sort by contrast ratio (highest first)
+                            allContrastSamples.sort((a, b) => b.ratio - a.ratio);
+
+                            // Generate HTML for sorted samples
+                            let contrastSamples = '';
+                            allContrastSamples.forEach(sample => {
+                                contrastSamples += createColorSample(sample.textColor, color, sample.label, sample.ratio, sample.passes);
+                            });
+
+                            contrastInfoDiv.innerHTML = contrastSamples;
+                            stepDiv.appendChild(contrastInfoDiv);
+
+                            rampDiv.appendChild(stepDiv);
+                        });
                         sectionDiv.appendChild(rampDiv);
                     });
-                    
+
                     paletteDisplay.appendChild(sectionDiv);
                 });
-                
+
 
             } catch (error) {
                 alert("Error generating palette: " + error.message);
@@ -906,4 +1016,5 @@
         document.addEventListener('DOMContentLoaded', updatePalette);
     </script>
 </body>
+
 </html>
