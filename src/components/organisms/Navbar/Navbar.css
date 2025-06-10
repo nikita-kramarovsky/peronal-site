@@ -8,6 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 3px solid var(--secondary-color);;
   box-shadow: 0 2px 4px var(--color-shadow-light);
 }
 
@@ -26,6 +27,17 @@
 
 .navbar-logo:hover {
   text-decoration: none;
+}
+
+.navbar-logo-svg {
+  height: 48px;
+  width: auto;
+  color: var(--text-primary);
+  transition: transform 0.2s ease;
+}
+
+.navbar-logo-svg:hover {
+  color: var(--black-700);
 }
 
 .navbar-links {

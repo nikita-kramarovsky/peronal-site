@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 40" fill="none">
+  <defs>
+    <style>
+      .title-text {
+        font-family: 'Arial', 'Helvetica', sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        fill: currentcolor;
+        stroke: #000000;
+        stroke-width: 1;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+    </style>
+  </defs>
+  
+  <!-- Background for better contrast if needed -->
+  <rect x="0" y="0" width="280" height="40" fill="transparent"/>
+  
+  <!-- Main title text -->
+  <text x="10" y="28" class="title-text">It's Compilicated</text>
+</svg>

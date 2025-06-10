@@ -142,6 +142,9 @@
         }
 
         .contrast-info {
+            display: flex;
+            flex-direction: column;
+            gap:10px;
             font-size: 10px;
             bottom: 0;
             /* Adjust position to not overlap hex */
@@ -149,6 +152,12 @@
             white-space: nowrap;
             height: 100%;
             max-width: 90%;
+            overflow: hidden;
+        }
+
+        .contrast-section {
+            width: 100%;
+            height: 50%;
             overflow: auto;
         }
 
@@ -927,9 +936,24 @@
                             hexSpan.textContent = getHexValue(color).toUpperCase();
                             stepDiv.appendChild(hexSpan);
 
-                            // Add contrast info with color samples (for AA accessibility)
+                            // Add contrast info with color samples
                             const contrastInfoDiv = document.createElement('div');
                             contrastInfoDiv.className = 'contrast-info';
+
+                            // Create sections for text and element contrasts
+                            const textSection = document.createElement('div');
+                            textSection.className = 'contrast-section';
+                            const textTitle = document.createElement('div');
+                            textTitle.style.cssText = 'font-weight: bold; margin-bottom: 2px; font-size: 10px;';
+                            textTitle.textContent = 'Text (4.5:1)';
+                            textSection.appendChild(textTitle);
+
+                            const elementSection = document.createElement('div');
+                            elementSection.className = 'contrast-section';
+                            const elementTitle = document.createElement('div');
+                            elementTitle.style.cssText = 'font-weight: bold; margin-bottom: 2px; font-size: 10px;';
+                            elementTitle.textContent = 'Elements (3:1)';
+                            elementSection.appendChild(elementTitle);
 
                             // Function to create color sample with text
                             function createColorSample(textColor, backgroundColor, label, ratio, isPass) {
@@ -940,7 +964,18 @@
                             `;
                             }
 
-                            // White and black contrast will be handled by the palette system
+                            // Function to create colored box sample for elements
+                            function createElementSample(elementColor, backgroundColor, label, ratio) {
+                                const textColor = getColorLightness(elementColor) === 0 ? '#FFFFFF' : '#000000';
+                                return `
+                                <div style="margin: 1px 0;">
+                                    <div style="width: 90%; height: 30px; background-color: ${formatColorValue(elementColor)}; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: ${textColor}; line-height: 1;">
+                                        <div>${label}</div>
+                                        <div>${ratio.toFixed(1)}:1</div>
+                                    </div>
+                                </div>
+                            `;
+                            }
 
                             // Test with colors from all generated palettes for variety
                             const paletteTestColors = [];
@@ -953,38 +988,63 @@
                                     const hexValue = getHexValue(paletteColor).replace('#', '');
                                     paletteTestColors.push({
                                         color: paletteColor, 
-                                        name: `${hexValue}`
+                                        name: `${hexValue}`,
+                                        paletteIndex: palIdx
                                     });
                                 });
                             });
 
-                            // Collect all contrast samples with their ratios for sorting
-                            const allContrastSamples = [];
+                            // Collect contrast samples for text (4.5:1)
+                            const textContrastSamples = [];
+                            // Collect contrast samples for elements (3:1)
+                            const elementContrastSamples = [];
 
-                            // Add ALL palette color samples that pass accessibility (including white and black palettes)
+                            // Add palette color samples that pass accessibility thresholds
                             paletteTestColors.forEach(testColor => {
                                 const contrast = calculateContrastRatio(testColor.color, color);
-                                const passes = contrast >= 4.5;
-                                if (passes) {
-                                    allContrastSamples.push({
+                                
+                                // Text contrast (4.5:1 threshold)
+                                if (contrast >= 4.5) {
+                                    textContrastSamples.push({
                                         textColor: testColor.color,
                                         label: testColor.name,
                                         ratio: contrast,
-                                        passes: passes
+                                        passes: true
+                                    });
+                                }
+                                
+                                // Element contrast (3:1 threshold) - exclude black and white palettes (indices 10 and 11)
+                                if (contrast >= 3.0 && testColor.paletteIndex < 10) {
+                                    elementContrastSamples.push({
+                                        elementColor: testColor.color,
+                                        label: testColor.name,
+                                        ratio: contrast,
+                                        passes: true
                                     });
                                 }
                             });
 
                             // Sort by contrast ratio (highest first)
-                            allContrastSamples.sort((a, b) => b.ratio - a.ratio);
+                            textContrastSamples.sort((a, b) => b.ratio - a.ratio);
+                            elementContrastSamples.sort((a, b) => b.ratio - a.ratio);
 
-                            // Generate HTML for sorted samples
-                            let contrastSamples = '';
-                            allContrastSamples.forEach(sample => {
-                                contrastSamples += createColorSample(sample.textColor, color, sample.label, sample.ratio, sample.passes);
+                            // Generate HTML for text samples
+                            let textSamples = '';
+                            textContrastSamples.forEach(sample => {
+                                textSamples += createColorSample(sample.textColor, color, sample.label, sample.ratio, sample.passes);
                             });
 
-                            contrastInfoDiv.innerHTML = contrastSamples;
+                            // Generate HTML for element samples
+                            let elementSamples = '';
+                            elementContrastSamples.forEach(sample => {
+                                elementSamples += createElementSample(sample.elementColor, color, sample.label, sample.ratio);
+                            });
+
+                            textSection.innerHTML += textSamples;
+                            elementSection.innerHTML += elementSamples;
+                            
+                            contrastInfoDiv.appendChild(textSection);
+                            contrastInfoDiv.appendChild(elementSection);
                             stepDiv.appendChild(contrastInfoDiv);
 
                             rampDiv.appendChild(stepDiv);

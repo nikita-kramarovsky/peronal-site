@@ -2,18 +2,18 @@ import { Image } from '../../atoms/Image';
 import './LogoGrid.css';
 
 type LogoGridProps = {
-  logos: string[];
+  logos: Record<string, string>;
   className?: string;
 };
 
 export const LogoGrid = ({ logos, className = '' }: LogoGridProps) => {
   return (
     <div className={`logo-grid ${className}`}>
-      {logos.map((logo, index) => (
+      {Object.entries(logos).map(([key, logo], index) => (
         <div key={index} className="logo-grid-item">
           <Image 
-            src={`/${logo}.svg`} 
-            alt={`${logo} logo`} 
+            src={logo} 
+            alt={`${key} logo`} 
             className="logo-image"
           />
         </div>

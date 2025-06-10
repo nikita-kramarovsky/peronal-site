@@ -1,6 +1,7 @@
 import { Link } from '../../atoms/Link';
 import { MobileMenu } from '../../molecules/MobileMenu';
 import { useActiveSection } from '../../../hooks/useActiveSection';
+import LogoTitle from './logo-title.svg?react';
 import './Navbar.css';
 
 // Define navigation links to use in both desktop and mobile
@@ -24,7 +25,7 @@ export const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-left">
         <Link href="/" className="navbar-logo">
-          It's Compilicated
+          <LogoTitle className="navbar-logo-svg" />
         </Link>
       </div>
       <div className="navbar-right">

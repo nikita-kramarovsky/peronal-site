@@ -315,7 +315,7 @@ export default function DesignSystemPage() {
             </div>
           </div>
 
-          <div className="background-test bg-variant-4">
+          {/* <div className="background-test bg-variant-4">
             <Heading level="h3" className="text-white">On Green Background (#85AF9F)</Heading>
             <div className="component-group">
               <Button variant="primary">Primary Button</Button>
@@ -323,7 +323,7 @@ export default function DesignSystemPage() {
               <Tag className="dark">Dark Tag</Tag>
               <Text className="text-white">White text on dark background</Text>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

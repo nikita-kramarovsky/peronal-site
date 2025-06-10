@@ -26,26 +26,26 @@
 .button.primary {
   background-color: var(--primary-color);
   color: var(--primary-text-color);
-  border: none;
+  border: 3px solid var(--secondary-color);
 }
 
 .button.primary:hover {
   background-color: var(--primary-color-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px var(--color-shadow-light);
 }
 
 .button.secondary {
   background-color: var(--color-transparent);
   color: var(--secondary-color);
-  border: 2px solid var(--secondary-color);
+  border: 3px solid var(--secondary-color);
 }
 
 .button.secondary:hover {
-  border: 2px solid var(--secondary-color-dark);
+  border: 3px solid var(--secondary-color-dark);
   color: var(--secondary-color-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px var(--color-shadow-light);
 }
 
 /* Disabled State */

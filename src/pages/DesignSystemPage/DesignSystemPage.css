@@ -188,9 +188,9 @@
   background: var(--background-color-3);
 }
 
-.bg-variant-4 {
+/* .bg-variant-4 {
   background: var(--background-color-4);
-}
+} */
 
 .bg-dark {
   background: var(--bottom-footer-bg-color);

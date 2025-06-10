@@ -6,7 +6,7 @@ import './ProjectCard.css';
 type ProjectCardProps = {
   title: string;
   description: string;
-  image: string;
+  image?: string;
   technologies: string[];
   className?: string;
 };
@@ -14,7 +14,7 @@ type ProjectCardProps = {
 export const ProjectCard = ({ 
   title, 
   description, 
-  image, 
+  image= '/projects/placeholder.svg', 
   technologies, 
   className = '' 
 }: ProjectCardProps) => {

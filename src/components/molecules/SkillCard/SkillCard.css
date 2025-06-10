@@ -2,7 +2,8 @@
   background-color: var(--color-white);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 2px solid var(--secondary-color);
+  box-shadow: 0 2px 4px var(--color-shadow-light);
 }
 
 .skill-card-header {
@@ -15,7 +16,8 @@
 .skill-card-icon {
   width: 32px;
   height: 32px;
-  color: var(--primary-color);
+  /* color: var(--primary-color); */
+  color: var(--army-green-700);
 }
 
 .skill-card-title {

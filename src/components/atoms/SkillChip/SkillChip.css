@@ -2,7 +2,8 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 12px;
-  background-color: var(--primary-color);
+  background-color: var(--army-green-100);
+  outline: 1px solid var(--secondary-color);
   color: var(--text-primary);
   border-radius: 16px;
   font-size: var(--font-size-small);

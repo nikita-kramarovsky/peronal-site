@@ -12,7 +12,7 @@
     --amber-orange-900: #ff6f00;
 
     /* Red Orange color ramp */
-    --red-orange-50: #ffe8e6;
+    /* --red-orange-50: #ffe8e6;
     --red-orange-100: #ffc9b9;
     --red-orange-200: #ffa58b;
     --red-orange-300: #ff7f5c;
@@ -21,7 +21,30 @@
     --red-orange-600: #ff2c07;
     --red-orange-700: #ff2200;
     --red-orange-800: #f11300;
-    --red-orange-900: #da0000;
+    --red-orange-900: #da0000; */
+
+    --celestial-blue-50: #E1E8FF;
+    --celestial-blue-100: #B7C5F1;
+    --celestial-blue-200: #8AA0DF;
+    --celestial-blue-300: #5A7CCC;
+    --celestial-blue-400: #2F61C0;
+    --celestial-blue-500: #0046B3;
+    --celestial-blue-600: #003FAA;
+    --celestial-blue-700: #00369E;
+    --celestial-blue-800: #002C92;
+    --celestial-blue-900: #001B7D;
+
+    /* Black color ramp */
+    --black-50: #F5F5F5;
+    --black-100: #E9E9E9;
+    --black-200: #D9D9D9;
+    --black-300: #C4C4C4;
+    --black-400: #9D9D9D;
+    --black-500: #7B7B7B;
+    --black-600: #555555;
+    --black-700: #434343;
+    --black-800: #262626;
+    --black-900: #000000;
 
     /* Pastel Orange color ramp */
     --pastel-orange-50: #FFFBF5;
@@ -35,6 +58,18 @@
     --pastel-orange-800: #B09F81;
     --pastel-orange-900: #988A72;
 
+    /* Army Green color ramp */
+    --army-green-50: #E7F1EE;
+    --army-green-100: #BFDED3;
+    --army-green-200: #94CBB8;
+    --army-green-300: #6CB69C;
+    --army-green-400: #55A789;
+    --army-green-500: #469778;
+    --army-green-600: #418A6C;
+    --army-green-700: #3A7A5E;
+    --army-green-800: #326A51;
+    --army-green-900: #264E38;
+
     --background-default: var(--pastel-orange-100);
     --background-paper: #ffffff;
     --background-alt1: var(--pastel-orange-200);
@@ -45,9 +80,9 @@
     --primary-color-light: var(--amber-orange-400);
     --primary-color-dark: var(--amber-orange-900);
 
-    --secondary-color: var(--red-orange-400);
-    --secondary-color-light: var(--red-orange-100);
-    --secondary-color-dark: var(--red-orange-700);
+    --secondary-color: var(--black-700);
+    --secondary-color-light: var(--black-400);
+    --secondary-color-dark: var(--black-900);
 
     --primary-text-color: rgba(0, 0, 0, 0.87);
 
@@ -55,7 +90,7 @@
     --background-color-1: var(--background-accent);
     --background-color-2: var(--background-alt2);
     --background-color-3: var(--background-alt1);
-    --background-color-4: #85AF9F;
+    --background-color-4: var(--army-green-400);
 
     --text-primary: rgba(0, 0, 0, 0.87);   /* 87% opacity black for primary text */
     --text-secondary: rgba(0, 0, 0, 0.6);  /* 60% opacity black for secondary text, hints, captions */
@@ -87,6 +122,7 @@
     
     /* Border and shadow colors */
     --color-border-light: rgba(255, 255, 255, 0.1);
+    --color-border-subtle: rgba(0, 0, 0, 0.05);
     --color-shadow-light: rgba(0, 0, 0, 0.1);
     --color-shadow-medium: rgba(0, 0, 0, 0.15);
     --color-overlay-dark: rgba(0, 0, 0, 0.5);
