@@ -38,6 +38,7 @@ export const Navbar = () => {
                 className={`navbar-link ${link.sectionId === activeSection ? 'active' : ''}`}
               >
                 {link.label}
+                <div className={`navbar-link-underline ${link.sectionId === activeSection ? 'active' : ''}`}></div>
               </Link>
             </li>
           ))}

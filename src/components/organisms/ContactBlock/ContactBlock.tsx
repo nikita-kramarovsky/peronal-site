@@ -1,13 +1,15 @@
-import { Heading } from "../../atoms/Heading";
+import { ContactForm } from "../../molecules/ContactForm";
+import { HeadingWithUnderline } from "../../molecules/HeadingWithUnderline";
 import "./ContactBlock.css";
 
 export const ContactBlock = () => {
   return (
     <section id='contact' className="contact">
       <div className="contact-content">
-        <Heading level="h2">
+        <HeadingWithUnderline level="h2" className="heading">
           Contact
-        </Heading>
+        </HeadingWithUnderline>
+        <ContactForm />
       </div>
     </section>
   );

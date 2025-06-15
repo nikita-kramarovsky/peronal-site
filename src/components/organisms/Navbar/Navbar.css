@@ -22,7 +22,7 @@
   font-size: 24px;
   font-weight: 700;
   text-decoration: none;
-  color: var(--text-primary);
+  color: var(--army-green-500);
 }
 
 .navbar-logo:hover {
@@ -59,15 +59,35 @@
   color: var(--text-primary);
   font-size: var(--font-size-nav-link);
   transition: color 0.2s ease;
+  padding-bottom: 4px;
+  display: block;
 }
 
 .navbar-link:hover {
   color: var(--text-primary);
+  text-decoration: none;
 }
 
 .navbar-link.active {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.navbar-link-underline {
+  height: 2px;
+  width: 0;
+  background-color: var(--tertiary-color);
+  transition: width 0.3s ease;
+  margin-top: 2px;
+}
+
+.navbar-link:hover .navbar-link-underline {
+  width: 100%;
+}
+
+.navbar-link-underline.active {
+  width: 100%;
+  background-color: var(--army-green-500);
 }
 
 /* Responsive design */

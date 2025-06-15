@@ -16,7 +16,7 @@ export const AboutBlock = () => {
         <Text className="about-text">
           {aboutMeText}
         </Text>
-        
+
         <div className="clients-section">
           <Heading level="h3" className="clients-heading">
             Companies I've Worked With

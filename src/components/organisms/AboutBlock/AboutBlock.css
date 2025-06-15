@@ -21,19 +21,21 @@
 }
 
 .about-text {
-  text-align: left;
+  text-align: center;
   line-height: 1.6;
+  max-width: 80%;
+  margin: 0 auto;
 }
 
 .clients-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 24px;
 }
 
 .clients-heading {
   margin-bottom: 24px;
+  font-size: 24px;
   font-weight: 600;
 }
 

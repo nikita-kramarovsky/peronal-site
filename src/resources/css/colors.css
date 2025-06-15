@@ -84,13 +84,17 @@
     --secondary-color-light: var(--black-400);
     --secondary-color-dark: var(--black-900);
 
+    --tertiary-color: var(--celestial-blue-500);
+    --tertiary-color-light: var(--celestial-blue-200);
+    --tertiary-color-dark: var(--celestial-blue-700);
+
     --primary-text-color: rgba(0, 0, 0, 0.87);
 
-    --bottom-footer-bg-color: #434343;
+    --bottom-footer-bg-color: var(--black-800);
     --background-color-1: var(--background-accent);
     --background-color-2: var(--background-alt2);
     --background-color-3: var(--background-alt1);
-    --background-color-4: var(--army-green-400);
+    --background-color-4: var(--army-green-200);
 
     --text-primary: rgba(0, 0, 0, 0.87);   /* 87% opacity black for primary text */
     --text-secondary: rgba(0, 0, 0, 0.6);  /* 60% opacity black for secondary text, hints, captions */

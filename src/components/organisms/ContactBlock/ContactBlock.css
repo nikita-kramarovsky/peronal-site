@@ -13,6 +13,10 @@
   color: var(--text-primary);
 }
 
+.contact .heading .underline {
+  background-color: var(--tertiary-color);
+}
+
 .contact-content {
   display: flex;
   flex-direction: column;
