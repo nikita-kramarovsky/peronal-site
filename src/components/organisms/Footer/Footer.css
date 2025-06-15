@@ -54,7 +54,7 @@
   text-align: center;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .footer-content {
     flex-direction: column;
     gap: 30px;

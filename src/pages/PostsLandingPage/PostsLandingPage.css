@@ -25,7 +25,7 @@
   gap: 2rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .posts-landing {
     padding: 1rem;
   }

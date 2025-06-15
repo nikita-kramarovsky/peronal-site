@@ -117,7 +117,7 @@
   background-color: var(--army-green-500);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .mobile-menu {
     display: block;
   }

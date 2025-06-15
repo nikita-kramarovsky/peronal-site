@@ -16,6 +16,12 @@
   gap: 32px;
 }
 
+.hero-avatar {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+}
+
 .hero-title-container {
   display: flex;
   flex-direction: column;
@@ -51,10 +57,32 @@
   text-decoration: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .hero-content {
+    gap: 24px;
+  }
+  
+  .hero-avatar {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .hero-title-container {
+    gap: 12px;
+  }
+  
+  .hero-title {
+    font-size: var(--font-size-h2);
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-medium);
+  }
+  
   .hero-buttons {
     flex-direction: column;
     width: 100%;
     max-width: 300px;
+    margin-top: 8px;
   }
 }

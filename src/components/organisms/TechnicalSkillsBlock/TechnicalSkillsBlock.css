@@ -29,6 +29,21 @@
   gap: 32px;
 }
 
+@media (max-width: 1024px) {
+  .technical-skills {
+    padding: 48px 24px;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .technical-skills-intro {
+    max-width: 100%;
+  }
+}
+
+
 @media (max-width: 768px) {
   .technical-skills {
     padding: 48px 24px;
