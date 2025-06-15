@@ -48,7 +48,10 @@ export const MobileMenu = ({ links }: MobileMenuProps) => {
                 className={`mobile-menu-link ${link.sectionId === activeSection ? 'active' : ''}`}
                 onClick={closeMenu}
               >
-                {link.label}
+                <span className="mobile-menu-link-text">
+                  {link.label}
+                  <div className={`mobile-menu-link-underline ${link.sectionId === activeSection ? 'active' : ''}`}></div>
+                </span>
               </Link>
             </li>
           ))}

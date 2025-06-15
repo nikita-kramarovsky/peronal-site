@@ -44,6 +44,7 @@
   background-color: var(--primary-color);
   transition: right 0.3s ease;
   z-index: 20;
+  border-top: 3px solid var(--secondary-color);
   box-shadow: -2px 0 5px var(--color-shadow-light);
 }
 
@@ -77,6 +78,7 @@
   font-weight: 500;
   display: block;
   padding: 8px 0;
+  padding-bottom: 12px;
   opacity: 0.85;
   transition: all 0.2s ease;
 }
@@ -86,8 +88,33 @@
 }
 
 .mobile-menu-link.active {
-  font-weight: 700;
+  font-weight: 600;
   opacity: 1;
+}
+
+.mobile-menu-link-text {
+  position: relative;
+  display: inline-block;
+}
+
+.mobile-menu-link-underline {
+  height: 2px;
+  width: 0;
+  background-color: var(--tertiary-color);
+  transition: width 0.3s ease;
+  margin-top: 2px;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+}
+
+.mobile-menu-link:hover .mobile-menu-link-underline {
+  width: 100%;
+}
+
+.mobile-menu-link-underline.active {
+  width: 100%;
+  background-color: var(--army-green-500);
 }
 
 @media (max-width: 768px) {

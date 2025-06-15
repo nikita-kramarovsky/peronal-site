@@ -7,6 +7,6 @@
   
 .link:hover {
   color: var(--text-primary); /* darker text color for hover */
-  text-decoration: underline;
+  text-decoration: none;
 }
   
