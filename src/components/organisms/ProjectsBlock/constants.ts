@@ -10,99 +10,55 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'we-sites',
-    title: 'WE Sites & WE Schools',
-    description: 'Platform enabling educators and students to participate in service learning programs and track their impact through volunteering activities.',
-    // image: '/projects/we-sites.jpg',
-    technologies: ['React', 'TypeScript', 'Node.js', 'GraphQL'],
-    client: 'WE'
-  },
-  {
-    id: 'cssg',
-    title: 'CSSG Portal',
-    description: 'Canada Student Service Grant portal that connected students with volunteer opportunities, helping them gain valuable experience while serving communities.',
-    // image: '/projects/cssg.jpg',
-    technologies: ['React', 'TypeScript', 'Node.js', 'GraphQL'],
-    client: 'Government of Canada'
-  },
-  {
     id: 'spindl',
     title: 'Spindl Platform',
-    description: 'Comprehensive platform for managing digital advertising campaigns with advanced targeting and analytics capabilities.',
+    description: 'Architected and built a full platform-as-a-service (like Supabase) for powering Red Thread\'s projects. Modular systems for identity, data, media, communication, and LMS with custom infrastructure deployment.',
     // image: '/projects/spindl.jpg',
-    technologies: ['React', 'TypeScript', 'AWS', 'Terraform'],
-    client: 'Spindl'
+    technologies: ['React', 'Node.js', 'GraphQL', 'Kubernetes', 'Docker', 'Terraform', 'Postgres', 'Redis'],
+    client: 'Red Thread Innovations'
   },
   {
     id: 'figma-exporter',
     title: 'Figma Exporter',
-    description: 'Tool for automatically exporting design components from Figma and generating corresponding code, streamlining the design-to-development workflow.',
+    description: 'CLI tool that extracts components from Figma and generates full-fledged projects in React, React Native, etc. Integrates design systems, supports theming, and accelerates UI engineering workflows.',
     // image: '/projects/figma-exporter.jpg',
-    technologies: ['TypeScript', 'Figma API', 'React', 'Node.js']
-  },
-  {
-    id: 'varicent-lms',
-    title: 'Varicent LMS',
-    description: 'Learning Management System for sales performance management software, enabling effective training and knowledge sharing for sales teams.',
-    // image: '/projects/varicent-lms.jpg',
-    technologies: ['React', 'TypeScript', 'Node.js'],
-    client: 'Varicent'
-  },
-  {
-    id: 'sinapi-aba',
-    title: 'Sinapi Aba App',
-    description: 'Mobile application for a microfinance institution, providing digital financial services to underserved communities in developing countries.',
-    // image: '/projects/sinapi-aba.jpg',
-    technologies: ['React Native', 'TypeScript', 'Node.js'],
-    client: 'Sinapi Aba'
-  },
-  {
-    id: 'canlease',
-    title: 'Canlease Platform',
-    description: 'Digital platform streamlining the vehicle leasing process for Canadian consumers and businesses with automated approvals and document management.',
-    // image: '/projects/canlease.jpg',
-    technologies: ['React', 'TypeScript', 'Node.js'],
-    client: 'Canlease'
-  },
-  {
-    id: 'suppli',
-    title: 'Suppli',
-    description: 'Sustainable reusable container system for food delivery services, reducing single-use plastic waste in the restaurant industry.',
-    // image: '/projects/suppli.jpg',
-    technologies: ['React Native', 'TypeScript', 'Node.js'],
-    client: 'Suppli'
+    technologies: ['Node.js', 'Figma API', 'TypeScript', 'CLI tools']
   },
   {
     id: 'vivid-seats',
-    title: 'Vivid Seats Capital One Integration',
-    description: 'Integration between Vivid Seats ticketing platform and Capital One banking services, providing special offers and seamless purchasing for cardholders.',
-    // image: '/projects/vivid-seats.jpg',
-    technologies: ['React', 'TypeScript', 'GraphQL'],
-    client: 'Vivid Seats & Capital One'
-  },
-  {
-    id: 'koru-mindfulness',
-    title: 'Koru Mindfulness',
-    description: 'Digital platform for mindfulness and meditation training with course management, progress tracking, and guided session features.',
-    // image: '/projects/koru.jpg',
-    technologies: ['React Native', 'TypeScript', 'Node.js'],
-    client: 'Koru Mindfulness'
+    title: 'Capital One Entertainment',
+    description: 'A high-end white-label ticketing experience built exclusively for Capital One users. Required tight UX polish, partner compliance, and performance for scale.',
+    image: '/projects/cp1.png',
+    technologies: ['React', 'Node.js', 'GraphQL', 'Analytics'],
+    client: 'Capital One Entertainment',
+    link: 'https://entertainment.capitalone.com/'
   },
   {
     id: 'myrogers',
-    title: 'MyRogers App',
-    description: 'Mobile application allowing Rogers customers to manage their accounts, view usage, pay bills, and access support services.',
-    // image: '/projects/myrogers.jpg',
-    technologies: ['Kotlin', 'Java', 'Dagger2', 'RxJava'],
-    client: 'Rogers'
+    title: 'MyRogers',
+    description: 'Major telecom app rearchitected from the ground up. Influenced the design, led performance optimization, and oversaw Jenkins CI setup for millions of users.',
+    image: '/projects/rogers-myrogers.png',
+    technologies: ['Kotlin', 'Java', 'Jenkins', 'RxJava'],
+    client: 'Rogers',
+    link: 'https://play.google.com/store/apps/details?id=com.fivemobile.myaccount&hl=en_CA'
   },
   {
-    id: 'fido-account',
-    title: 'Fido My Account',
-    description: 'Mobile application providing Fido customers with account management capabilities, service controls, and support features.',
-    // image: '/projects/fido.jpg',
-    technologies: ['Kotlin', 'Java', 'Dagger2', 'RxJava'],
-    client: 'Fido'
+    id: 'hearst-tv',
+    title: 'Hearst TV',
+    description: 'FireTV apps for 26 local channels. Managed custom video player, codec fixes, and brand-specific packaging for streaming media delivery.',
+    image: '/projects/hearst.png',
+    technologies: ['Java', 'Android TV', 'FireTV'],
+    client: 'Hearst',
+    link: 'https://www.amazon.com/KCRA-3-Sacramento-News-Weather/dp/B008524R2C'
+  },
+  {
+    id: 'tim-hortons',
+    title: 'Tim Hortons',
+    description: 'Native BB10 app with full feature set including NFC payments — rare and highly platform-specific mobile payment implementation.',
+    image: '/projects/thbb10.jpeg',
+    technologies: ['C++', 'Cascades', 'BB10 SDK'],
+    client: 'Tim Hortons',
+    link: 'https://devblog.blackberry.com/en/2014/01/first-to-tap-and-pay-nfc-with-tim-hortons'
   }
 ];
 

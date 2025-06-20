@@ -22,12 +22,13 @@ export const ProjectCard = ({
     <div className={`project-card ${className}`}>
       <div className="project-card-image-container">
         <img src={image} alt={title} className="project-card-image" />
+        <div className="project-card-image-overlay">
+          <Heading level="h3" className="project-card-title">
+            {title}
+          </Heading>
+        </div>
       </div>
       <div className="project-card-content">
-        <Heading level="h3" className="project-card-title">
-          {title}
-        </Heading>
-        
         <Text className="project-card-description">
           {description}
         </Text>
