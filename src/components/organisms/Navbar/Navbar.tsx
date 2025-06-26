@@ -2,23 +2,26 @@ import { Link } from '../../atoms/Link';
 import { MobileMenu } from '../../molecules/MobileMenu';
 import { useActiveSection } from '../../../hooks/useActiveSection';
 import LogoTitle from './logo-title.svg?react';
+import { useTranslation } from 'react-i18next';
 import './Navbar.css';
 
-// Define navigation links to use in both desktop and mobile
-const navLinks = [
-  { href: '/#about', label: 'About', sectionId: 'about' },
-  { href: '/#skills', label: 'Skills', sectionId: 'skills' },
-  { href: '/#projects', label: 'Projects', sectionId: 'projects' },
-  { href: '/#contact', label: 'Contact', sectionId: 'contact' },
-  { href: '/posts', label: 'Blog' }
-];
-
-// Extract section IDs for the active section hook
-const sectionIds = navLinks
-  .filter(link => link.sectionId)
-  .map(link => link.sectionId!);
-
 export const Navbar = () => {
+  const { t } = useTranslation();
+  
+  // Define navigation links to use in both desktop and mobile
+  const navLinks = [
+    { href: '/#about', label: t('navigation.about'), sectionId: 'about' },
+    { href: '/#skills', label: t('navigation.skills'), sectionId: 'skills' },
+    { href: '/#projects', label: t('navigation.projects'), sectionId: 'projects' },
+    { href: '/#contact', label: t('navigation.contact'), sectionId: 'contact' },
+    { href: '/posts', label: t('navigation.blog') }
+  ];
+  
+  // Extract section IDs for the active section hook
+  const sectionIds = navLinks
+    .filter(link => link.sectionId)
+    .map(link => link.sectionId!);
+    
   const activeSection = useActiveSection(sectionIds);
   
   return (

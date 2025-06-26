@@ -4,19 +4,22 @@ import { Link } from "../../atoms/Link";
 import MouseScrollAnimation from "../../atoms/MouseScrollAnimation";
 import { Text } from "../../atoms/Text";
 import avatarUrl from '../../../assets/Avatar.svg';
+import { useTranslation } from 'react-i18next';
 import "./HeroBlock.css";
 
 export const HeroBlock = () => {
+  const { t } = useTranslation();
+  
   return (
     <section id='hero' className="hero">
       <div className="hero-content">
         <img className="hero-avatar" src={avatarUrl} alt="" />
         <div className="hero-title-container">
           <Heading level="h1" className="hero-title">
-            Hey, I'm Nikita Kramarovsky
+            {t('hero.title')}
           </Heading>
           <Text size="large" className="hero-subtitle">
-            An Engineering Leader building high-impact Web and Mobile products
+            {t('hero.subtitle')}
           </Text>
           <div className="hero-buttons">
             <Link href="/resume.pdf" target="_blank" className="hero-button-link">
@@ -24,7 +27,7 @@ export const HeroBlock = () => {
                 variant="primary" 
                 size="medium"
               >
-                Download Resume
+                {t('hero.downloadResume')}
               </Button>
             </Link>
             <Link href="#projects" className="hero-button-link">
@@ -32,7 +35,7 @@ export const HeroBlock = () => {
                 variant="secondary" 
                 size="medium"
               >
-                View Projects
+                {t('hero.viewProjects')}
               </Button>
             </Link>
           </div>

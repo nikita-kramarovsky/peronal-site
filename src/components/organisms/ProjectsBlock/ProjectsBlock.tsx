@@ -1,27 +1,30 @@
 import { Text } from "../../atoms/Text";
 import { HeadingWithUnderline } from "../../molecules/HeadingWithUnderline";
 import { ProjectCard } from "../../molecules/ProjectCard";
-import { projects, projectsIntro } from "./constants";
+import { projects } from "./constants";
+import { useTranslation } from 'react-i18next';
 import "./ProjectsBlock.css";
 
 export const ProjectsBlock = () => {
+  const { t } = useTranslation();
+  
   return (
     <section id='projects' className="projects">
       <div className="projects-content">
         <HeadingWithUnderline level="h2">
-          Projects
+          {t('projects.title')}
         </HeadingWithUnderline>
         
         <Text className="projects-intro">
-          {projectsIntro}
+          {t('projects.description')}
         </Text>
         
         <div className="projects-grid">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}
-              title={project.title}
-              description={project.description}
+              title={t(`projects.${project.id}.title`)}
+              description={t(`projects.${project.id}.description`)}
               image={project.image}
               technologies={project.technologies}
             />

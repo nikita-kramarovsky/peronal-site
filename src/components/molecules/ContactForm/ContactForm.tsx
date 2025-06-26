@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Button } from '../../atoms/Button';
+import { useTranslation } from 'react-i18next';
 import './ContactForm.css';
 
 export const ContactForm = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,7 +29,7 @@ export const ContactForm = () => {
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="contact-form__field">
         <label htmlFor="name" className="contact-form__label">
-          Name
+          {t('contact.form.name')}
         </label>
         <input
           type="text"
@@ -42,7 +44,7 @@ export const ContactForm = () => {
 
       <div className="contact-form__field">
         <label htmlFor="email" className="contact-form__label">
-          Email
+          {t('contact.form.email')}
         </label>
         <input
           type="email"
@@ -57,7 +59,7 @@ export const ContactForm = () => {
 
       <div className="contact-form__field">
         <label htmlFor="message" className="contact-form__label">
-          Message
+          {t('contact.form.message')}
         </label>
         <textarea
           id="message"
@@ -71,7 +73,7 @@ export const ContactForm = () => {
       </div>
 
       <Button type="submit" className="contact-form__submit">
-        Send Message
+        {t('contact.form.sendMessage')}
       </Button>
     </form>
   );

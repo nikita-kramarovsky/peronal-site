@@ -22,17 +22,6 @@ export const Link = (props: LinkProps) => {
 
   const isExternal = href.startsWith('http') || href.startsWith('mailto:') || target === '_blank';
 
-  const handleClick = (e: React.MouseEvent) => {
-    if (href.startsWith('#')) {
-      e.preventDefault();
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    onClick?.();
-  };
-
   if (isExternal) {
     return (
       <a

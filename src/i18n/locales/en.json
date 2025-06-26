@@ -1,0 +1,103 @@
+{
+  "navigation": {
+    "about": "About",
+    "skills": "Skills", 
+    "projects": "Projects",
+    "contact": "Contact",
+    "blog": "Blog",
+    "toggleMenu": "Toggle menu"
+  },
+  "hero": {
+    "title": "Hey, I'm Nikita Kramarovsky",
+    "subtitle": "An Engineering Leader building high-impact Web and Mobile products",
+    "downloadResume": "Download Resume",
+    "viewProjects": "View Projects"
+  },
+  "about": {
+    "title": "About Me",
+    "companiesTitle": "Companies I've Worked With",
+    "description": "Principal Engineer with 10+ years of experience leading high-performing teams and delivering scalable solutions across mobile and web platforms. Passionate about technical excellence, team growth, and leveraging cutting-edge technologies to drive innovation."
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Throughout my career, I've led the development of various impactful projects across different industries. Here are some of the key projects I've worked on.",
+    "spindl": {
+      "title": "Spindl Platform",
+      "description": "Architected and built a full platform-as-a-service (like Supabase) for powering Red Thread's projects. Modular systems for identity, data, media, communication, and LMS with custom infrastructure deployment.",
+      "client": "Red Thread Innovations"
+    },
+    "figmaExporter": {
+      "title": "Figma Exporter", 
+      "description": "CLI tool that extracts components from Figma and generates full-fledged projects in React, React Native, etc. Integrates design systems, supports theming, and accelerates UI engineering workflows."
+    },
+    "capitalOne": {
+      "title": "Capital One Entertainment",
+      "description": "A high-end white-label ticketing experience built exclusively for Capital One users. Required tight UX polish, partner compliance, and performance for scale."
+    },
+    "myRogers": {
+      "title": "MyRogers",
+      "description": "Major telecom app rearchitected from the ground up. Influenced the design, led performance optimization, and oversaw Jenkins CI setup for millions of users.",
+      "client": "Rogers"
+    },
+    "hearstTv": {
+      "title": "Hearst TV",
+      "description": "FireTV apps for 26 local channels. Managed custom video player, codec fixes, and brand-specific packaging for streaming media delivery.",
+      "client": "Hearst"
+    },
+    "timHortons": {
+      "title": "Tim Hortons",
+      "description": "Native BB10 app with full feature set including NFC payments — rare and highly platform-specific mobile payment implementation."
+    }
+  },
+  "skills": {
+    "title": "Technical Skills",
+    "description": "I have expertise in a wide range of technologies across the full software stack. My experience includes building and leading teams to develop scalable, high-performance applications for both web and mobile platforms.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend", 
+      "mobile": "Mobile",
+      "languages": "Languages",
+      "databases": "Databases",
+      "testing": "Testing",
+      "devops_&_tools": "DevOps & Tools"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "sendMessage": "Send Message"
+    }
+  },
+  "footer": {
+    "name": "Nikita Kramarovsky",
+    "description": "An Engineering Leader building high-impact Web and Mobile products",
+    "links": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub", 
+      "email": "Email"
+    },
+    "copyright": "© {{year}} Nikita Kramarovsky. All rights reserved."
+  },
+  "blog": {
+    "title": "My {{count}} Blog Posts",
+    "minRead": "min read",
+    "postNotFound": "Post not found.",
+    "breadcrumbs": {
+      "posts": "Posts",
+      "post": "Post"
+    },
+    "tags": {
+      "webDevelopment": "Web Development",
+      "react": "React",
+      "futureTech": "Future Tech"
+    },
+    "posts": {
+      "post1": {
+        "summary": "Exploring the latest trends in web development, my personal journey as a developer, and predictions for what's coming next in the tech world."
+      }
+    }
+  }
+}
