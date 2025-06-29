@@ -6,7 +6,7 @@
   background-color: var(--background-color-4);
   text-align: center;
   position: relative;
-  padding: 64px;
+  padding: 96px 64px;
 }
 
 .contact .heading {

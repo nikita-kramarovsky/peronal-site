@@ -1,7 +1,7 @@
 import { Text } from '../../atoms/Text';
 import { HeadingWithUnderline } from '../../molecules/HeadingWithUnderline';
 import { SkillCard } from '../../molecules/SkillCard';
-import { skillGroupsWithIcons } from '../../../constants/skills';
+import { skillGroupsWithIcons } from './constants';
 import { useTranslation } from 'react-i18next';
 import './TechnicalSkillsBlock.css';
 
