@@ -1,11 +1,13 @@
 import React from 'react';
+import { MDXProvider } from '@mdx-js/react';
 import { Heading } from '../../atoms/Heading';
 import { Text } from '../../atoms/Text';
+import MDXComponents from './MDXComponents';
 import './MDXRenderer.css';
+import './MDXComponents.css';
 
-// Import MDXComponent type from posts
-import { postMap } from '../../../pages/PostPage/posts';
-type MDXComponent = typeof postMap[keyof typeof postMap];
+// Import MDXComponent type from postUtils
+import { MDXComponent } from '../../../postUtils';
 
 interface MDXRendererProps {
   Component: MDXComponent;
@@ -13,6 +15,10 @@ interface MDXRendererProps {
 
 const MDXRenderer: React.FC<MDXRendererProps> = ({ Component }) => {
   const { frontmatter } = Component || {};
+  
+  // Debug: Check if components are being provided
+  console.log('MDXRenderer - Component:', Component);
+  console.log('MDXRenderer - MDXComponents:', Object.keys(MDXComponents));
   
   // Format the date if available
   const formattedDate = frontmatter?.date 
@@ -39,7 +45,9 @@ const MDXRenderer: React.FC<MDXRendererProps> = ({ Component }) => {
       
       {/* The MDX content */}
       <div className="mdx-body">
-        <Component />
+        <MDXProvider components={MDXComponents}>
+          <Component />
+        </MDXProvider>
       </div>
     </div>
   );

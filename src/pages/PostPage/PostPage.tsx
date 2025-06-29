@@ -2,7 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import MDXRenderer from '../../components/organisms/MDX/MDXRenderer'
 import { Breadcrumbs } from '../../components/molecules/Breadcrumbs'
-import { postMap, getLatestPostSlug, posts } from './posts'
+import { postMap, getLatestPostSlug, getPostBySlug } from '../../postUtils'
 import './PostPage.css'
 
 export default function PostPage() {
@@ -21,7 +21,7 @@ export default function PostPage() {
   }, [slug, navigate])
   
   const Post = slug && postMap[slug] ? postMap[slug] : null
-  const currentPost = posts.find(post => post.slug === slug)
+  const currentPost = slug ? getPostBySlug(slug) : null
 
   if (!Post) return <div className="post-not-found">Post not found.</div>
 

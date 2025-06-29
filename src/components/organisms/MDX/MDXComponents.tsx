@@ -101,10 +101,16 @@ const MDXComponents = {
       <table className="mdx-table" {...props} />
     </div>
   ),
-  th: (props: React.ThHTMLAttributes<HTMLTableHeaderCellElement>) => (
+  thead: (props: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <thead className="mdx-thead" {...props} />
+  ),
+  tbody: (props: React.HTMLAttributes<HTMLTableSectionElement>) => (
+    <tbody className="mdx-tbody" {...props} />
+  ),
+  th: (props: React.ThHTMLAttributes<HTMLTableCellElement>) => (
     <th className="mdx-th" {...props} />
   ),
-  td: (props: React.TdHTMLAttributes<HTMLTableDataCellElement>) => (
+  td: (props: React.TdHTMLAttributes<HTMLTableCellElement>) => (
     <td className="mdx-td" {...props} />
   ),
   tr: (props: React.HTMLAttributes<HTMLTableRowElement>) => (
