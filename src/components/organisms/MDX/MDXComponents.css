@@ -16,7 +16,8 @@
 .mdx-paragraph {
   margin-bottom: 1.5rem;
   line-height: 1.7;
-  font-size: 1.1rem;
+  font-size: var(--font-size-medium);
+  color: var(--text-primary);
 }
 
 /* Lists */
@@ -27,7 +28,8 @@
 
 .mdx-list-item {
   margin-bottom: 0.5em;
-  font-size: 1.1rem;
+  font-size: var(--font-size-medium);
+  color: var(--text-primary);
 }
 
 .mdx-ul {
@@ -68,11 +70,12 @@
   overflow-x: auto;
   margin: 1.5rem 0;
   border: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-small);
 }
 
 .mdx-code {
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-  font-size: 0.9rem;
+  font-size: var(--font-size-small);
   color: var(--text-primary);
   background-color: var(--background-color-2);
   padding: 0.2em 0.4em;
@@ -82,6 +85,7 @@
 .mdx-pre .mdx-code {
   padding: 0;
   background-color: var(--color-transparent);
+  font-size: inherit;
 }
 
 /* Blockquotes */
@@ -90,7 +94,8 @@
   padding-left: 1.5rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: var(--text-primary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-medium);
 }
 
 /* Images */
@@ -105,7 +110,7 @@
 /* Horizontal rule */
 .mdx-hr {
   height: 2px;
-  background-color: var(--background-color-1);
+  background-color: var(--color-border-subtle);
   border: none;
   margin: 2rem 0;
 }
@@ -129,15 +134,18 @@
   font-weight: 600;
   text-align: left;
   padding: 0.75rem 1rem;
+  font-size: var(--font-size-medium);
 }
 
 .mdx-td {
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--background-color-1);
+  border-top: 1px solid var(--color-border-subtle);
+  color: var(--text-primary);
+  font-size: var(--font-size-medium);
 }
 
 .mdx-tr:nth-child(even) {
-  background-color: var(--background-color-2);
+  background-color: var(--background-alt2);
 }
 
 /* Code syntax highlighting styles */

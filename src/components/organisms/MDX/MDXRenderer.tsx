@@ -1,10 +1,10 @@
 import React from 'react';
-import { Heading } from './atoms/Heading';
-import { Text } from './atoms/Text';
+import { Heading } from '../../atoms/Heading';
+import { Text } from '../../atoms/Text';
 import './MDXRenderer.css';
 
 // Import MDXComponent type from posts
-import { postMap } from '../pages/PostPage/posts';
+import { postMap } from '../../../pages/PostPage/posts';
 type MDXComponent = typeof postMap[keyof typeof postMap];
 
 interface MDXRendererProps {

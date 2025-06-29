@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
-import MDXRenderer from '../../components/MDXRenderer'
+import MDXRenderer from '../../components/organisms/MDX/MDXRenderer'
 import { Breadcrumbs } from '../../components/molecules/Breadcrumbs'
 import { postMap, getLatestPostSlug, posts } from './posts'
 import './PostPage.css'

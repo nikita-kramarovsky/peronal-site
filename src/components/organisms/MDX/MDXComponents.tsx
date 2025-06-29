@@ -1,9 +1,9 @@
 import React from 'react';
-import { Heading } from './atoms/Heading';
-import { Text } from './atoms/Text';
-import { Link } from './atoms/Link';
-import { HeadingWithUnderline } from './molecules/HeadingWithUnderline';
-import { Image } from './atoms/Image';
+import { Heading } from '../../atoms/Heading';
+import { Text } from '../../atoms/Text';
+import { Link } from '../../atoms/Link';
+import { HeadingWithUnderline } from '../../molecules/HeadingWithUnderline';
+import { Image } from '../../atoms/Image';
 
 // MDX Components mapping
 const MDXComponents = {
@@ -59,12 +59,10 @@ const MDXComponents = {
   
   // Links
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
-    const isExternal = props.href?.startsWith('http');
     return (
       <Link 
         href={props.href || '#'} 
         className="mdx-link"
-        target={isExternal ? '_blank' : '_self'}
       >
         {props.children}
       </Link>

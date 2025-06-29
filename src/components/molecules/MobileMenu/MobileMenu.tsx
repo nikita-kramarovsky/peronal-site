@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from '../../atoms/Link';
-import { useActiveSection } from '../../../hooks/useActiveSection';
 import { useTranslation } from 'react-i18next';
 import './MobileMenu.css';
 
@@ -14,11 +13,6 @@ type MobileMenuProps = {
 
 export const MobileMenu = ({ links }: MobileMenuProps) => {
   const { t } = useTranslation();
-  const sectionIds = links
-    .filter(link => link.sectionId)
-    .map(link => link.sectionId!);
-  
-  const activeSection = useActiveSection(sectionIds);
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -47,12 +41,12 @@ export const MobileMenu = ({ links }: MobileMenuProps) => {
             <li key={index} className="mobile-menu-link-item">
               <Link 
                 href={link.href} 
-                className={`mobile-menu-link ${link.sectionId === activeSection ? 'active' : ''}`}
+                className="mobile-menu-link"
                 onClick={closeMenu}
               >
                 <span className="mobile-menu-link-text">
                   {link.label}
-                  <div className={`mobile-menu-link-underline ${link.sectionId === activeSection ? 'active' : ''}`}></div>
+                  <div className="mobile-menu-link-underline"></div>
                 </span>
               </Link>
             </li>

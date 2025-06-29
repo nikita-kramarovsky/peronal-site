@@ -1,6 +1,5 @@
 import { Link } from '../../atoms/Link';
 import { MobileMenu } from '../../molecules/MobileMenu';
-import { useActiveSection } from '../../../hooks/useActiveSection';
 import LogoTitle from './logo-title.svg?react';
 import { useTranslation } from 'react-i18next';
 import './Navbar.css';
@@ -17,12 +16,6 @@ export const Navbar = () => {
     { href: '/posts', label: t('navigation.blog') }
   ];
   
-  // Extract section IDs for the active section hook
-  const sectionIds = navLinks
-    .filter(link => link.sectionId)
-    .map(link => link.sectionId!);
-    
-  const activeSection = useActiveSection(sectionIds);
   
   return (
     <nav className="navbar">
@@ -38,10 +31,10 @@ export const Navbar = () => {
             <li key={index} className="navbar-link-item">
               <Link 
                 href={link.href} 
-                className={`navbar-link ${link.sectionId === activeSection ? 'active' : ''}`}
+                className="navbar-link"
               >
                 {link.label}
-                <div className={`navbar-link-underline ${link.sectionId === activeSection ? 'active' : ''}`}></div>
+                <div className="navbar-link-underline"></div>
               </Link>
             </li>
           ))}
