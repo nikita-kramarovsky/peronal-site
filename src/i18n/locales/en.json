@@ -16,50 +16,50 @@
   "about": {
     "title": "About Me",
     "companiesTitle": "Companies I've Worked With",
-    "description": "Principal Engineer with 10+ years of experience leading high-performing teams and delivering scalable solutions across mobile and web platforms. Passionate about technical excellence, team growth, and leveraging cutting-edge technologies to drive innovation."
+    "description": "I'm an engineering leader with 10+ years of experience building web and mobile platforms, building & leading teams, and architecting scalable systems. I've delivered high-impact products across industries, with a focus on clarity, velocity, and long-term maintainability."
   },
   "projects": {
     "title": "Projects",
-    "description": "Throughout my career, I've led the development of various impactful projects across different industries. Here are some of the key projects I've worked on.",
+    "description": "A selection of the platforms and tools I've helped build. Architected for scale, designed for usability, and delivered by high-performing teams.",
     "spindl": {
       "title": "Spindl Platform",
-      "description": "Architected and built a full platform-as-a-service (like Supabase) for powering Red Thread's projects. Modular systems for identity, data, media, communication, and LMS with custom infrastructure deployment.",
+      "description": "Modular platform-as-a-service powering multiple products. Includes identity, data, media, messaging, and LMS services. Fully infrastructure-as-code with scalable, cloud-native design.",
       "client": "Red Thread Innovations"
     },
-    "figmaExporter": {
+    "figma_exporter": {
       "title": "Figma Exporter", 
-      "description": "CLI tool that extracts components from Figma and generates full-fledged projects in React, React Native, etc. Integrates design systems, supports theming, and accelerates UI engineering workflows."
+      "description": "CLI tool that turns Figma components into full codebases. Generates React, React Native, and more with design token support. Speeds up UI implementation and enforces consistency. Integrates deeply with design systems and theming workflows."
     },
-    "capitalOne": {
+    "vivid_seats": {
       "title": "Capital One Entertainment",
-      "description": "A high-end white-label ticketing experience built exclusively for Capital One users. Required tight UX polish, partner compliance, and performance for scale."
+      "description": "Premium white-label ticketing app for Capital One users. Handled complex UX, partner requirements, and legal compliance. Optimized for high-volume traffic and partner branding. Delivered under tight timelines with enterprise polish."
     },
-    "myRogers": {
+    "myrogers": {
       "title": "MyRogers",
-      "description": "Major telecom app rearchitected from the ground up. Influenced the design, led performance optimization, and oversaw Jenkins CI setup for millions of users.",
+      "description": "Rebuilt core Rogers mobile app from the ground up. Led performance tuning, design integration, and CI pipeline setup. App serves millions of users across Canada. Improved architecture, UX, and release velocity.",
       "client": "Rogers"
     },
-    "hearstTv": {
+    "hearst_tv": {
       "title": "Hearst TV",
-      "description": "FireTV apps for 26 local channels. Managed custom video player, codec fixes, and brand-specific packaging for streaming media delivery.",
+      "description": "Developed 26 branded FireTV apps for local stations. Built custom video player, codec handling, and dynamic theming. Delivered scalable deployment strategy with reusable core.",
       "client": "Hearst"
     },
-    "timHortons": {
+    "tim_hortons": {
       "title": "Tim Hortons",
-      "description": "Native BB10 app with full feature set including NFC payments — rare and highly platform-specific mobile payment implementation."
+      "description": "Native BB10 app for ordering, rewards, and NFC payments. Rare mobile payment support for the platform at the time. Handled custom UI and system-level integrations."
     }
   },
   "skills": {
     "title": "Technical Skills",
-    "description": "I have expertise in a wide range of technologies across the full software stack. My experience includes building and leading teams to develop scalable, high-performance applications for both web and mobile platforms.",
+    "description": "From app development to infrastructure automation, I bring experience across frontend, mobile, backend, and cloud. I specialize in system design, team enablement, and delivering fast, scalable products across web and mobile.",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend", 
-      "mobile": "Mobile",
+      "mobile_tv": "Mobile & TV",
       "languages": "Languages",
       "databases": "Databases",
       "testing": "Testing",
-      "devops_&_tools": "DevOps & Tools"
+      "devops_tools": "DevOps & Tools"
     }
   },
   "contact": {

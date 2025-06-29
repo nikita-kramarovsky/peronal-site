@@ -9,7 +9,7 @@ export const skills: Record<string, string[]> = {
     'React', 'Angular', 'HTML', 'CSS', 'SCSS', 'Bootstrap', 'MUI', 'Next.js', 'Gatsby', 'MobX', 'Redux'
   ],
   Mobile: [
-    'Android', 'iOS', 'React Native', 'BlackBerry 10'
+    'Android', 'iOS', 'React Native', 'BlackBerry 10', 'FireTV'
   ],
   Languages: [
     'JavaScript', 'TypeScript', 'Kotlin', 'Swift', 'Java', 'Objective-C', 'Python'
@@ -54,7 +54,7 @@ export const skillGroupsWithIcons: SkillGroup[] = [
     skills: skills.Backend
   },
   {
-    title: 'Mobile',
+    title: 'Mobile & TV',
     icon: 'mobile',
     skills: skills.Mobile
   },
