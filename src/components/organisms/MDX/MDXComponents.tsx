@@ -3,6 +3,7 @@ import { Heading } from '../../atoms/Heading';
 import { Text } from '../../atoms/Text';
 import { Link } from '../../atoms/Link';
 import { Image } from '../../atoms/Image';
+import { CodeBlock } from '../../atoms/CodeBlock';
 
 // MDX Components mapping
 const MDXComponents = {
@@ -75,9 +76,23 @@ const MDXComponents = {
   em: (props: React.HTMLAttributes<HTMLElement>) => (
     <em className="mdx-emphasis" {...props} />
   ),
-  code: (props: React.HTMLAttributes<HTMLElement>) => (
-    <code className="mdx-code" {...props} />
-  ),
+  code: (props: React.HTMLAttributes<HTMLElement> & { className?: string }) => {
+    // Check if this is an inline code or block code
+    const isInline = !props.className?.includes('language-');
+    
+    if (isInline) {
+      return <code className="mdx-code" {...props} />;
+    }
+    
+    return (
+      <CodeBlock 
+        className={props.className} 
+        language={props.className?.replace('language-', '')}
+      >
+        {props.children as string}
+      </CodeBlock>
+    );
+  },
   
   // Other elements
   blockquote: (props: React.BlockquoteHTMLAttributes<HTMLQuoteElement>) => (

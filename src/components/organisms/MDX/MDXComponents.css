@@ -148,8 +148,9 @@
 .mdx-code {
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   font-size: var(--font-size-small);
+  font-weight: 600;
   color: var(--text-primary);
-  background-color: var(--background-color-2);
+  background-color: var(--background-color-1);
   padding: 0.2em 0.4em;
   border-radius: 3px;
 }
@@ -230,77 +231,4 @@
 .mdx-tbody .mdx-tr:hover {
   background-color: var(--black-100); /* Changed for better readability and hover feedback */
   transition: background-color 0.2s ease;
-}
-
-/* Code syntax highlighting styles - Dark mode (adjusted for better contrast) */
-.mdx-pre .token.comment,
-.mdx-pre .token.prolog,
-.mdx-pre .token.doctype,
-.mdx-pre .token.cdata {
-  color: var(--black-400); /* Sufficient contrast */
-  font-style: italic;
-}
-
-.mdx-pre .token.punctuation {
-  color: var(--black-300); /* Sufficient contrast */
-}
-
-.mdx-pre .token.namespace {
-  opacity: 0.7;
-}
-
-.mdx-pre .token.property,
-.mdx-pre .token.tag,
-.mdx-pre .token.boolean,
-.mdx-pre .token.number,
-.mdx-pre .token.constant,
-.mdx-pre .token.symbol {
-  color: var(--amber-orange-400); /* Sufficient contrast */
-}
-
-.mdx-pre .token.selector,
-.mdx-pre .token.attr-name,
-.mdx-pre .token.string,
-.mdx-pre .token.char,
-.mdx-pre .token.builtin {
-  color: var(--army-green-200); /* Improved contrast */
-}
-
-.mdx-pre .token.operator,
-.mdx-pre .token.entity,
-.mdx-pre .token.url,
-.mdx-pre .language-css .token.string,
-.mdx-pre .style .token.string,
-.mdx-pre .token.variable {
-  color: var(--celestial-blue-100); /* Improved contrast */
-}
-
-.mdx-pre .token.atrule,
-.mdx-pre .token.attr-value,
-.mdx-pre .token.keyword {
-  color: var(--amber-orange-300); /* Improved contrast, using a brighter amber */
-  font-weight: bold;
-}
-
-.mdx-pre .token.function,
-.mdx-pre .token.class-name {
-  color: var(--amber-orange-300); /* Consistent with keywords for visibility */
-}
-
-.mdx-pre .token.regex,
-.mdx-pre .token.important {
-  color: var(--pastel-orange-300); /* Sufficient contrast */
-}
-
-.mdx-pre .token.important,
-.mdx-pre .token.bold {
-  font-weight: bold;
-}
-
-.mdx-pre .token.italic {
-  font-style: italic;
-}
-
-.mdx-pre .token.entity {
-  cursor: help;
 }

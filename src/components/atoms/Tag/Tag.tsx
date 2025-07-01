@@ -7,7 +7,7 @@ interface TagProps {
 
 export function Tag({ children, className = '' }: TagProps) {
   return (
-    <span className={`tag ${className}`}>
+    <span className={`my-tag ${className}`}>
       {children}
     </span>
   )
