@@ -2,16 +2,15 @@ import React from 'react';
 import { Heading } from '../../atoms/Heading';
 import { Text } from '../../atoms/Text';
 import { Link } from '../../atoms/Link';
-import { HeadingWithUnderline } from '../../molecules/HeadingWithUnderline';
 import { Image } from '../../atoms/Image';
 
 // MDX Components mapping
 const MDXComponents = {
   // Headings
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-    <HeadingWithUnderline level="h1" className="mdx-heading">
+    <Heading level="h1" className="mdx-heading">
       {props.children}
-    </HeadingWithUnderline>
+    </Heading>
   ),
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <Heading level="h2" className="mdx-heading">

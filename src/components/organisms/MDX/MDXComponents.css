@@ -10,8 +10,36 @@
 .mdx-heading {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  color: var(--black-800);
+  color: var(--text-primary);
+  font-weight: 600;
 }
+
+.mdx-heading.h1 {
+  font-size: var(--font-size-h2);
+}
+
+.mdx-heading.h2 {
+  font-size: var(--font-size-h3);
+  border-bottom: 2px solid var(--army-green-400); /* Changed for better visibility */
+  padding-bottom: 0.3em;
+}
+
+.mdx-heading.h3 {
+  font-size: var(--font-size-h4);
+}
+
+.mdx-heading.h4 {
+  font-size: var(--font-size-h5);
+}
+
+.mdx-heading.h5 {
+  font-size: var(--font-size-h6);
+}
+
+.mdx-heading.h6 {
+  font-size: var(--font-size-small);
+}
+
 
 /* Paragraphs */
 .mdx-paragraph {
@@ -24,30 +52,30 @@
 /* Lists */
 .mdx-list {
   margin: 1.2rem 0 1.5rem 0;
-  padding-left: 1.5rem;
+  padding-left: 0;
   line-height: 1.7;
+  color: var(--text-primary);
 }
 
 .mdx-list-item {
   margin-bottom: 0.5em;
   font-size: var(--font-size-medium);
   color: var(--text-primary);
-  position: relative;
+  margin-left: 1.5em;
 }
 
 .mdx-ul {
   list-style-type: none;
 }
 
-.mdx-ul .mdx-list-item::before {
+.mdx-ul > .mdx-list-item::before {
   content: '▸';
   color: var(--army-green-600);
+  background-color: initial;
   font-weight: bold;
-  position: absolute;
-  left: -1.2em;
-  top: 50%;
-  transform: translateY(-50%);
-  line-height: 1;
+  margin-right: 0.5em;
+  margin-top: 0.1em;
+  flex-shrink: 0;
 }
 
 .mdx-ol {
@@ -55,11 +83,11 @@
   counter-reset: ol-counter;
 }
 
-.mdx-ol .mdx-list-item {
+.mdx-ol > .mdx-list-item {
   counter-increment: ol-counter;
 }
 
-.mdx-ol .mdx-list-item::before {
+.mdx-ol > .mdx-list-item::before {
   content: counter(ol-counter);
   background-color: var(--army-green-400);
   color: var(--color-white);
@@ -71,34 +99,37 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: absolute;
-  left: -1.8em;
-  top: 50%;
-  transform: translateY(-50%);
-  line-height: 1;
+  margin-right: 0.5em;
+  margin-top: 0.1em;
+  flex-shrink: 0;
+}
+
+/* Nested list spacing */
+.mdx-list .mdx-list {
+  margin: 0.5em 0;
 }
 
 /* Links */
 .mdx-link {
-  color: var(--primary-color) !important;
+  color: var(--celestial-blue-700) !important; /* Changed for better accessibility */
   text-decoration: none;
   border-bottom: 1px solid var(--color-transparent);
   transition: border-color 0.2s;
 }
 
 .mdx-link:hover {
-  border-bottom-color: var(--primary-color);
+  border-bottom-color: var(--tertiary-color);
 }
 
 /* Text formatting */
 .mdx-strong {
   font-weight: 600;
-  color: var(--black-800);
+  color: var(--text-primary);
 }
 
 .mdx-emphasis {
   font-style: italic;
-  color: var(--black-700);
+  color: var(--text-primary);
 }
 
 /* Code blocks */
@@ -111,13 +142,14 @@
   border: 1px solid var(--black-700);
   font-size: var(--font-size-small);
   box-shadow: 0 4px 12px var(--color-shadow-medium);
+  color: var(--black-100);
 }
 
 .mdx-code {
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   font-size: var(--font-size-small);
-  color: var(--black-800);
-  background-color: var(--black-100);
+  color: var(--text-primary);
+  background-color: var(--background-color-2);
   padding: 0.2em 0.4em;
   border-radius: 3px;
 }
@@ -162,6 +194,10 @@
 /* Tables */
 .mdx-table-container {
   overflow-x: auto;
+  background-color: var(--color-white);
+  border-radius: 12px;
+  border: 2px solid var(--secondary-color);
+  box-shadow: 0 2px 8px var(--color-shadow-light);
 }
 
 .mdx-table {
@@ -172,42 +208,41 @@
 }
 
 .mdx-th {
-  background-color: var(--army-green-100);
-  color: var(--army-green-800);
+  background-color: var(--background-color-1); /* Changed for better theme integration */
+  color: var(--text-primary); /* Changed for better theme integration */
   font-weight: 600;
   text-align: left;
   padding: 0.75rem 1rem;
   font-size: var(--font-size-medium);
-  border-bottom: 2px solid var(--army-green-200);
+  border-bottom: 2px solid var(--black-800); /* Changed for better visibility */
 }
 
 .mdx-td {
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--army-green-100);
   color: var(--text-primary);
   font-size: var(--font-size-medium);
 }
 
 .mdx-tbody .mdx-tr:nth-child(even) {
-  background-color: var(--army-green-50);
+  background-color: var(--black-50); /* Changed for better readability */
 }
 
 .mdx-tbody .mdx-tr:hover {
-  background-color: var(--army-green-100);
+  background-color: var(--black-100); /* Changed for better readability and hover feedback */
   transition: background-color 0.2s ease;
 }
 
-/* Code syntax highlighting styles - Dark mode */
+/* Code syntax highlighting styles - Dark mode (adjusted for better contrast) */
 .mdx-pre .token.comment,
 .mdx-pre .token.prolog,
 .mdx-pre .token.doctype,
 .mdx-pre .token.cdata {
-  color: var(--black-400);
+  color: var(--black-400); /* Sufficient contrast */
   font-style: italic;
 }
 
 .mdx-pre .token.punctuation {
-  color: var(--black-300);
+  color: var(--black-300); /* Sufficient contrast */
 }
 
 .mdx-pre .token.namespace {
@@ -220,7 +255,7 @@
 .mdx-pre .token.number,
 .mdx-pre .token.constant,
 .mdx-pre .token.symbol {
-  color: var(--amber-orange-400);
+  color: var(--amber-orange-400); /* Sufficient contrast */
 }
 
 .mdx-pre .token.selector,
@@ -228,7 +263,7 @@
 .mdx-pre .token.string,
 .mdx-pre .token.char,
 .mdx-pre .token.builtin {
-  color: var(--army-green-300);
+  color: var(--army-green-200); /* Improved contrast */
 }
 
 .mdx-pre .token.operator,
@@ -237,24 +272,24 @@
 .mdx-pre .language-css .token.string,
 .mdx-pre .style .token.string,
 .mdx-pre .token.variable {
-  color: var(--celestial-blue-300);
+  color: var(--celestial-blue-100); /* Improved contrast */
 }
 
 .mdx-pre .token.atrule,
 .mdx-pre .token.attr-value,
 .mdx-pre .token.keyword {
-  color: var(--celestial-blue-400);
+  color: var(--amber-orange-300); /* Improved contrast, using a brighter amber */
   font-weight: bold;
 }
 
 .mdx-pre .token.function,
 .mdx-pre .token.class-name {
-  color: var(--amber-orange-300);
+  color: var(--amber-orange-300); /* Consistent with keywords for visibility */
 }
 
 .mdx-pre .token.regex,
 .mdx-pre .token.important {
-  color: var(--pastel-orange-300);
+  color: var(--pastel-orange-300); /* Sufficient contrast */
 }
 
 .mdx-pre .token.important,
@@ -268,9 +303,4 @@
 
 .mdx-pre .token.entity {
   cursor: help;
-}
-
-/* Default text color for code blocks */
-.mdx-pre {
-  color: var(--black-100);
 }

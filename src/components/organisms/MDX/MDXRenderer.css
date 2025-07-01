@@ -9,14 +9,14 @@
 
 .mdx-title {
   margin-bottom: 0.5rem !important;
-  font-size: 2.8rem !important;
-  color: var(--text-primary) !important;
+  font-size: var(--font-size-h1) !important; /* Mapped to h1 size variable */
+  color: var(--text-primary) !important; /* Consistent semantic variable */
   font-weight: 800 !important;
   letter-spacing: -0.5px !important;
 }
 
 .mdx-date {
-  color: var(--text-primary) !important;
+  color: var(--text-primary) !important; /* Consistent semantic variable */
   font-style: italic;
 }
 
@@ -25,134 +25,8 @@
   line-height: 1.7;
 }
 
-.mdx-body h1, 
-.mdx-body h2, 
-.mdx-body h3, 
-.mdx-body h4, 
-.mdx-body h5, 
-.mdx-body h6 {
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
-  color: var(--text-primary);
-  font-weight: 600;
-}
+/* Removed specific styling for h1-h6, p, ul, ol, li, a, strong, em, pre, code, blockquote, img, hr, table
+   as these are now handled by MDXComponents.css to avoid conflicts and centralize styling.
+   MDXComponents.css now uses semantic variables for these elements. */
 
-.mdx-body h1 {
-  font-size: 2.4rem;
-}
-
-.mdx-body h2 {
-  font-size: 2rem;
-  border-bottom: 2px solid var(--background-color-1);
-  padding-bottom: 0.3em;
-}
-
-.mdx-body h3 {
-  font-size: 1.5rem;
-}
-
-.mdx-body p {
-  margin-bottom: 1.5rem;
-  color: var(--text-primary);
-  font-size: 1.1rem;
-}
-
-.mdx-body strong {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.mdx-body em {
-  font-style: italic;
-}
-
-.mdx-body ul, 
-.mdx-body ol {
-  margin: 1.5rem 0 1.5rem 1.5rem;
-  color: var(--text-primary);
-}
-
-.mdx-body li {
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
-}
-
-.mdx-body a {
-  color: var(--primary-color);
-  text-decoration: none;
-  border-bottom: 1px solid var(--color-transparent);
-  transition: border-color 0.2s ease;
-}
-
-.mdx-body a:hover {
-  border-bottom-color: var(--primary-color);
-}
-
-.mdx-body pre {
-  background-color: var(--background-color-2);
-  border-radius: 8px;
-  padding: 1.2rem;
-  overflow-x: auto;
-  margin: 1.5rem 0;
-  border: 1px solid var(--color-border-subtle);
-}
-
-.mdx-body code {
-  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  background-color: var(--background-color-2);
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
-}
-
-.mdx-body pre code {
-  padding: 0;
-  background-color: var(--color-transparent);
-}
-
-.mdx-body blockquote {
-  border-left: 4px solid var(--primary-color);
-  padding-left: 1.5rem;
-  margin: 1.5rem 0;
-  font-style: italic;
-  color: var(--text-primary);
-}
-
-.mdx-body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-  display: block;
-  margin: 1.5rem auto;
-}
-
-.mdx-body hr {
-  height: 2px;
-  background-color: var(--background-color-1);
-  border: none;
-  margin: 2rem 0;
-}
-
-/* Tables */
-.mdx-body table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.mdx-body th {
-  background-color: var(--background-color-1);
-  color: var(--text-primary);
-  font-weight: 600;
-  text-align: left;
-  padding: 0.75rem 1rem;
-}
-
-.mdx-body td {
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--background-color-1);
-}
-
-.mdx-body tr:nth-child(even) {
-  background-color: var(--background-color-2);
-}
+/* If you need specific overrides or non-MDX component related base styles, add them here. */
