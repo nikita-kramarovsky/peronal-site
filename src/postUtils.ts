@@ -47,12 +47,6 @@ export const posts: PostMetadata[] = Object.entries(postModules).map(([path, mod
   };
 });
 
-// Create a map for easier lookup
-export const postMap: Record<string, MDXComponent> = posts.reduce((acc, post) => {
-  acc[post.slug] = post.component;
-  return acc;
-}, {} as Record<string, MDXComponent>);
-
 // Sort posts by date (newest first)
 export const sortedPosts = [...posts].sort((a, b) => 
   new Date(b.date).getTime() - new Date(a.date).getTime()

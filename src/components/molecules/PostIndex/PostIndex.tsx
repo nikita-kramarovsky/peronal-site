@@ -88,7 +88,7 @@ export const PostIndex: React.FC<PostIndexProps> = ({ className }) => {
               className="post-index__link"
               type="button"
             >
-              {heading.text}
+              <span className="post-index__link-text">{heading.text}</span>
             </button>
           </li>
         ))}

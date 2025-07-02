@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import MDXRenderer from '../../components/organisms/MDX/MDXRenderer'
 import { Breadcrumbs } from '../../components/molecules/Breadcrumbs'
 import { PostIndex } from '../../components/molecules/PostIndex'
-import { postMap, getLatestPostSlug, getPostBySlug } from '../../postUtils'
+import { getLatestPostSlug, getPostBySlug } from '../../postUtils'
 import './PostPage.css'
 
 export default function PostPage() {
@@ -21,10 +21,9 @@ export default function PostPage() {
     }
   }, [slug, navigate])
   
-  const Post = slug && postMap[slug] ? postMap[slug] : null
   const currentPost = slug ? getPostBySlug(slug) : null
 
-  if (!Post) return <div className="post-not-found">Post not found.</div>
+  if (!currentPost) return <div className="post-not-found">Post not found.</div>
 
   const breadcrumbItems = [
     { label: 'Posts', path: '/posts' },
@@ -36,7 +35,7 @@ export default function PostPage() {
       <div className="post-content">
         <div className="post-content__body">
           <Breadcrumbs items={breadcrumbItems} />
-          <MDXRenderer Component={Post} />
+          <MDXRenderer post={currentPost} />
         </div>
         <div className="post-content__sidebar">
           <PostIndex />

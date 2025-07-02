@@ -7,41 +7,46 @@ import './MDXRenderer.css';
 import './MDXComponents.css';
 
 // Import MDXComponent type from postUtils
-import { MDXComponent } from '../../../postUtils';
+import { PostMetadata } from '../../../postUtils';
 
 interface MDXRendererProps {
-  Component: MDXComponent;
+  post: PostMetadata;
 }
 
-const MDXRenderer: React.FC<MDXRendererProps> = ({ Component }) => {
-  const { frontmatter } = Component || {};
-  
+const MDXRenderer: React.FC<MDXRendererProps> = ({ post }) => {
+  const { 
+    component: Component,
+    date,
+    title
+  } = post
+
   // Debug: Check if components are being provided
   console.log('MDXRenderer - Component:', Component);
   console.log('MDXRenderer - MDXComponents:', Object.keys(MDXComponents));
   
   // Format the date if available
-  const formattedDate = frontmatter?.date 
-    ? new Date(frontmatter.date).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      }) 
-    : null;
+  const formattedDate = new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
 
   return (
     <div className="mdx-renderer">
-      {/* Header with title and date from frontmatter */}
-      {frontmatter?.title && (
-        <header className="mdx-header">
-          <Heading level="h1" className="mdx-title">{frontmatter.title}</Heading>
-          {formattedDate && (
-            <Text size="small" className="mdx-date">
-              {formattedDate}
-            </Text>
-          )}
-        </header>
-      )}
+      {/* Header with title, date and read time */}
+      <header className="mdx-header">
+        <Heading level="h1" className="mdx-title">
+          {title}
+        </Heading>
+        <div className="mdx-meta">
+          <Text size="small" className="mdx-date">
+            {formattedDate}
+          </Text>
+          <Text size="small" className="mdx-read-time">
+            {5} min read
+          </Text>
+        </div>
+      </header>
       
       {/* The MDX content */}
       <div className="mdx-body">
