@@ -4,11 +4,13 @@
   width: 100%;
   background-color: var(--background-color-2);
   flex-grow: 1;
+  align-items: center;
 }
 
 .post-content {
   text-align: left;
   padding: 48px 64px;
+  max-width: 1200px;
   display: flex;
   justify-content: center;
 }
@@ -18,16 +20,8 @@
   width: 100%;
 }
 
-.post-content h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-primary);
-}
-
-.post-content p, .post-content ul, .post-content ol {
-  margin-bottom: 1.2rem;
-  line-height: 1.6;
-  color: var(--text-primary);
+.post-content__sidebar {
+  margin-left: 48px;
 }
 
 .post-not-found {
@@ -47,5 +41,11 @@
   .post-layout {
     flex-direction: column;
     min-height: auto;
+  }
+}
+
+@media (max-width: 1300px) {
+  .post-content__sidebar {
+    margin-left: 0;
   }
 }

@@ -2,29 +2,6 @@
   margin: 0 auto;
 }
 
-.mdx-header {
-  margin-bottom: 2rem;
-  text-align: left;
-}
-
-.mdx-title {
-  margin-bottom: 0.5rem !important;
-  font-size: var(--font-size-h1) !important; /* Mapped to h1 size variable */
-  color: var(--text-primary) !important; /* Consistent semantic variable */
-  font-weight: 800 !important;
-  letter-spacing: -0.5px !important;
-}
-
-.mdx-date {
-  color: var(--text-primary) !important; /* Consistent semantic variable */
-  font-style: italic;
-}
-
-.mdx-body {
-  /* Base styles for MDX content */
-  line-height: 1.7;
-}
-
 /* Removed specific styling for h1-h6, p, ul, ol, li, a, strong, em, pre, code, blockquote, img, hr, table
    as these are now handled by MDXComponents.css to avoid conflicts and centralize styling.
    MDXComponents.css now uses semantic variables for these elements. */
