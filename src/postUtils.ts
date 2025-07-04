@@ -55,6 +55,20 @@ export const sortedPosts = [...posts].sort((a, b) =>
 // Get the latest post slug
 export const getLatestPostSlug = () => sortedPosts[0]?.slug || null;
 
+// Get previous and next posts based on date sort order
+export const getAdjacentPosts = (currentSlug: string): { previous: PostMetadata | null, next: PostMetadata | null } => {
+  const currentIndex = sortedPosts.findIndex(post => post.slug === currentSlug);
+  
+  if (currentIndex === -1) {
+    return { previous: null, next: null };
+  }
+  
+  return {
+    previous: currentIndex > 0 ? sortedPosts[currentIndex - 1] : null, // Newer post
+    next: currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null // Older post
+  };
+};
+
 // Get post by slug
 export const getPostBySlug = (slug: string): PostMetadata | undefined => {
   return posts.find(post => post.slug === slug);
