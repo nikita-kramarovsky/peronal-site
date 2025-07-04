@@ -45,7 +45,7 @@ export const ContactForm = () => {
       } else {
         throw new Error('Form submission failed');
       }
-    } catch (err) {
+    } catch {
       setError('Failed to send message. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -77,9 +77,11 @@ export const ContactForm = () => {
       <input type="hidden" name="form-name" value="contact" />
       
       {/* Honeypot field for spam protection */}
-      <div hidden>
-        <input name="bot-field" />
-      </div>
+      <p hidden>
+        <label>
+          Don't fill this out if you're human: <input name="bot-field" />
+        </label>
+      </p>
 
       {error && (
         <div className="contact-form__error">

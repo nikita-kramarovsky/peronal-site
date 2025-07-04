@@ -16,13 +16,13 @@ export const Footer = () => {
           <Text size="small" className="footer-title">{t('footer.description')}</Text>
         </div>
         <div className="footer-right">
-          <Link href="https://www.linkedin.com/in/your-linkedin" target="_blank" className="footer-social-link">
+          <Link href="http://linkedin.com/in/nikitakramarovsky" target="_blank" className="footer-social-link">
             {t('footer.links.linkedin')}
           </Link>
-          <Link href="https://github.com/your-github" target="_blank" className="footer-social-link">
+          <Link href="https://github.com/nikita-kramarovsky" target="_blank" className="footer-social-link">
             {t('footer.links.github')}
           </Link>
-          <Link href="mailto:your-email@example.com" className="footer-social-link">
+          <Link href="mailto:nkramarovsky@gmail.com" className="footer-social-link">
             {t('footer.links.email')}
           </Link>
         </div>
