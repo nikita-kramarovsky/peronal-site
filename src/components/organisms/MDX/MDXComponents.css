@@ -8,6 +8,7 @@
 
 /* Headings */
 .mdx-heading {
+  margin-top: 1rem;
   margin-bottom: 0.5em;
   color: var(--text-primary);
   font-weight: 600;
@@ -20,6 +21,7 @@
 .mdx-heading.h2 {
   font-size: var(--font-size-h3);
   border-bottom: 2px solid var(--army-green-400); /* Changed for better visibility */
+  margin-top: 2rem;
   padding-bottom: 0.3em;
 }
 
