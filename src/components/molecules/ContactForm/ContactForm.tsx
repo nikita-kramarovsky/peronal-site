@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../../atoms/Button';
+import { Text } from '../../atoms/Text';
+import { Heading } from '../../atoms/Heading';
 import { useTranslation } from 'react-i18next';
 import './ContactForm.css';
 
@@ -10,6 +12,9 @@ export const ContactForm = () => {
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -19,18 +24,73 @@ export const ContactForm = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          'form-name': 'contact',
+          ...formData
+        }).toString()
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (err) {
+      setError('Failed to send message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
+  if (isSubmitted) {
+    return (
+      <div className="contact-form contact-form--success">
+        <Heading level="h3">Thank you!</Heading>
+        <Text>Your message has been sent successfully. I'll get back to you soon!</Text>
+        <Button onClick={() => setIsSubmitted(false)}>
+          Send Another Message
+        </Button>
+      </div>
+    );
+  }
+
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form 
+      className="contact-form" 
+      onSubmit={handleSubmit}
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+    >
+      {/* Hidden field for Netlify */}
+      <input type="hidden" name="form-name" value="contact" />
+      
+      {/* Honeypot field for spam protection */}
+      <div hidden>
+        <input name="bot-field" />
+      </div>
+
+      {error && (
+        <div className="contact-form__error">
+          <Text className="contact-form__error-text">{error}</Text>
+        </div>
+      )}
+
       <div className="contact-form__field">
-        <label htmlFor="name" className="contact-form__label">
+        <Text className="contact-form__label" size="small">
           {t('contact.form.name')}
-        </label>
+        </Text>
         <input
           type="text"
           id="name"
@@ -39,13 +99,14 @@ export const ContactForm = () => {
           onChange={handleInputChange}
           className="contact-form__input"
           required
+          disabled={isSubmitting}
         />
       </div>
 
       <div className="contact-form__field">
-        <label htmlFor="email" className="contact-form__label">
+        <Text className="contact-form__label" size="small">
           {t('contact.form.email')}
-        </label>
+        </Text>
         <input
           type="email"
           id="email"
@@ -54,13 +115,14 @@ export const ContactForm = () => {
           onChange={handleInputChange}
           className="contact-form__input"
           required
+          disabled={isSubmitting}
         />
       </div>
 
       <div className="contact-form__field">
-        <label htmlFor="message" className="contact-form__label">
+        <Text className="contact-form__label" size="small">
           {t('contact.form.message')}
-        </label>
+        </Text>
         <textarea
           id="message"
           name="message"
@@ -69,11 +131,12 @@ export const ContactForm = () => {
           className="contact-form__textarea"
           rows={6}
           required
+          disabled={isSubmitting}
         />
       </div>
 
-      <Button type="submit" className="contact-form__submit">
-        {t('contact.form.sendMessage')}
+      <Button type="submit" className="contact-form__submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Sending...' : t('contact.form.sendMessage')}
       </Button>
     </form>
   );

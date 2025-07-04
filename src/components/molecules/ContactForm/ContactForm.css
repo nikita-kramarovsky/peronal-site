@@ -57,6 +57,35 @@
   cursor: pointer;
 }
 
+.contact-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-form__input:disabled,
+.contact-form__textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.contact-form--success {
+  text-align: center;
+  gap: 16px;
+}
+
+.contact-form__error {
+  padding: 12px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.contact-form__error-text {
+  color: rgb(239, 68, 68);
+  font-weight: 500;
+}
+
 @media (max-width: 1024px) {
   .contact-form {
     padding: 24px;
