@@ -10,8 +10,10 @@
 .post-content {
   text-align: left;
   padding: 48px 64px;
+  width: 100%;
   max-width: 1200px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
 }
 
@@ -38,6 +40,9 @@
 
 /* Responsive adjustments */
 @media (max-width: 900px) {
+  .post-content {
+    max-width: 100vw;
+  }
   .post-layout {
     flex-direction: column;
     min-height: auto;
