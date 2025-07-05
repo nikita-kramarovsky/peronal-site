@@ -197,7 +197,6 @@
 .mdx-table-container {
   overflow-x: auto;
   background-color: var(--color-white);
-  border-radius: 12px;
   border: 2px solid var(--secondary-color);
   box-shadow: 0 2px 8px var(--color-shadow-light);
 }
@@ -232,4 +231,128 @@
 .mdx-tbody .mdx-tr:hover {
   background-color: var(--black-100); /* Changed for better readability and hover feedback */
   transition: background-color 0.2s ease;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .mdx-content {
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  .mdx-blockquote > .mdx-paragraph {
+    font-size: 16px;
+  }
+  
+  .mdx-list-item {
+    font-size: 16px;
+  }
+  
+  .mdx-pre {
+    padding: 0.8rem;
+    font-size: 14px;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+  
+  .mdx-code {
+    font-size: 14px;
+  }
+  
+  .mdx-table-container {
+    font-size: 14px;
+  }
+  
+  .mdx-th,
+  .mdx-td {
+    padding: 0.5rem;
+    font-size: 14px;
+  }
+  
+  .mdx-heading.h1 {
+    font-size: 28px;
+  }
+  
+  .mdx-heading.h2 {
+    font-size: 24px;
+  }
+  
+  .mdx-heading.h3 {
+    font-size: 20px;
+  }
+  
+  .mdx-heading.h4 {
+    font-size: 18px;
+  }
+  
+  .mdx-heading.h5 {
+    font-size: 16px;
+  }
+  
+  .mdx-heading.h6 {
+    font-size: 14px;
+  }
+  
+  .mdx-blockquote {
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mdx-paragraph {
+    font-size: 14px;
+  }
+  
+  .mdx-list-item {
+    font-size: 14px;
+  }
+  
+  .mdx-pre {
+    padding: 0.6rem;
+    font-size: 12px;
+  }
+  
+  .mdx-code {
+    font-size: 12px;
+  }
+  
+  .mdx-table-container {
+    font-size: 12px;
+  }
+  
+  .mdx-th,
+  .mdx-td {
+    padding: 0.3rem;
+  }
+  
+  .mdx-heading.h1 {
+    font-size: 24px;
+  }
+  
+  .mdx-heading.h2 {
+    font-size: 20px;
+  }
+  
+  .mdx-heading.h3 {
+    font-size: 18px;
+  }
+  
+  .mdx-heading.h4 {
+    font-size: 16px;
+  }
+  
+  .mdx-heading.h5 {
+    font-size: 14px;
+  }
+  
+  .mdx-heading.h6 {
+    font-size: 12px;
+  }
+  
+  .mdx-blockquote {
+    font-size: 14px;
+    padding: 0.6rem 0.8rem;
+  }
 }

@@ -39,9 +39,16 @@
 }
 
 /* Responsive adjustments */
+@media (max-width: 1300px) {
+  .post-content__sidebar {
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .post-content {
     max-width: 100vw;
+    padding: 32px 24px;
   }
   .post-layout {
     flex-direction: column;
@@ -49,8 +56,18 @@
   }
 }
 
-@media (max-width: 1300px) {
-  .post-content__sidebar {
-    margin-left: 0;
+@media (max-width: 768px) {
+  .post-content {
+    padding: 24px 16px;
+  }
+  
+  .post-content__body {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-content {
+    padding: 16px 12px;
   }
 }
