@@ -29,9 +29,11 @@
   transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.logo-grid-item:hover .logo-image {
-  filter: grayscale(0%);
-  opacity: 1;
+@media (min-width: 1024px) {
+  .logo-grid-item:hover .logo-image {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 1200px) {

@@ -25,3 +25,9 @@
   max-width: 1200px;
   gap: 24px;
 }
+
+@media (max-width: 1024px) {
+  .contact {
+    padding: 48px 24px;
+  }
+}
