@@ -5,9 +5,9 @@ description: "From a Tintin-inspired design spark to working with AI agents, her
 tags: ["Personal Projects", "Web Development", "AI", "Design"]
 ---
 
-Welcome to my corner of the internet! If you're reading this, you're witnessing the end of a very long procrastination streak. Like many developers, I'd always wanted to build my personal site but somehow never got around to it. There was always another project, another deadline, another excuse.
+Welcome to my corner of the internet! If you're reading this, you're witnessing the end of a very long journey. Like many developers, I'd always wanted to build my personal site but somehow never got around to it. There was always another project, another deadline, and endless family obligations.
 
-But something shifted recently. I found myself wanting to write again. Not just code, but thoughts, experiences, insights. The kind of writing that builds a personal brand and connects with other developers. The problem? I needed a platform that felt authentically *mine*.
+Recently, something changed. I started wanting to write again. Not just code, but thoughts, lessons learned, and ideas. Not for clicks or content marketing, but to build something real. Something that feels authentically *mine*.
 
 ## When AI Art Sparked a Technical Vision
 
@@ -17,35 +17,37 @@ The inspiration for this site came from an unexpected place. While experimenting
 
 Armed with this visual direction, I went back to browsing other developers' sites and template galleries with fresh eyes. A few sites resonated as inspiration for layout and structure, but now I knew exactly what aesthetic I was aiming for. That AI-generated Tintin character didn't just become my avatar. It influenced my entire design direction. The warm color palette, the approachable aesthetic, even the slightly playful tone you're reading right now all traced back to that moment of creative serendipity.
 
-![Color palette showcase showing the warm tones derived from the Tintin aesthetic](/posts/starting-fresh/color-palette-showcase.png)
-
 Sometimes the best technical decisions start with a completely non-technical spark.
+
+![Color palette showcase showing the warm tones derived from the Tintin aesthetic](/posts/starting-fresh/color-palette-showcase.png)
 
 ## Choosing the Right Tools for the Job
 
 With a clear visual direction, I needed to make some practical decisions about the tech stack. I've learned that personal projects succeed when you choose tools that match both your goals and your constraints.
 
-I landed on **TypeScript + Vite + React + CSS**. Deliberately simple, deliberately focused. Here's why I ruled out the alternatives:
+I landed on **TypeScript + Vite + React + CSS**. Deliberately simple, deliberately focused. 
+
+Here's why I ruled out the alternatives:
 
 - **Docusaurus**: I experimented with it for the React-based blog system, but found myself fighting the framework for control. When you have a specific vision, opinionated frameworks can become obstacles.
 - **Next.js**: Overkill for a simple site that doesn't benefit from server-side rendering. Sometimes the simplest solution is the right solution.
-- **Gatsby**: Felt unnecessary given my requirements. I did build some quick POCs, but my past experience suggested the complexity wasn't worth it.
+- **Gatsby**: Felt unnecessary given my requirements. My past experience suggested the complexity wasn't worth it.
 
 ![Simple tech stack diagram - TypeScript + Vite + React + CSS](/posts/starting-fresh/tech-stack-diagram.png)
 
-The lesson here isn't that these frameworks are bad. They're excellent for their intended use cases. But personal projects give you the luxury of optimizing for exactly what you need, nothing more.
+The lesson here isn't that these frameworks are bad. They're excellent for their intended use cases. But personal projects give you the luxury of optimizing for exactly what you need, and nothing more.
 
-## Working with AI Terminal Agents: The Reality Check
+## Working with AI Agents: The Reality Check
 
-I decided to work with AI terminal agents for most of the development work. Both Claude and Gemini. Having used AI assistants on previous projects, I had realistic expectations about their capabilities and limitations. This project confirmed many of my earlier observations while revealing some new insights.
+I decided to work with CLI AI agents for most of the development work. I used both Claude and Gemini. Having used AI assistants on previous projects, I had realistic expectations about their capabilities and limitations. This project confirmed many of my earlier observations while revealing some new insights.
 
-**Claude** proved excellent at delivering results, though it sometimes takes time to find everything it's looking for. Think of it as the thorough, methodical developer on your team. Reliable, but not always the fastest.
+**Claude** proved excellent at delivering results, although it does take it's sweet time to find everything it's looking for (almost everytime). Think of it as the thorough, methodical developer on your team. Reliable, but not always the fastest.
 
 **Gemini** surprised me with how quickly it could search and locate things, but the terminal experience left much to be desired when reviewing changes. It felt like working with someone who could find anything instantly but struggled to explain what they'd found.
 
 ![Claude Code terminal interaction showing AI-assisted development workflow](/posts/starting-fresh/claude-code-terminal.png)
 
-Both agents handled project creation, component work, and layout implementation reasonably well. But here's the honest truth: they struggle with styling without examples, frequently pick colors that don't meet WCAG accessibility standards, and have a frustrating habit of making things up as they go along.
+Both agents handled project creation, component work, and layout implementation reasonably well. But here's the honest truth: they struggle with styling and styling issues, frequently pick colors that don't meet WCAG accessibility standards, over complicate or cheat solutions, and have a frustrating habit of making things up as they go along.
 
 I lost count of how many times an agent confidently used a non-existent library, generated code that ignored my explicit instructions, or hallucinated API methods that don't actually exist. It's like pair programming with someone brilliant but occasionally prone to confident nonsense.
 
@@ -53,7 +55,7 @@ I lost count of how many times an agent confidently used a non-existent library,
 
 Two things proved more challenging than expected: getting the styling right with my chosen color palette, and refining the copy for different sections.
 
-The color issue was particularly frustrating. The agents kept suggesting combinations that looked fine but failed basic accessibility tests. Having worked with WCAG standards on mobile and web before, I immediately caught these issues. But the process of fixing them using online tools to check contrast ratios, building compliant palettes, hoping everything still looked good was tedious enough that I ended up building my own accessibility tool for future projects.
+The color issue was particularly frustrating. The agents kept suggesting combinations that looked fine but failed basic accessibility tests. Having worked with WCAG standards on mobile and web before, I immediately saw these issues. But the process of fixing them using online tools to check contrast ratios, building compliant palettes, hoping everything still looked good was tedious enough that I ended up building my own [accessibility tool](https://color-tool.itscompilicated.dev/) for future projects.
 
 *(I'll write a separate post about this tool and link it here once it's published)*
 
