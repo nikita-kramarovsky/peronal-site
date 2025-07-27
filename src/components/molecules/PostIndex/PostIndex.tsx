@@ -16,7 +16,7 @@ export const PostIndex: React.FC<PostIndexProps> = ({ className }) => {
   const [activeHeading, setActiveHeading] = useState<string>('');
 
   useEffect(() => {
-    const headingElements = document.querySelectorAll('.mdx-body h2');
+    const headingElements = document.querySelectorAll('.mdx-body h1, .mdx-body h2');
     
     const headingList: HeadingItem[] = Array.from(headingElements).map((heading, index) => {
       const level = parseInt(heading.tagName.charAt(1));
@@ -63,9 +63,18 @@ export const PostIndex: React.FC<PostIndexProps> = ({ className }) => {
   }, []);
 
   const handleClick = (id: string) => {
+    console.log('Clicking on heading with ID:', id);
     const element = document.getElementById(id);
+    console.log('Found element:', element);
+    
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      console.log('Scrolling to element at position:', element.getBoundingClientRect().top);
+      element.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    } else {
+      console.error('Element not found for ID:', id);
     }
   };
 

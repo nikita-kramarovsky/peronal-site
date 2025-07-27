@@ -10,7 +10,7 @@ async function createSelfieComparison() {
   try {
     // Configuration
     const canvasWidth = 800;
-    const canvasHeight = 400;
+    const canvasHeight = 370;
     const imageWidth = 350;
     const imageHeight = 300;
     const gap = 50;
