@@ -41,7 +41,7 @@ export default function PostPage() {
           <PostNavigation previous={previous} next={next} />
         </div>
         <div className="post-content__sidebar">
-          <PostIndex />
+          <PostIndex className="post-index--desktop" />
         </div>
       </div>
     </div>

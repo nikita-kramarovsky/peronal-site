@@ -25,6 +25,19 @@
   opacity: 0.7;
 }
 
+.post-index--mobile {
+  display: none;
+}
+
+ @media (max-width: 1300px) {
+  .post-index.post-index--mobile {
+    display: block;
+    margin-bottom: 1rem;
+    position: initial;
+    width: 50%;
+  }
+
+ }
 /* Removed specific styling for h1-h6, p, ul, ol, li, a, strong, em, pre, code, blockquote, img, hr, table
    as these are now handled by MDXComponents.css to avoid conflicts and centralize styling.
    MDXComponents.css now uses semantic variables for these elements. */

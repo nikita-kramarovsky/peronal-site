@@ -8,6 +8,7 @@ import './MDXComponents.css';
 
 // Import MDXComponent type from postUtils
 import { PostMetadata } from '../../../postUtils';
+import { PostIndex } from '../../molecules/PostIndex';
 
 interface MDXRendererProps {
   post: PostMetadata;
@@ -48,6 +49,9 @@ const MDXRenderer: React.FC<MDXRendererProps> = ({ post }) => {
         </div>
       </header>
       
+
+      <PostIndex className="post-index--mobile" />
+
       {/* The MDX content */}
       <div className="mdx-body">
         <MDXProvider components={MDXComponents}>

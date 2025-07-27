@@ -79,9 +79,3 @@
 .post-index__item--level-2.post-index__item--active .post-index__link::after {
   width: calc(100% - 1.5rem);
 }
-
-@media (max-width: 1300px) {
-  .post-index {
-    display: none;
-  }
-}
