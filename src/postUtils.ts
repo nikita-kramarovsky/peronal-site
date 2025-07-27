@@ -1,14 +1,16 @@
 import React from 'react';
 
+interface Frontmatter {
+  title: string;
+  date: string;
+  description?: string;
+  tags?: string[];
+  [key: string]: any;
+}
+
 // Type for MDX components with frontmatter
 export interface MDXComponent extends React.FC {
-  frontmatter?: {
-    title: string;
-    date: string;
-    description?: string;
-    tags?: string[];
-    [key: string]: any;
-  }
+  frontmatter?: Frontmatter;
 }
 
 export interface PostMetadata {
@@ -31,11 +33,11 @@ export const posts: PostMetadata[] = Object.entries(postModules).map(([path, mod
   // Extract slug from file path (e.g., './posts/hello-world.mdx' -> 'hello-world')
   const slug = path.replace('./posts/', '').replace('.mdx', '');
   
-  const mdxComponent = module as { default: MDXComponent };
+  const mdxComponent = module as { default: MDXComponent, frontmatter: Frontmatter };
   const component = mdxComponent.default;
   
   // Extract frontmatter or use defaults
-  const frontmatter = component.frontmatter;
+  const frontmatter = mdxComponent.frontmatter;
   
   return {
     slug,

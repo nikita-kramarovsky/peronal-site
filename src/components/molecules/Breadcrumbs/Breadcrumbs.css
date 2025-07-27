@@ -3,6 +3,7 @@
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 2rem;
+  line-height: 1.4;
 }
 
 .breadcrumbs__item {
@@ -31,6 +32,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.4;
 }
 
 .breadcrumbs__separator {

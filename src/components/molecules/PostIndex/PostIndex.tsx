@@ -16,7 +16,7 @@ export const PostIndex: React.FC<PostIndexProps> = ({ className }) => {
   const [activeHeading, setActiveHeading] = useState<string>('');
 
   useEffect(() => {
-    const headingElements = document.querySelectorAll('.mdx-body h1, .mdx-body h2');
+    const headingElements = document.querySelectorAll('.mdx-header h1, .mdx-body h2');
     
     const headingList: HeadingItem[] = Array.from(headingElements).map((heading, index) => {
       const level = parseInt(heading.tagName.charAt(1));
