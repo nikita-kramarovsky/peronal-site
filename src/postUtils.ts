@@ -5,6 +5,7 @@ interface Frontmatter {
   date: string;
   description?: string;
   tags?: string[];
+  banner?: string;
   [key: string]: any;
 }
 
@@ -19,6 +20,7 @@ export interface PostMetadata {
   date: string;
   description?: string;
   tags?: string[];
+  banner?: string;
   component: MDXComponent;
 }
 
@@ -45,6 +47,7 @@ export const posts: PostMetadata[] = Object.entries(postModules).map(([path, mod
     date: frontmatter?.date || new Date().toISOString().split('T')[0],
     description: frontmatter?.description,
     tags: frontmatter?.tags || [],
+    banner: frontmatter?.banner,
     component,
   };
 });
