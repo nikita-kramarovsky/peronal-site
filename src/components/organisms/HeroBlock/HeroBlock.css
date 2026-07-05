@@ -3,6 +3,9 @@
   align-items: center;
   justify-content: center;
   height: calc(100vh - var(--top-nav-height));
+  /* Fill the screen on normal displays, but stop stretching on tall
+     monitors so the sparse hero content doesn't float in dead space. */
+  max-height: 1000px;
   background-color: var(--background-color-1);
   color: var(--text-primary);
   text-align: center;

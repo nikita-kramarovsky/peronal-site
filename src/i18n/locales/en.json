@@ -16,11 +16,19 @@
   "about": {
     "title": "About Me",
     "companiesTitle": "Companies I've Worked With",
-    "description": "I'm an engineering leader with 10+ years of experience building web and mobile platforms, building & leading teams, and architecting scalable systems. I've delivered high-impact products across industries, with a focus on clarity, velocity, and long-term maintainability."
+    "description": "I'm an engineering leader with 10+ years of experience building web, mobile, and data platforms, building & leading teams, architecting scalable systems, and building with AI agents."
   },
   "projects": {
     "title": "Projects",
-    "description": "A selection of the platforms and tools I've helped build. Architected for scale, designed for usability, and delivered by high-performing teams.",
+    "description": "A selection of the platforms and tools I've helped build. Architected for scale, designed for usability.",
+    "stepbook": {
+      "title": "Stepbook",
+      "description": "A Storybook for typed LLM pipelines: edit one step and only the affected steps replay from cache, instead of re-running the whole pipeline to iterate on the last one. Structural run-diffs, stability and cost telemetry, a local-first CLI. MIT-licensed."
+    },
+    "reelgenius": {
+      "title": "ReelGenius",
+      "description": "A learning platform that teaches through film: movie and TV scenes built into standards-aligned lessons, an LLM layer that grades student answers, and video streaming throughout."
+    },
     "spindl": {
       "title": "Spindl Platform",
       "description": "Modular platform-as-a-service powering multiple products. Includes identity, data, media, messaging, and LMS services. Fully infrastructure-as-code with scalable, cloud-native design.",
@@ -83,7 +91,7 @@
     "copyright": "© {{year}} Nikita Kramarovsky. All rights reserved."
   },
   "blog": {
-    "title": "My {{count}} Blog Posts",
+    "title": "Latest Writing",
     "minRead": "min read",
     "postNotFound": "Post not found.",
     "breadcrumbs": {

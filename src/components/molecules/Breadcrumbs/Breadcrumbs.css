@@ -39,3 +39,17 @@
   color: var(--text-primary);
   font-weight: 500;
 }
+
+/* On narrow screens the fixed 600px max-width pushes the ellipsis off-screen,
+   so the current crumb clips instead of truncating. Let it shrink to the
+   space actually left after the parent crumbs. */
+@media (max-width: 768px) {
+  .breadcrumbs__item:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .breadcrumbs__current {
+    max-width: 100%;
+  }
+}

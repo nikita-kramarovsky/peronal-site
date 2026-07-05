@@ -83,6 +83,40 @@ ${sitemapUrls.join('\n')}
 </urlset>
 `
 
+// --- rss.xml: RSS 2.0 feed for readers and aggregators ---
+// A real file in dist/ takes precedence over the SPA `/* -> /index.html`
+// fallback, so this replaces the shell that was served at /rss.xml before.
+const rfc822 = (date) => new Date(date).toUTCString()
+
+const rssItems = posts
+  .map((p) => {
+    const link = `${SITE_URL}/posts/${p.slug}`
+    return (
+      `    <item>\n` +
+      `      <title>${xmlEscape(p.title)}</title>\n` +
+      `      <link>${xmlEscape(link)}</link>\n` +
+      `      <guid isPermaLink="true">${xmlEscape(link)}</guid>\n` +
+      (p.date ? `      <pubDate>${rfc822(p.date)}</pubDate>\n` : '') +
+      (p.description ? `      <description><![CDATA[${p.description}]]></description>\n` : '') +
+      `    </item>`
+    )
+  })
+  .join('\n')
+
+const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${xmlEscape(SITE_NAME)}</title>
+    <link>${SITE_URL}</link>
+    <description>${xmlEscape(DEFAULT_DESCRIPTION)}</description>
+    <language>en-ca</language>
+    <lastBuildDate>${rfc822(latestDate)}</lastBuildDate>
+    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
+${rssItems}
+  </channel>
+</rss>
+`
+
 // --- llms.txt: agent-friendly index of the site's content ---
 // Format follows the emerging convention at https://llmstxt.org
 const llms = `# ${SITE_NAME}
@@ -104,7 +138,8 @@ ${posts
 writeFileSync(join(distDir, 'robots.txt'), robots)
 writeFileSync(join(distDir, 'sitemap.xml'), sitemap)
 writeFileSync(join(distDir, 'llms.txt'), llms)
+writeFileSync(join(distDir, 'rss.xml'), rss)
 
 console.log(
-  `[seo] Wrote robots.txt, sitemap.xml (${sitemapUrls.length} urls), llms.txt (${posts.length} posts)`
+  `[seo] Wrote robots.txt, sitemap.xml (${sitemapUrls.length} urls), llms.txt (${posts.length} posts), rss.xml (${posts.length} items)`
 )

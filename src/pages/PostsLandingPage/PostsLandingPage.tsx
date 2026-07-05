@@ -24,7 +24,7 @@ export default function PostsLandingPage() {
       <div className="posts-landing">
         <div className="posts-landing__header">
           <HeadingWithUnderline level="h3">
-            My {sortedPosts.length} Blog Post{sortedPosts.length !== 1 ? 's' : ''}
+            Latest Writing
           </HeadingWithUnderline>
         </div>
 

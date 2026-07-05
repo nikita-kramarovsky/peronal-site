@@ -27,6 +27,7 @@ export const ProjectsBlock = () => {
               description={t(`projects.${project.id}.description`)}
               image={project.image}
               technologies={project.technologies}
+              link={project.link}
             />
           ))}
         </div>

@@ -13,6 +13,22 @@
   font-size: 48px !important;
 }
 
+/* Scale the post title down on small screens so a long headline doesn't
+   fill the whole first viewport before any content is visible. */
+@media (max-width: 768px) {
+  .mdx-title {
+    font-size: 34px !important;
+    line-height: 1.15 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mdx-title {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+}
+
 .mdx-meta {
   display: flex;
   gap: 1rem;
