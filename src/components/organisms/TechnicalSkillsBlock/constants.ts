@@ -5,6 +5,9 @@ export type SkillGroup = {
 };
 
 export const skills: Record<string, string[]> = {
+  MachineLearning: [
+    'RAG', 'AI Agents', 'MCP', 'Prompt Engineering', 'Anthropic', 'OpenAI', 'Gemini', 'Mistral', 'LangChain'
+  ],
   Frontend: [
     'React', 'Angular', 'HTML', 'CSS', 'SCSS', 'Bootstrap', 'MUI', 'Next.js', 'Gatsby', 'MobX', 'Redux'
   ],
@@ -43,6 +46,11 @@ export const skills: Record<string, string[]> = {
 };
 
 export const skillGroupsWithIcons: SkillGroup[] = [
+  {
+    title: 'ML/LLM/Agents',
+    icon: 'sparkles',
+    skills: skills.MachineLearning
+  },
   {
     title: 'Frontend',
     icon: 'browser',

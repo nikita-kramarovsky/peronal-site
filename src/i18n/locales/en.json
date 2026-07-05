@@ -53,6 +53,7 @@
     "title": "Technical Skills",
     "description": "From app development to infrastructure automation, I bring experience across frontend, mobile, backend, and cloud. I specialize in system design, team enablement, and delivering fast, scalable products across web and mobile.",
     "categories": {
+      "ml/llm/agents": "ML / LLM / Agents",
       "frontend": "Frontend",
       "backend": "Backend", 
       "mobile_tv": "Mobile & TV",
