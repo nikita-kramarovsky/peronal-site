@@ -24,10 +24,13 @@ export function PostCard({
   banner = '/projects/placeholder.svg'
 }: PostCardProps) {
   const formatDate = (dateString: string) => {
+    // Pin to UTC so build-time (Node) and client renders agree (avoids a
+    // timezone-driven off-by-one day and hydration mismatch).
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
+      timeZone: 'UTC'
     })
   }
 

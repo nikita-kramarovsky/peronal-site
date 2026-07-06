@@ -10,17 +10,25 @@ const resources = {
   },
 };
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources,
-    fallbackLng: 'en',
-    debug: false,
+// The browser language detector touches window/navigator, which don't exist
+// during the Node prerender. Only wire it up on the client; the server render
+// uses fallbackLng ('en'), matching the language the client detects for now.
+const isBrowser = typeof window !== 'undefined';
 
-    interpolation: {
-      escapeValue: false,
-    },
-  });
+const instance = i18n.use(initReactI18next);
+if (isBrowser) {
+  instance.use(LanguageDetector);
+}
+
+instance.init({
+  resources,
+  lng: isBrowser ? undefined : 'en',
+  fallbackLng: 'en',
+  debug: false,
+
+  interpolation: {
+    escapeValue: false,
+  },
+});
 
 export default i18n;

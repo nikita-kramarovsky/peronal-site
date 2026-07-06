@@ -4,21 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Personal blog and portfolio showcasing web development projects, thoughts on modern tech, and programming insights." />
     <meta name="author" content="Nikita Kramarovsky" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Blog - Web Development & Tech Insights" />
-    <meta property="og:description" content="Personal blog and portfolio showcasing web development projects, thoughts on modern tech, and programming insights." />
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="My Blog - Web Development & Tech Insights" />
-    <meta property="twitter:description" content="Personal blog and portfolio showcasing web development projects, thoughts on modern tech, and programming insights." />
-    
-    <title>My Blog - Web Development & Tech Insights</title>
-    
+
+    <!-- Title, description, and social meta are injected per-route via
+         vite-react-ssg Head (see src/pages/*). Intentionally no static title
+         tag here: react-helmet appends rather than replaces, so a template
+         one would duplicate. Every prerendered route (incl. the
+         home/SPA-fallback page) supplies its own. -->
+
     <!-- Preconnect to external domains for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

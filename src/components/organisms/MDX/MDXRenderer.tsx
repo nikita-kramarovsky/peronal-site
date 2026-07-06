@@ -25,11 +25,14 @@ const MDXRenderer: React.FC<MDXRendererProps> = ({ post }) => {
   console.log('MDXRenderer - Component:', Component);
   console.log('MDXRenderer - MDXComponents:', Object.keys(MDXComponents));
   
-  // Format the date if available
+  // Format the date if available. Pin to UTC so the build-time (Node) render
+  // and the client render agree regardless of machine timezone — otherwise a
+  // date-only string can shift a day and trigger a hydration mismatch.
   const formattedDate = new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
+    timeZone: 'UTC'
   });
 
   return (

@@ -1,14 +1,8 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { I18nextProvider } from 'react-i18next'
-import i18n from './i18n'
+import { ViteReactSSG } from 'vite-react-ssg'
+import { routes } from './App'
 import './index.css'
-import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <I18nextProvider i18n={i18n}>
-      <App />
-    </I18nextProvider>
-  </StrictMode>,
-)
+// vite-react-ssg drives both the SSG prerender (Node) and the client hydration
+// from this single exported entry. Providers live inside the route tree
+// (see RootLayout in App.tsx) so they render on the server too.
+export const createRoot = ViteReactSSG({ routes })

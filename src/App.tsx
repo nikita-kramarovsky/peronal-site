@@ -1,9 +1,13 @@
-import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
+import { I18nextProvider } from 'react-i18next'
+import type { RouteRecord } from 'vite-react-ssg'
+import i18n from './i18n'
 import MainLayout from './layouts/MainLayout'
 import HomePage from './pages/HomePage'
 import PostPage from './pages/PostPage'
 import PostsLandingPage from './pages/PostsLandingPage'
+import { sortedPosts } from './postUtils'
 
 function ScrollHandler() {
   const location = useLocation();
@@ -33,17 +37,32 @@ function ScrollHandler() {
   return null;
 }
 
-export default function App() {
+// Root layout: wraps every route with app-wide providers and chrome.
+// Provider lives here (not in the entry) so it is present during SSG render.
+function RootLayout() {
   return (
-    <BrowserRouter>
+    <I18nextProvider i18n={i18n}>
       <ScrollHandler />
-      <Routes>
-        <Route element={<MainLayout><Outlet/></MainLayout>}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/posts" element={<PostsLandingPage />} />
-          <Route path="/posts/:slug" element={<PostPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+      <MainLayout>
+        <Outlet />
+      </MainLayout>
+    </I18nextProvider>
   )
 }
+
+export const routes: RouteRecord[] = [
+  {
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'posts', element: <PostsLandingPage /> },
+      {
+        path: 'posts/:slug',
+        element: <PostPage />,
+        // Enumerate every post so each gets its own prerendered HTML file.
+        getStaticPaths: () => sortedPosts.map((post) => `/posts/${post.slug}`),
+      },
+    ],
+  },
+]

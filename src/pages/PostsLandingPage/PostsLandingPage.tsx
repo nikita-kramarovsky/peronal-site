@@ -1,12 +1,26 @@
+import { Head } from 'vite-react-ssg'
 import { HeadingWithUnderline } from '../../components/molecules/HeadingWithUnderline'
 import { PostCard } from '../../components/molecules/PostCard'
 import { sortedPosts } from '../../postUtils'
+import { SITE_NAME, absoluteUrl } from '../../siteConfig'
 import './PostsLandingPage.css'
 
 
 export default function PostsLandingPage() {
+  const description = 'Articles on web development, data engineering, AWS, and lessons from building software.'
+  const canonical = absoluteUrl('/posts')
+
   return (
     <div className="posts-landing-wrapper">
+      <Head>
+        <title>{`Blog — ${SITE_NAME}`}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`Blog — ${SITE_NAME}`} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+      </Head>
       <div className="posts-landing">
         <div className="posts-landing__header">
           <HeadingWithUnderline level="h3">

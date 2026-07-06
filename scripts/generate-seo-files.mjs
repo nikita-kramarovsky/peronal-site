@@ -1,0 +1,110 @@
+// Post-build generator for robots.txt, sitemap.xml, and llms.txt.
+//
+// Runs AFTER `vite-react-ssg build` (see package.json) so its output survives
+// the build's dist cleanup. Reads post frontmatter straight from the MDX
+// sources and the canonical site URL from src/siteConfig.ts so there is a
+// single source of truth for both.
+
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const distDir = join(root, 'dist')
+const postsDir = join(root, 'src', 'posts')
+
+// --- Pull site constants from siteConfig.ts (kept in sync with the app) ---
+const siteConfig = readFileSync(join(root, 'src', 'siteConfig.ts'), 'utf8')
+const readConst = (name) => {
+  const match = siteConfig.match(new RegExp(`${name}\\s*=\\s*['"]([^'"]+)['"]`))
+  if (!match) throw new Error(`Could not read ${name} from siteConfig.ts`)
+  return match[1]
+}
+const SITE_URL = readConst('SITE_URL').replace(/\/$/, '')
+const SITE_NAME = readConst('SITE_NAME')
+const DEFAULT_DESCRIPTION = readConst('DEFAULT_DESCRIPTION')
+
+// --- Parse post frontmatter (title/date/description) from MDX sources ---
+const stripQuotes = (value) => value.trim().replace(/^['"]|['"]$/g, '')
+
+const parseFrontmatter = (raw) => {
+  const match = raw.match(/^---\n([\s\S]*?)\n---/)
+  if (!match) return {}
+  const fields = {}
+  for (const line of match[1].split('\n')) {
+    const kv = line.match(/^(\w+):\s*(.*)$/)
+    if (kv) fields[kv[1]] = stripQuotes(kv[2])
+  }
+  return fields
+}
+
+const posts = readdirSync(postsDir)
+  .filter((file) => file.endsWith('.mdx'))
+  .map((file) => {
+    const slug = file.replace(/\.mdx$/, '')
+    const fm = parseFrontmatter(readFileSync(join(postsDir, file), 'utf8'))
+    return {
+      slug,
+      title: fm.title || slug,
+      date: fm.date || '',
+      description: fm.description || '',
+    }
+  })
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
+const latestDate = posts[0]?.date || new Date().toISOString().slice(0, 10)
+
+// --- robots.txt: welcome all crawlers (incl. AI agents), point to sitemap ---
+const robots = `# All crawlers, including AI agents, are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`
+
+// --- sitemap.xml ---
+const xmlEscape = (str) =>
+  str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+const urlEntry = (path, lastmod) =>
+  `  <url>\n    <loc>${xmlEscape(SITE_URL + path)}</loc>` +
+  (lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '') +
+  `\n  </url>`
+
+const sitemapUrls = [
+  urlEntry('/', latestDate),
+  urlEntry('/posts', latestDate),
+  ...posts.map((p) => urlEntry(`/posts/${p.slug}`, p.date || undefined)),
+]
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.join('\n')}
+</urlset>
+`
+
+// --- llms.txt: agent-friendly index of the site's content ---
+// Format follows the emerging convention at https://llmstxt.org
+const llms = `# ${SITE_NAME}
+
+> ${DEFAULT_DESCRIPTION}
+
+## Blog Posts
+
+${posts
+  .map((p) => `- [${p.title}](${SITE_URL}/posts/${p.slug})${p.description ? `: ${p.description}` : ''}`)
+  .join('\n')}
+
+## Pages
+
+- [Home](${SITE_URL}/): Portfolio, background, and projects.
+- [Blog index](${SITE_URL}/posts): All blog posts.
+`
+
+writeFileSync(join(distDir, 'robots.txt'), robots)
+writeFileSync(join(distDir, 'sitemap.xml'), sitemap)
+writeFileSync(join(distDir, 'llms.txt'), llms)
+
+console.log(
+  `[seo] Wrote robots.txt, sitemap.xml (${sitemapUrls.length} urls), llms.txt (${posts.length} posts)`
+)
