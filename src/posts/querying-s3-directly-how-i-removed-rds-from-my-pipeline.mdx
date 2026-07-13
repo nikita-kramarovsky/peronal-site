@@ -1,7 +1,7 @@
 ---
 title: "Querying S3 Directly: How I Removed RDS from My Pipeline"
 date: "2026-05-23"
-description: "I inherited a pipeline from another dev shop. It took days to process a few GBs of S3 data. I knew immediately something was wrong — turns out an entire database didn't need to be there."
+description: "I inherited a pipeline from another dev shop. It took days to process a few GBs of S3 data. I knew immediately something was wrong. Turns out an entire database didn't need to be there."
 tags: ["AWS", "Data Engineering", "S3", "Performance", "Pipeline"]
 banner: "/posts/querying-s3-directly-how-i-removed-rds-from-my-pipeline/banner.png"
 ---
@@ -20,11 +20,11 @@ A few GBs of data shouldn't take a week to process. This was an architecture pro
 
 The design I walked into had its own internal logic.
 
-Here's the constraint they were working around: S3 is object storage. You can't run SQL against a CSV sitting in a bucket. So their solution was reasonable on its face — download the CSVs from S3, load them into RDS, then query RDS for the subset of data the pipeline actually needed.
+Here's the constraint they were working around: S3 is object storage. You can't run SQL against a CSV sitting in a bucket. So their solution was reasonable on its face: download the CSVs from S3, load them into RDS, then query RDS for the subset of data the pipeline actually needed.
 
 Familiar tooling. SQL access. A structured schema. If you squint, it looks like exactly what you're supposed to do.
 
-The flaw was the assumption underneath every step — that RDS was a *necessary* bridge between files in S3 and usable data. Nobody had stopped to ask whether that bridge needed to exist at all.
+The flaw was the assumption underneath every step: that RDS was a *necessary* bridge between files in S3 and usable data. Nobody had stopped to ask whether that bridge needed to exist at all.
 
 It didn't.
 
@@ -34,13 +34,13 @@ Before I changed anything, I profiled it. (This is the one habit I'd press on an
 
 And that makes sense once you think about what a relational database actually has to do. Loading GBs of CSV data is slow by design. Every row gets parsed, type-checked, and written to disk. Inserts batch up, sure, but you're still paying for a full write path on every record across a lot of large files.
 
-Then came the part that really stung. After all that loading, the pipeline read back only a fraction of what we'd stored — a narrow date range and a handful of columns. We were writing every row and column to disk to use a sliver of them.
+Then came the part that really stung. After all that loading, the pipeline read back only a fraction of what we'd stored: a narrow date range and a handful of columns. We were writing every row and column to disk to use a sliver of them.
 
 The database wasn't solving a problem. It *was* the problem. Every GB we pushed into RDS was time the pipeline spent shuffling data around instead of doing anything useful with it.
 
 ## Discovering S3 Select
 
-So I went looking for a way to cut out the middleman — and that's where S3 Select came in.
+So I went looking for a way to cut out the middleman, and that's where S3 Select came in.
 
 If you haven't run into it before, the idea is deceptively simple: S3 Select lets you run SQL queries directly against objects sitting in S3. The filtering happens server-side, so S3 hands back only the rows and columns you asked for before any data crosses the network. You pick the format (CSV, JSON, or Parquet), write a SELECT statement, and that's it.
 
@@ -72,7 +72,7 @@ response = s3.select_object_content(
 )
 ```
 
-Four steps collapsed into one. Everything in between — the RDS connection, the schema definition, the bulk insert logic, the local download, the cleanup — simply went away. The pipeline now asks S3 for exactly what it needs and gets exactly that back. Nothing left in the middle to manage.
+Four steps collapsed into one. Everything in between (the RDS connection, the schema definition, the bulk insert logic, the local download, the cleanup) simply went away. The pipeline now asks S3 for exactly what it needs and gets exactly that back. Nothing left in the middle to manage.
 
 ## What Actually Changed
 
@@ -82,7 +82,7 @@ That's the headline, and it's a good one. But if you've ever pulled a whole comp
 
 The whole shape of the pipeline simplified from *get data → download → stage → ingest → query → process* down to *get data → process*.
 
-Fewer moving parts. Smaller surface area. A lot less that could quietly break at 2am — which, if you've ever been on call, you'll appreciate even more than the speed.
+Fewer moving parts. Smaller surface area. A lot less that could quietly break at 2am, which, if you've ever been on call, you'll appreciate even more than the speed.
 
 ## When S3 Select Is (and Isn't) the Answer
 
@@ -91,13 +91,13 @@ It's not a silver bullet, though, and the boundaries are worth knowing before yo
 It's the right tool when:
 
 - Your data lives in S3 as CSV, JSON, or Parquet files
-- You need a subset of rows or columns — not the entire dataset
+- You need a subset of rows or columns, not the entire dataset
 - A database is in the pipeline mainly as query middleware, not for its relational features
 
-And it's the wrong tool when you need joins across multiple objects, when the pipeline writes data back, or when you genuinely need relational semantics — indexes, constraints, real relationships between tables. Force S3 Select into those jobs and you've only traded one bad fit for another.
+And it's the wrong tool when you need joins across multiple objects, when the pipeline writes data back, or when you genuinely need relational semantics: indexes, constraints, real relationships between tables. Force S3 Select into those jobs and you've only traded one bad fit for another.
 
-The question worth carrying into any pipeline is this: *what work is the database actually doing?* Not in theory — what is it earning its keep doing right now?
+The question worth carrying into any pipeline is this: *what work is the database actually doing?* Not in theory: what is it earning its keep doing right now?
 
 If the answer is "holding data temporarily so we can filter it," there's a good chance a shorter path exists. We had GBs staged through RDS just to read a fraction of it back out. S3 Select cut out everything in the middle.
 
-Not every data problem needs a database. Sometimes the fastest thing you can do is stop moving the data and meet it where it already lives. Next time a pipeline feels slower than it should, don't just tune the parts — ask whether one of them should be there at all.
+Not every data problem needs a database. Sometimes the fastest thing you can do is stop moving the data and meet it where it already lives. Next time a pipeline feels slower than it should, don't just tune the parts. Ask whether one of them should be there at all.
