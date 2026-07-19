@@ -97,4 +97,47 @@ async function createBanner() {
   console.log('banner.png created');
 }
 
-createBanner().catch((e) => console.error('Error creating asset:', e));
+// ---------------- HEADER (1600x440) — before/after side by side ----------------
+async function createHeader() {
+  const w = 1600, h = 440, nh = 78, y = 181, cy = y + nh / 2;
+  const s1 = { x: 120, w: 140 }, rds = { x: 320, w: 140 }, a1 = { x: 520, w: 140 };
+  const s2 = { x: 946, w: 140 }, a2 = { x: 1206, w: 170 };
+  const midFrom = a1.x + a1.w + 24; // gap after BEFORE
+  const midTo = s2.x - 18;          // gap before AFTER
+
+  const svg = `
+  <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    <rect width="${w}" height="${h}" fill="${BG}"/>
+    ${grid(w, h)}
+    ${corners(w, h)}
+
+    <text x="${s1.x}" y="${y - 22}" font-family="${MONO}" font-size="16" letter-spacing="3" fill="${SUB}">BEFORE</text>
+    ${pill(s1.x, y, s1.w, nh, TEAL, 'S3')}
+    ${arrowRight(s1.x + s1.w, rds.x, cy)}
+    ${pill(rds.x, y, rds.w, nh, RED, 'RDS')}
+    ${crossOut(rds.x, y, rds.w, nh)}
+    ${arrowRight(rds.x + rds.w, a1.x, cy)}
+    ${pill(a1.x, y, a1.w, nh, MUTED, 'App')}
+
+    <text x="${(midFrom + midTo) / 2}" y="${cy - 16}" font-family="${MONO}" font-size="15" fill="${GREEN}" text-anchor="middle">S3 SELECT</text>
+    ${arrowRight(midFrom, midTo, cy, GREEN)}
+
+    <text x="${s2.x}" y="${y - 22}" font-family="${MONO}" font-size="16" letter-spacing="3" fill="${GREEN}">AFTER</text>
+    ${pill(s2.x, y, s2.w, nh, TEAL, 'S3')}
+    ${arrowRight(s2.x + s2.w, a2.x, cy, GREEN)}
+    ${pill(a2.x, y, a2.w, nh, GREEN, 'App')}
+  </svg>`;
+
+  await sharp(Buffer.from(svg)).png().toFile(path.join(outDir, 'header.png'));
+  console.log('header.png created');
+}
+
+(async () => {
+  try {
+    await createHeader();
+    await createBanner();
+    console.log('Done. Assets in:', outDir);
+  } catch (e) {
+    console.error('Error creating asset:', e);
+  }
+})();
