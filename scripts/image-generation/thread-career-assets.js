@@ -9,16 +9,16 @@ const projectRoot = path.resolve(__dirname, '../..');
 const outDir = path.join(projectRoot, 'public', 'posts', 'the-thread-that-didnt-break');
 fs.mkdirSync(outDir, { recursive: true });
 
-// palette (matches the other post assets)
+// Title-free by design: the page renders the title/tags/description as text.
+// These images carry only the motif (the unbroken thread through what I built),
+// brand furniture (grid, corner ticks), and the URL as a maker's mark on the
+// share image. The only words are the node labels inside the diagram.
 const BG = '#0d1b2e';
 const GRID = 'rgba(120,170,210,0.05)';
-const MUTED = '#3d5a75';
 const LINE = '#5b7a99';
-const TEXT = '#e6edf3';
 const SUB = '#8fb2cc';
 const TEAL = '#5ac8e0';
-const AMBER = '#efb04d'; // site primary — the north star
-const SANS = "Arial, Helvetica, sans-serif";
+const AMBER = '#efb04d'; // the north star
 const MONO = "'Courier New', ui-monospace, monospace";
 
 const MILESTONES = ['Games', 'Mobile', 'TV', 'Thermostat', 'Telecom', 'Full-Stack + AI'];
@@ -47,20 +47,20 @@ function star(cx, cy, rOuter, rInner, color) {
 }
 
 function dot(cx, cy, color) {
-  return `<circle cx="${cx}" cy="${cy}" r="8" fill="${BG}" stroke="${color}" stroke-width="3"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="3" fill="${color}"/>`;
+  return `<circle cx="${cx}" cy="${cy}" r="11" fill="${BG}" stroke="${color}" stroke-width="3.5"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${color}"/>`;
 }
 
-// ---------------- HEADER (1600x440) ----------------
+// ---------------- HEADER (1600x440) — full-width thread, no title ----------------
 async function createHeader() {
   const w = 1600, h = 440;
-  const yThread = 210;
-  const xs = MILESTONES.map((_, i) => 852 + i * 124); // 852..1472
-  const starX = 1524, starY = 96;
+  const yThread = 232;
+  const xs = MILESTONES.map((_, i) => 168 + i * 236); // 168..1348, spans the width
+  const starX = 1452, starY = 118;
 
   const dots = xs.map((x, i) =>
     dot(x, yThread, TEAL) +
-    `<text x="${x}" y="${yThread + 34}" font-family="${MONO}" font-size="12" fill="${SUB}" text-anchor="middle">${MILESTONES[i]}</text>`
+    `<text x="${x}" y="${yThread + 50}" font-family="${MONO}" font-size="28" fill="${SUB}" text-anchor="middle">${MILESTONES[i]}</text>`
   ).join('');
 
   const svg = `
@@ -68,36 +68,27 @@ async function createHeader() {
     <rect width="${w}" height="${h}" fill="${BG}"/>
     ${grid(w, h)}
     ${corners(w, h)}
-
-    <text x="72" y="150" font-family="${MONO}" font-size="17" letter-spacing="3" fill="${TEAL}" fill-opacity="0.85">// MY JOURNEY SO FAR</text>
-    <text x="70" y="212" font-family="${SANS}" font-size="58" font-weight="700" fill="${TEXT}">The Thread That</text>
-    <text x="70" y="280" font-family="${SANS}" font-size="58" font-weight="700" fill="${TEXT}">Didn't Break</text>
-
-    <line x1="800" y1="110" x2="800" y2="330" stroke="${MUTED}" stroke-width="1.5"/>
-
-    <!-- the unbroken thread -->
-    <line x1="${xs[0]}" y1="${yThread}" x2="${xs[xs.length - 1]}" y2="${yThread}" stroke="${TEAL}" stroke-width="2.5"/>
-    <line x1="${xs[xs.length - 1]}" y1="${yThread}" x2="${starX}" y2="${starY + 20}" stroke="${TEAL}" stroke-width="2.5" stroke-dasharray="1 0"/>
+    <line x1="${xs[0]}" y1="${yThread}" x2="${xs[xs.length - 1]}" y2="${yThread}" stroke="${TEAL}" stroke-width="3.5"/>
+    <line x1="${xs[xs.length - 1]}" y1="${yThread}" x2="${starX}" y2="${starY + 20}" stroke="${TEAL}" stroke-width="3.5"/>
     ${dots}
-    ${star(starX, starY, 15, 6, AMBER)}
+    ${star(starX, starY, 21, 8.5, AMBER)}
   </svg>`;
 
   await sharp(Buffer.from(svg)).png().toFile(path.join(outDir, 'header.png'));
   console.log('header.png created');
 }
 
-// ---------------- BANNER (800x800) ----------------
+// ---------------- BANNER (800x800) — climbing thread, no title, URL mark ----------------
 async function createBanner() {
   const w = 800, h = 800;
-  const cx = 340;
-  const yStar = 300;
-  const ys = MILESTONES.map((_, i) => 358 + i * 54); // 358..628
+  const cx = 312;
+  const yStar = 170;
+  const ys = MILESTONES.map((_, i) => 244 + i * 76); // 244..624
+  const bMiles = [...MILESTONES].reverse(); // latest nearest the star, path climbs toward it
 
-  // latest nearest the star at top, earliest at the bottom, so the path climbs toward the star
-  const bMiles = [...MILESTONES].reverse();
   const dots = bMiles.map((label, i) =>
     dot(cx, ys[i], TEAL) +
-    `<text x="${cx + 30}" y="${ys[i] + 5}" font-family="${MONO}" font-size="16" fill="${SUB}">${label}</text>`
+    `<text x="${cx + 40}" y="${ys[i] + 8}" font-family="${MONO}" font-size="28" fill="${SUB}">${label}</text>`
   ).join('');
 
   const svg = `
@@ -105,18 +96,10 @@ async function createBanner() {
     <rect width="${w}" height="${h}" fill="${BG}"/>
     ${grid(w, h)}
     ${corners(w, h)}
-
-    <text x="400" y="104" font-family="${MONO}" font-size="15" letter-spacing="3" fill="${TEAL}" fill-opacity="0.85" text-anchor="middle">// MY JOURNEY SO FAR</text>
-    <text x="400" y="164" font-family="${SANS}" font-size="44" font-weight="700" fill="${TEXT}" text-anchor="middle">The Thread That</text>
-    <text x="400" y="212" font-family="${SANS}" font-size="44" font-weight="700" fill="${TEXT}" text-anchor="middle">Didn't Break</text>
-
-    <!-- north star and the thread hanging from it -->
-    ${star(cx, yStar, 16, 7, AMBER)}
-    <text x="${cx + 30}" y="${yStar + 5}" font-family="${MONO}" font-size="13" fill="${AMBER}">north star: I build things</text>
-    <line x1="${cx}" y1="${yStar + 18}" x2="${cx}" y2="${ys[ys.length - 1]}" stroke="${TEAL}" stroke-width="2.5"/>
+    <line x1="${cx}" y1="${yStar + 18}" x2="${cx}" y2="${ys[ys.length - 1]}" stroke="${TEAL}" stroke-width="3.5"/>
+    ${star(cx, yStar, 23, 9.5, AMBER)}
     ${dots}
-
-    <text x="400" y="726" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${LINE}" text-anchor="middle">ITSCOMPILICATED.DEV</text>
+    <text x="400" y="712" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${LINE}" text-anchor="middle">ITSCOMPILICATED.DEV</text>
   </svg>`;
 
   await sharp(Buffer.from(svg)).png().toFile(path.join(outDir, 'banner.png'));
