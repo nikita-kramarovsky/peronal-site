@@ -40,18 +40,18 @@ function logoMark(x, y, scale) {
 // A pipeline step chip. Upstream chips replay from cache (dim, accent tint, ↻);
 // the edited chip is highlighted in indigo.
 function chip(cx, cy, accent, edited) {
-  const w = 58, h = 42;
+  const w = 78, h = 56;
   if (edited) {
     return `
-      <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="8"
-            fill="rgba(124,140,255,0.14)" stroke="${C.indigoLt}" stroke-width="2"/>
-      <text x="${cx}" y="${cy + 4}" font-size="12" fill="${C.indigoLt}" text-anchor="middle" font-family="${MONO}">edit</text>`;
+      <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="9"
+            fill="rgba(124,140,255,0.16)" stroke="${C.indigoLt}" stroke-width="2.5"/>
+      <text x="${cx}" y="${cy + 6}" font-size="18" fill="${C.indigoLt}" text-anchor="middle" font-family="${MONO}">edit</text>`;
   }
   return `
-    <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="8"
-          fill="${C.elev}" stroke="${C.line}" stroke-width="1.5"/>
-    <rect x="${cx - w / 2}" y="${cy - h / 2}" width="4" height="${h}" rx="2" fill="${accent}"/>
-    <text x="${cx}" y="${cy + 5}" font-size="15" fill="${accent}" text-anchor="middle">&#8635;</text>`;
+    <rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="9"
+          fill="${C.elev}" stroke="${C.line}" stroke-width="2"/>
+    <rect x="${cx - w / 2}" y="${cy - h / 2}" width="5" height="${h}" rx="2.5" fill="${accent}"/>
+    <text x="${cx}" y="${cy + 9}" font-size="26" fill="${accent}" text-anchor="middle">&#8635;</text>`;
 }
 
 async function createHeader() {
@@ -67,7 +67,7 @@ async function createHeader() {
       const edited = i === centers.length - 1;
       const arrow =
         i < centers.length - 1
-          ? `<line x1="${cx + 31}" y1="${chipY}" x2="${centers[i + 1] - 32}" y2="${chipY}" stroke="${C.line}" stroke-width="1.5" marker-end="url(#arrow)"/>`
+          ? `<line x1="${cx + 44}" y1="${chipY}" x2="${centers[i + 1] - 44}" y2="${chipY}" stroke="${C.faint}" stroke-width="1.5" marker-end="url(#arrow)"/>`
           : '';
       return chip(cx, chipY, accents[i], edited) + arrow;
     })
@@ -90,18 +90,18 @@ async function createHeader() {
     <rect width="${width}" height="${height}" fill="url(#glow)"/>
 
     <!-- Brand (left) -->
-    ${logoMark(96, 150, 2.1)}
-    <text x="250" y="212" font-size="62" font-weight="bold" fill="${C.text}" letter-spacing="1">Stepbook</text>
-    <text x="252" y="256" font-size="22" fill="${C.indigoLt}" letter-spacing="0.5">Storybook for typed pipelines</text>
-    <text x="252" y="300" font-size="16" fill="${C.dim}">Edit one step, replay the rest for free.</text>
+    ${logoMark(96, 146, 2.1)}
+    <text x="256" y="216" font-size="78" font-weight="bold" fill="${C.text}" letter-spacing="1">Stepbook</text>
+    <text x="258" y="268" font-size="29" fill="${C.indigoLt}" letter-spacing="0.5">Storybook for typed pipelines</text>
+    <text x="258" y="314" font-size="23" fill="${C.dim}">Edit one step, replay the rest for free.</text>
 
     <!-- Divider -->
-    <line x1="620" y1="120" x2="620" y2="320" stroke="${C.line}" stroke-width="1"/>
+    <line x1="690" y1="116" x2="690" y2="324" stroke="${C.line}" stroke-width="1"/>
 
     <!-- Pipeline: replay upstream, call only the edited step (right) -->
     ${chips}
-    <text x="${rightCx}" y="248" font-size="13" fill="${C.dim}" text-anchor="middle" letter-spacing="0.4">replay upstream from cache &#183; call the model only on the step you edited</text>
-    <text x="${rightCx}" y="300" font-size="22" fill="${C.text}" text-anchor="middle">from <tspan fill="${C.faint}">hundreds of calls</tspan> to <tspan fill="${C.green}" font-weight="bold">one</tspan></text>
+    <text x="${rightCx}" y="250" font-size="19" fill="${C.dim}" text-anchor="middle" letter-spacing="0.4">replay upstream from cache &#183; call the model only on the step you edited</text>
+    <text x="${rightCx}" y="306" font-size="36" fill="${C.text}" text-anchor="middle">from <tspan fill="${C.faint}">hundreds of calls</tspan> to <tspan fill="${C.green}" font-weight="bold">one</tspan></text>
   </svg>`;
 
   const outputPath = path.join(
