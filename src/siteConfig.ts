@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://itscompilicated.dev';
 export const SITE_NAME = 'Nikita Kramarovsky';
 export const DEFAULT_DESCRIPTION =
-  'Nikita Kramarovsky writes about building LLM pipelines, data infrastructure, and pragmatic backend engineering — plus the occasional tool built to scratch a personal itch.';
+  'Nikita Kramarovsky has spent fifteen years building things, from games to mobile to full-stack and AI. War stories behind the decisions, the methods he teaches juniors, and the tools he built along the way.';
 
 // Author identity for structured data and article meta.
 export const AUTHOR_NAME = SITE_NAME;

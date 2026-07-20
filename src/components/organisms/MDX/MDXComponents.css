@@ -175,6 +175,21 @@
   border-radius: 0 8px 8px 0;
 }
 
+/* Editorial note / callout (distinct from the blue blockquote) */
+.post-note {
+  border-left: 4px solid var(--primary-color);
+  background-color: var(--background-color-1);
+  padding: 0.9rem 1.3rem;
+  margin: 0 0 2rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.post-note > .mdx-paragraph {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--text-primary);
+}
+
 /* Images */
 .mdx-image {
   max-width: 100%;

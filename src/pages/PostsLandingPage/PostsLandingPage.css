@@ -19,6 +19,22 @@
   color: var(--color-text-primary);
 }
 
+.posts-landing__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.posts-landing__intro {
+  max-width: 660px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-primary);
+  opacity: 0.85;
+  font-size: var(--font-size-medium);
+  line-height: 1.6;
+}
+
 /* Single-column feed of horizontal cards (square thumb left, text right). */
 .posts-landing__grid {
   display: flex;
