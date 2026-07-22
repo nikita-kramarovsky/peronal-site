@@ -9,18 +9,18 @@
   },
   "hero": {
     "title": "Hey, I'm Nikita Kramarovsky",
-    "subtitle": "An Engineering Leader building high-impact Web and Mobile products",
+    "subtitle": "Full-stack engineer who builds and leads. Over a decade shipping mobile apps used by millions, the systems behind them, and now AI.",
     "downloadResume": "Download Resume",
     "viewProjects": "View Projects"
   },
   "about": {
     "title": "About Me",
     "companiesTitle": "Companies I've Worked With",
-    "description": "I'm an engineering leader with 10+ years of experience building web, mobile, and data platforms, building & leading teams, architecting scalable systems, and building with AI agents."
+    "description": "I build web, mobile, and data platforms, and lead the teams that ship them. I've rebuilt a telecom app used by millions from the ground up, shipped some of the first NFC payments on mobile, and lately I build with and around AI. I tend to go a layer deeper than the job strictly needs."
   },
   "projects": {
     "title": "Projects",
-    "description": "A selection of the platforms and tools I've helped build. Architected for scale, designed for usability.",
+    "description": "A selection of the platforms and tools I've built, from apps used by millions to tools I made to scratch my own itch.",
     "stepbook": {
       "title": "Stepbook",
       "description": "A Storybook for typed LLM pipelines: edit one step and only the affected steps replay from cache, instead of re-running the whole pipeline to iterate on the last one. Structural run-diffs, stability and cost telemetry, a local-first CLI. MIT-licensed."
@@ -31,35 +31,35 @@
     },
     "spindl": {
       "title": "Spindl Platform",
-      "description": "Modular platform-as-a-service powering multiple products. Includes identity, data, media, messaging, and LMS services. Fully infrastructure-as-code with scalable, cloud-native design.",
+      "description": "A modular platform-as-a-service that powers multiple products, with identity, data, media, messaging, and LMS services. All infrastructure-as-code.",
       "client": "Red Thread Innovations"
     },
     "figma_exporter": {
       "title": "Figma Exporter", 
-      "description": "CLI tool that turns Figma components into full codebases. Generates React, React Native, and more with design token support. Speeds up UI implementation and enforces consistency. Integrates deeply with design systems and theming workflows."
+      "description": "A CLI that turns Figma components into real codebases, generating React and React Native with design tokens carried through. Turns design-to-code from hand translation into a build step."
     },
     "vivid_seats": {
       "title": "Capital One Entertainment",
-      "description": "Premium white-label ticketing app for Capital One users. Handled complex UX, partner requirements, and legal compliance. Optimized for high-volume traffic and partner branding. Delivered under tight timelines with enterprise polish."
+      "description": "A white-label ticketing app for Capital One cardholders, built for high-traffic on-sales and partner branding. Owned the UX, partner requirements, and compliance."
     },
     "myrogers": {
       "title": "MyRogers",
-      "description": "Rebuilt core Rogers mobile app from the ground up. Led performance tuning, design integration, and CI pipeline setup. App serves millions of users across Canada. Improved architecture, UX, and release velocity.",
+      "description": "Rebuilt the Rogers mobile app from the ground up as Android lead, and shipped it on time with low bug counts. Serves millions across Canada. Set up the CI pipeline and the shared foundation myFido was later built on.",
       "client": "Rogers"
     },
     "hearst_tv": {
       "title": "Hearst TV",
-      "description": "Developed 26 branded FireTV apps for local stations. Built custom video player, codec handling, and dynamic theming. Delivered scalable deployment strategy with reusable core.",
+      "description": "Shipped 26 branded FireTV apps for local stations from a single reusable core, with a custom video player, codec handling, and dynamic theming.",
       "client": "Hearst"
     },
     "tim_hortons": {
       "title": "Tim Hortons",
-      "description": "Native BB10 app for ordering, rewards, and NFC payments. Rare mobile payment support for the platform at the time. Handled custom UI and system-level integrations."
+      "description": "Built the native BlackBerry 10 app for ordering, rewards, and NFC payments, some of the first NFC mobile payments in Canada. Deep system-level integration."
     }
   },
   "skills": {
     "title": "Technical Skills",
-    "description": "From app development to infrastructure automation, I bring experience across frontend, mobile, backend, and cloud. I specialize in system design, team enablement, and delivering fast, scalable products across web and mobile.",
+    "description": "I've worked across the stack: frontend, mobile, backend, cloud, and the infrastructure automation underneath. Strongest at system design and getting things from prototype to production, and I like leveling up the people I work with.",
     "categories": {
       "ml/llm/agents": "ML / LLM / Agents",
       "frontend": "Frontend",
@@ -82,7 +82,7 @@
   },
   "footer": {
     "name": "Nikita Kramarovsky",
-    "description": "An Engineering Leader building high-impact Web and Mobile products",
+    "description": "Full-stack engineer who builds and leads.",
     "links": {
       "linkedin": "LinkedIn",
       "github": "GitHub", 
