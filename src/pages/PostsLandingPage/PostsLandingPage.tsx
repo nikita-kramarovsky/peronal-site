@@ -7,7 +7,7 @@ import './PostsLandingPage.css'
 
 
 export default function PostsLandingPage() {
-  const description = "Fifteen years building things, from games to AI. War stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way."
+  const description = "Thirteen years building things, from games to AI. War stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way."
   const canonical = absoluteUrl('/posts')
 
   return (
@@ -27,7 +27,7 @@ export default function PostsLandingPage() {
             Latest Writing
           </HeadingWithUnderline>
           <p className="posts-landing__intro">
-            {"Fifteen years building things, from games to AI. The war stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way."}
+            {"Thirteen years building things, from games to AI. The war stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way."}
           </p>
         </div>
 
