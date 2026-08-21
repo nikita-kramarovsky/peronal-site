@@ -40,7 +40,7 @@ export default function PostsLandingPage() {
               date={post.date}
               summary={post.description || "Exploring the latest trends in web development, my personal journey as a developer, and predictions for what's coming next in the tech world."}
               tags={post.tags}
-              readTime={8}
+              readTime={post.readTime}
               banner={post.banner || "/projects/placeholder.svg"}
             />
           ))}

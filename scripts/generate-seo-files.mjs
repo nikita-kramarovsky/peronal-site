@@ -15,14 +15,33 @@ const postsDir = join(root, 'src', 'posts')
 
 // --- Pull site constants from siteConfig.ts (kept in sync with the app) ---
 const siteConfig = readFileSync(join(root, 'src', 'siteConfig.ts'), 'utf8')
+// Accepts '...', "..." and `...`, so a constant can be a template literal.
 const readConst = (name) => {
-  const match = siteConfig.match(new RegExp(`${name}\\s*=\\s*['"]([^'"]+)['"]`))
+  const match = siteConfig.match(new RegExp(`${name}\\s*=\\s*(?:['"]([^'"]+)['"]|\`([^\`]+)\`)`))
   if (!match) throw new Error(`Could not read ${name} from siteConfig.ts`)
-  return match[1]
+  return match[1] ?? match[2]
 }
+
+// DEFAULT_DESCRIPTION is a template literal carrying ${careerYearsWord()}. Resolve it
+// from the same file rather than hardcoding a count here, so siteConfig.ts stays the
+// single source of truth and rss.xml / llms.txt never drift from the rendered site.
+const resolveCareerYearsWord = () => {
+  const startMatch = siteConfig.match(/CAREER_START_YEAR\s*=\s*(\d+)/)
+  const mapMatch = siteConfig.match(/NUMBER_WORDS[^{]*\{([\s\S]*?)\}/)
+  if (!startMatch || !mapMatch) throw new Error('Could not read career constants from siteConfig.ts')
+  const words = Object.fromEntries(
+    [...mapMatch[1].matchAll(/(\d+)\s*:\s*'([^']+)'/g)].map(([, n, w]) => [Number(n), w])
+  )
+  const years = new Date().getFullYear() - Number(startMatch[1])
+  return words[years] ?? String(years)
+}
+
 const SITE_URL = readConst('SITE_URL').replace(/\/$/, '')
 const SITE_NAME = readConst('SITE_NAME')
-const DEFAULT_DESCRIPTION = readConst('DEFAULT_DESCRIPTION')
+const DEFAULT_DESCRIPTION = readConst('DEFAULT_DESCRIPTION').replaceAll(
+  '${careerYearsWord()}',
+  resolveCareerYearsWord()
+)
 
 // --- Parse post frontmatter (title/date/description) from MDX sources ---
 const stripQuotes = (value) => value.trim().replace(/^['"]|['"]$/g, '')
