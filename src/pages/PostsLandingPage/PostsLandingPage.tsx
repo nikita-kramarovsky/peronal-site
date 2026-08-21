@@ -2,12 +2,12 @@ import { Head } from 'vite-react-ssg'
 import { HeadingWithUnderline } from '../../components/molecules/HeadingWithUnderline'
 import { PostCard } from '../../components/molecules/PostCard'
 import { sortedPosts } from '../../postUtils'
-import { SITE_NAME, absoluteUrl } from '../../siteConfig'
+import { SITE_NAME, absoluteUrl, careerYearsWord } from '../../siteConfig'
 import './PostsLandingPage.css'
 
 
 export default function PostsLandingPage() {
-  const description = "Thirteen years building things, from games to AI. War stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way."
+  const description = `${careerYearsWord(true)} years building things, from games to AI. War stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way.`
   const canonical = absoluteUrl('/posts')
 
   return (
@@ -27,7 +27,7 @@ export default function PostsLandingPage() {
             Latest Writing
           </HeadingWithUnderline>
           <p className="posts-landing__intro">
-            {"Thirteen years building things, from games to AI. The war stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way."}
+            {`${careerYearsWord(true)} years building things, from games to AI. The war stories behind the decisions, the methods I'd teach a junior, and the tools I built along the way.`}
           </p>
         </div>
 

@@ -8,6 +8,12 @@ banner: "/posts/querying-s3-directly-how-i-removed-rds-from-my-pipeline/banner.p
 
 ![Pipeline architecture diagram showing S3 Select replacing the RDS ingest layer](/posts/querying-s3-directly-how-i-removed-rds-from-my-pipeline/header.png)
 
+<aside className="post-note">
+
+I built this in April 2024. Three months later, on July 25 2024, AWS closed S3 Select to new customers. Existing accounts still work and AWS still maintains it, but if you don't have access already, you can't get it now. The architecture argument here doesn't depend on the tool, so I've left the story as it was and put what I'd reach for today at the end.
+
+</aside>
+
 ## The Pipeline That Took Days
 
 I took over a data pipeline from another dev shop, and on paper the job was simple: pull a few GBs of CSVs from S3, process them, push the results downstream.
@@ -84,17 +90,27 @@ The whole shape of the pipeline simplified from *get data → download → stage
 
 Fewer moving parts. Smaller surface area. A lot less that could quietly break at 2am, which, if you've ever been on call, you'll appreciate even more than the speed.
 
-## When S3 Select Is (and Isn't) the Answer
+## When to Query In Place (and When Not To)
 
 It's not a silver bullet, though, and the boundaries are worth knowing before you reach for it.
 
-It's the right tool when:
+It's the right call when:
 
 - Your data lives in S3 as CSV, JSON, or Parquet files
 - You need a subset of rows or columns, not the entire dataset
 - A database is in the pipeline mainly as query middleware, not for its relational features
 
-And it's the wrong tool when you need joins across multiple objects, when the pipeline writes data back, or when you genuinely need relational semantics: indexes, constraints, real relationships between tables. Force S3 Select into those jobs and you've only traded one bad fit for another.
+And it's the wrong call when you need joins across multiple objects, when the pipeline writes data back, or when you genuinely need relational semantics: indexes, constraints, real relationships between tables. Force it into those jobs and you've only traded one bad fit for another.
+
+## What I'd Reach For Today
+
+S3 Select is closed to new accounts now, so if you're starting this from scratch the mechanism is different even though the move is the same.
+
+Athena is what AWS points you to, and it isn't a drop-in swap. S3 Select filtered one object per call, which is why my rewrite kept the pipeline's file-by-file loop. Athena is serverless SQL over a whole prefix through a catalog, so you'd ask one query for the entire date range instead of looping. That's a better fit than what I built. The loop was a constraint of the tool, not something the job needed.
+
+DuckDB is the other answer, and it needs no AWS service at all: point it at the CSV or Parquet in your bucket, run SQL, done. For a pipeline this size it's often the shortest path.
+
+Either way, the RDS layer still doesn't come back.
 
 The question worth carrying into any pipeline is this: *what work is the database actually doing?* Not in theory: what is it earning its keep doing right now?
 

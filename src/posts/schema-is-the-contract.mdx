@@ -33,7 +33,7 @@ const Invoice = z.object({
 
 const prompt = template.replace("{schema_description}", describeSchema(Invoice));
 const raw = await model.complete(prompt);
-const result = Invoice.safeParse(JSON.parse(raw));
+const result = Invoice.safeParse(extractJson(raw));
 ```
 
 `describeSchema` is mine, and it deliberately doesn't emit JSON Schema. It walks the Zod object, prints one line per field with the `.describe()` text as an inline comment, and expands nested objects and arrays in place:
@@ -50,44 +50,77 @@ const result = Invoice.safeParse(JSON.parse(raw));
 - total: number [REQUIRED] // grand total, numeric only
 ```
 
-That is the entire contract the model sees, guidance included. The usual move is to hand it JSON Schema instead, which for the same object is this:
+That is the entire contract the model sees, guidance included. The usual move is to hand it JSON Schema instead. Here is what `zod-to-json-schema` actually emits for the same object, untouched:
 
 ```json
 {
   "type": "object",
   "properties": {
-    "number": { "type": "string", "description": "invoice number exactly as printed" },
-    "issued": { "type": "string", "description": "issue date, as written" },
-    "currency": { "type": "string", "description": "ISO 4217 code, e.g. USD" },
+    "number": {
+      "type": "string",
+      "description": "invoice number exactly as printed"
+    },
+    "issued": {
+      "type": "string",
+      "description": "issue date, as written"
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 code, e.g. USD"
+    },
     "lineItems": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "description": { "type": "string", "description": "the line item text as written" },
-          "quantity": { "type": "number", "description": "units, as an integer" },
-          "unitPrice": { "type": "number", "description": "price per unit, numeric only, no symbol" }
+          "description": {
+            "type": "string",
+            "description": "the line item text as written"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "units, as an integer"
+          },
+          "unitPrice": {
+            "type": "number",
+            "description": "price per unit, numeric only, no symbol"
+          }
         },
-        "required": ["description", "quantity", "unitPrice"],
+        "required": [
+          "description",
+          "quantity",
+          "unitPrice"
+        ],
         "additionalProperties": false
       },
       "description": "one entry per line on the invoice"
     },
-    "total": { "type": "number", "description": "grand total, numeric only" }
+    "total": {
+      "type": "number",
+      "description": "grand total, numeric only"
+    }
   },
-  "required": ["number", "issued", "currency", "lineItems", "total"],
+  "required": [
+    "number",
+    "issued",
+    "currency",
+    "lineItems",
+    "total"
+  ],
   "additionalProperties": false,
   "$schema": "http://json-schema.org/draft-07/schema#"
 }
 ```
 
-Same information. A tool like `zod-to-json-schema` renders it at roughly two and a half times the characters and six times the lines of the pseudocode, most of the extra being braces, quotes, and a `required` array the model has to cross-reference against the properties. The version I ship is the short one.
+Same information. Fifty-seven lines and 1,330 characters, against nine lines and 504 for the version above it. Most of the extra is braces, quotes, and a `required` array the model has to cross-reference against the properties. The version I ship is the short one.
 
 One definition drives the instruction and the check. They can't drift apart, because they're the same object. When `safeParse` fails, I have the answer at the boundary, before the bad record reaches anything that would trust it.
 
 ## Fix It in Code First, Reprompt Last
 
 Validation catching a bad object is only half the value. The other half is what you do with the failure, and reaching straight for a reroll is usually the wrong first move.
+
+The first repair happens before Zod ever sees the object. `extractJson` strips the markdown fences and pulls the object out of whatever prose the model wrapped around it, because a fenced block with a sentence of preamble is the most common malformed shape there is, and it is pure text handling. Only what survives that reaches `safeParse`.
 
 Weaker models get the shape wrong more often. A small open model will confidently return `"1,299.00"` where the schema wants a number, or an ISO string where you asked for a bare year. Mistral Small does this to me regularly. The model understood the task and simply typed the field wrong.
 
@@ -116,8 +149,10 @@ The model returns `l1`, `l2`, and the fields for each. The point is a less fault
 
 Two things follow directly from treating the schema as the contract.
 
-The first is portability. When the contract lives in the schema, not in prose you tuned for one model's quirks, most of the prompt travels. It's most of what let me move an extraction task from 4o-mini to Mistral Small to Qwen3 4B. A weaker model sometimes needs the prompt tightened, or a different strategy, to hold accuracy, but the shape I get back never moves, because the schema is the part that doesn't change. The swap is a tuning job, not a rewrite, and that is what makes comparing models cheap enough to actually do.
+The first is portability. When the contract lives in the schema, not in prose you tuned for one model's quirks, most of the prompt travels. It's most of what let me [move an extraction task from 4o-mini to Mistral Small to Qwen3 4B](/posts/llm-extraction-go-big-or-small). A weaker model sometimes needs the prompt tightened, or a different strategy, to hold accuracy, but the shape I get back never moves, because the schema is the part that doesn't change. The swap is a tuning job, not a rewrite, and that is what makes comparing models cheap enough to actually do.
 
 The second is already on screen, up in that first output. Those `//` comments are the `.describe()` text, and they ride into the prompt right beside each field. I'm not keeping a schema in one place and a wall of prose about how to fill it in another. The note on `unitPrice`, "numeric only, no symbol," is the reason it comes back a number and not `"$4.00"`. The schema is the output contract and the field-by-field instructions at once.
+
+This is the fourth of four posts that sit together: [whether the field needs a model at all](/posts/determinism-first-ai), [which model to reach for](/posts/llm-extraction-go-big-or-small), [how to feed it](/posts/llm-speed-cost-accuracy), and this one, what to demand back.
 
 None of this makes a model deterministic. It stays the part of the pipeline that can surprise you. What the schema does is put a hard edge around the surprise: the output is either the shape you specified or it's a caught error you can repair, and either way nothing downstream ever has to trust that the model behaved.

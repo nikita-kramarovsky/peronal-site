@@ -10,7 +10,7 @@ banner: "/posts/debugging-web-the-right-way/banner.png"
 
 A checkout bug landed on my desk that came down to exactly one cent.
 
-Customers could pay with loyalty points — drag a slider to decide how many points to put toward an order, watch the total come down. Across most of the slider's range it was fine. At one specific position it wasn't: the points said the order was fully covered, and checkout still charged a cent.
+Customers could pay with loyalty points. Drag a slider to decide how many points to put toward an order, watch the total come down. Across most of the slider's range it was fine. At one specific position it wasn't: the points said the order was fully covered, and checkout still charged a cent.
 
 The wrong number was right there on the screen, on the slider, so every instinct said go fix the slider. That instinct is the trap. The slider was rendering exactly what it was handed. The bug was a rounding step further down, where points got converted to a dollar amount and rounded in one place and not the other. At that one increment, the discount the UI showed and the amount the server charged disagreed by a cent. I could have spent a day inside that component and never once touched the cause.
 
@@ -34,7 +34,7 @@ Once it reproduces, I resist the urge to open the code. First I look at what the
 
 1. **Network.** What actually went over the wire? Status codes, the real request payload, the real response body. Half of "frontend bugs" are the backend returning something the frontend never expected.
 2. **Console.** Errors, warnings, the stack trace nobody read. The stack is a map to the scene. Start at the top.
-3. **The DOM.** Inspect the element that's wrong and read the tree around it for location cues — which component owns it, what state it's bound to, what's conditionally rendering.
+3. **The DOM.** Inspect the element that's wrong and read the tree around it for location cues: which component owns it, what state it's bound to, what's conditionally rendering.
 
 When that isn't enough, I add logs at the boundaries or set a breakpoint in Chrome and step through. But logs and breakpoints come *after* the free evidence, not instead of it. The evidence is already on screen. Read it before you add your own.
 
@@ -57,23 +57,23 @@ This is also exactly the trap I keep watching AI agents fall into: they fixate o
 
 If there are tests around the suspect area, I use them as a probe.
 
-Feed the failing input — and inputs *near* it — straight into the unit under suspicion. A test that passes on the value you expected and fails on the value from production tells you two things at once: the bug is real, and it's *here*, at this boundary. It turns "I think it's around here" into "it's this function, on this input."
+Feed the failing input (and inputs *near* it) straight into the unit under suspicion. A test that passes on the value you expected and fails on the value from production tells you two things at once: the bug is real, and it's *here*, at this boundary. It turns "I think it's around here" into "it's this function, on this input."
 
 This is where clean layer boundaries pay off. If each layer has a defined shape going in and out, you can pin the failure to one layer by feeding it the bad input in isolation, no full app required.
 
-## Have a Hypothesis — Then Try to Kill It
+## Have a Hypothesis, Then Try to Kill It
 
 Once the evidence points somewhere, I write down what I think is happening. One sentence: *"The UI rounds the points-to-dollars conversion one way and the server rounds it another, so at that one slider step they split by a cent."*
 
 Then I try to **prove myself wrong.**
 
-Guessing looks for confirmation — you suspect a thing, you find one detail that fits, you declare victory, you're often wrong. The discipline is to actively attack your own hypothesis. If I'm right, then running that one value through each rounding path should produce two different cents, and every other value should produce the same. So I run the conversion both ways across the whole slider range. If the two numbers *agree* at the failing step, the rounding theory is dead and I've saved myself an afternoon of "fixing" the wrong thing.
+Guessing looks for confirmation: you suspect a thing, you find one detail that fits, you declare victory, you're often wrong. The discipline is to actively attack your own hypothesis. If I'm right, then running that one value through each rounding path should produce two different cents, and every other value should produce the same. So I run the conversion both ways across the whole slider range. If the two numbers *agree* at the failing step, the rounding theory is dead and I've saved myself an afternoon of "fixing" the wrong thing.
 
 A hypothesis you only tried to confirm isn't a diagnosis. It's just a guess that happened to agree with you.
 
 ## Draw the Thing
 
-When a bug spans more than two or three moving pieces, I stop trying to hold it in my head and I draw it. A quick map, sometimes an actual sketch on paper — the components, the requests, the services, the data, and the arrows between them.
+When a bug spans more than two or three moving pieces, I stop trying to hold it in my head and I draw it. A quick map, sometimes an actual sketch on paper: the components, the requests, the services, the data, and the arrows between them.
 
 The picture isn't the point. Drawing forces you to admit what you actually know versus what you're assuming. The gap in the diagram (the arrow you can't confidently draw) is usually where the bug lives. Every time I've been truly stuck, it's been because I was carrying a wrong mental model, and I only caught it once I had to put the model on paper and it didn't hold together.
 

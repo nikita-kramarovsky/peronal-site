@@ -49,7 +49,7 @@ The line item description. The note in the memo field. The paragraph of context 
 
 That's the whole test. Was a format imposed on this field, or not? If yes, parse it. If no, and only then, model it.
 
-When I do reach for the model on that slice, the output still gets pinned down. I encode a [Zod](https://zod.dev/) schema into the prompt so the model knows the exact shape it owes me, then validate the response against that same schema on the way out. A model that returns malformed or off-schema output fails a real check instead of quietly poisoning the next step. The non-deterministic part stays boxed.
+When I do reach for the model on that slice, the output still gets pinned down. I encode a [Zod](https://zod.dev/) schema into the prompt so the model knows the exact shape it owes me, then [validate the response against that same schema](/posts/schema-is-the-contract) on the way out. A model that returns malformed or off-schema output fails a real check instead of quietly poisoning the next step. The non-deterministic part stays boxed.
 
 ## The Hybrid: Pre-Parse to Shrink the Model's Job
 
@@ -67,6 +67,6 @@ Is it structured (a format was imposed on it) or unstructured (a human wrote it 
 
 This is really the same discipline I use everywhere else: ask what work the model is actually doing, and give everything else to code. Most of the time, on most of the fields, the honest answer is: nothing a pattern couldn't. [Treating the model as one untrusted step in a deterministic pipeline](https://stackoverflow.blog/2025/06/30/reliability-for-unreliable-llms/), rather than the engine of the whole thing, is what keeps the system testable.
 
-If you do decide the field earns a model, two questions come next, and I've left them to companion pieces: which model to reach for, and how to feed it once you've picked one. This post is only about the first fork, whether to reach for one at all.
+If you do decide the field earns a model, two questions come next, and I've left them to companion pieces: [which model to reach for](/posts/llm-extraction-go-big-or-small), and [how to feed it once you've picked one](/posts/llm-speed-cost-accuracy). This post is only about the first fork, whether to reach for one at all.
 
 The skill worth building is drawing the smallest non-deterministic surface that still solves the problem, and then defending that boundary. The best extraction pipeline I've built is mostly boring code with a model doing one narrow, well-fenced thing in the middle. That's not a limitation I'm working around. It's the goal.

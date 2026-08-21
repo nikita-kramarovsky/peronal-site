@@ -18,5 +18,3 @@ export const clientLogos = {
   'timhortons': '/logos/tims.svg',
   'shell': '/logos/shell.svg',
 };
-
-export const aboutMeText = `Principal Engineer with 10+ years of experience leading high-performing teams and delivering scalable solutions across mobile and web platforms. Passionate about technical excellence, team growth, and leveraging cutting-edge technologies to drive innovation.`;

@@ -21,7 +21,7 @@ Most of the reasoning we ask big models to do is open-ended. Write the thing, pl
 
 Extraction is bounded on both ends. You know the schema before you start: these six fields, these types, these enums. The model is filling in a shape it was handed. The hard part is reading a specific value out of noisy prose and putting it in the right slot without inventing one that was never there.
 
-I enforce that shape with a Zod schema encoded into the prompt and validated on the way out, so a malformed answer fails a check instead of slipping downstream. How to do that well is a topic on its own, and it is a companion piece to this one. What matters for model choice here is the consequence: once the task is bounded this tightly, a small model has far less room to be worse, which is what makes walking down the ladder worth trying.
+I enforce that shape with a Zod schema encoded into the prompt and validated on the way out, so a malformed answer fails a check instead of slipping downstream. How to do that well is [a topic on its own](/posts/schema-is-the-contract), and it is a companion piece to this one. What matters for model choice here is the consequence: once the task is bounded this tightly, a small model has far less room to be worse, which is what makes walking down the ladder worth trying.
 
 ## The Descent
 
@@ -43,7 +43,7 @@ Every one of those comparisons only meant something because the inputs never mov
 
 That is how I could see that Qwen3 was dropping details specifically on the dense records, and watch those details return once I chunked, instead of guessing from a handful of examples I happened to eyeball. Reproducibility is the difference between "the small model seems fine" and knowing exactly where it broke and exactly what fixed it.
 
-If you would rather see the harness than take my word for it, I put a runnable version up as a [Stepbook example](https://github.com/nikita-kramarovsky/stepbook/tree/main/examples/model-compare). It pulls fields out of a handful of generic invoice records, and you swap the model with a single environment variable and re-run only the extract step, so every comparison lands on the same cached inputs. Point it at 4o-mini, at Mistral Small, or at a small model you host yourself, and read the cost and the fields off each run.
+If you would rather see the harness than take my word for it, I put a runnable version up as a [Stepbook example](https://github.com/nikita-kramarovsky/stepbook/tree/main/examples/model-compare). It pulls fields out of a handful of generic invoice records, and you swap the model with a one-line config change and re-run only the extract step, so every comparison lands on the same cached inputs. Point it at 4o-mini, at Mistral Small, or at a small model you host yourself, and read the cost and the fields off each run.
 
 Here is what one record looks like through the harness. The same messy receipt, handed to a hosted 4o-mini and to a local Qwen3 4B on the identical input:
 
@@ -99,6 +99,6 @@ I'm not going to quote you a dollar figure or an accuracy number. Both depend en
 
 Model choice at volume runs the opposite direction from model choice on a one-off. For a handful of documents, reach for your workhorse and never think about it again. But once the volume is high enough that the bill is a real number, the interesting question is how far down you can push. A small model on focused input can match a much larger one reading the whole document at once, and it wins on cost by a margin that actually decides whether the project ships.
 
-Two threads run straight out of this one. The detail-loss I hit with Qwen3, and the chunking that fixed it, is its own subject: how you feed a model to trade speed, cost, and accuracy on purpose. And underneath all of it sits a question I mostly skipped here, whether a given field needs a model at all or whether a parser would do. Both are companion pieces to this one.
+Two threads run straight out of this one. The detail-loss I hit with Qwen3, and the chunking that fixed it, is its own subject: [how you feed a model](/posts/llm-speed-cost-accuracy) to trade speed, cost, and accuracy on purpose. And underneath all of it sits a question I mostly skipped here, [whether a given field needs a model at all](/posts/determinism-first-ai) or whether a parser would do. Both are companion pieces to this one.
 
 The habit worth breaking is treating the biggest model as the safe default and stopping there. On a few hundred thousand records, safe is expensive, and the smallest model that still gets it right is usually smaller than you would guess. You only find that floor by measuring.
