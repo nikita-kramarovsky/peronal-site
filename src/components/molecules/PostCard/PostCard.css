@@ -80,8 +80,17 @@
 }
 
 @media (max-width: 640px) {
+  /* Stack on narrow screens: a 120px-wide side thumbnail leaves too little
+     room for the text column, so the banner moves above the content. */
+  .post-card {
+    flex-direction: column;
+  }
+
+  /* Banner art is square; a 3:2 box keeps it close to that without eating a
+     full screen of height per card. */
   .post-card__banner {
-    width: 120px;
+    width: 100%;
+    aspect-ratio: 3 / 2;
   }
 
   .post-card__content {

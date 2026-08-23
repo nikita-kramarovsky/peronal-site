@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# tixaur — board DB and artifacts are local; flows are versioned procedure
+.tixaur/*
+!.tixaur/flows/
+.tixaur-runs/
+
+# work-in-progress post drafts (local only)
+drafts/
