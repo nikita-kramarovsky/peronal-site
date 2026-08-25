@@ -12,7 +12,7 @@ I asked an agent to help me plan this post. It read one file out of thirteen, th
 
 I didn't answer the questions. I asked whether it had read my previous posts or my drafts, and told it that this was one of the weaknesses, live. It went and read them, and then answered its own questions out of my own writing, better than I would have.
 
-That exchange is the whole post. A capable worker operating confidently on context it never bothered to gather, corrected in one line by someone who knew the material was there and refused to do the work on its behalf.
+That exchange is the whole post. The agent moved confidently on context it never bothered to gather. I corrected it in one line, by pointing at the material rather than going and getting it myself.
 
 I have been on both sides of that exchange.
 
@@ -24,7 +24,7 @@ It runs roughly like this. I have been turned into a code reviewer and a QA test
 
 I believe all of it. Every one of those is a true description of what their week now looks like. The experience is not what I want to argue with. The diagnosis is.
 
-## That Is What Being A Lead Feels Like
+## That Is What Being a Lead Feels Like
 
 Read that list again with the machine taken out of it.
 
@@ -34,13 +34,17 @@ That is a first-time lead, about six months in, describing their team. I have sa
 
 The complaints are real. They are just not complaints about AI.
 
-An agent is not a junior, and where the two come apart matters as much as where they line up. I come back to that later, because it changes what these habits are for.
+An agent is not a junior. That difference matters, and I come back to it.
 
 ## The Part Where They Are Right
 
 I want to be careful here, because there is a version of this argument that is smug and useless, and it goes "skill issue" and walks off. The people writing these posts are smart, and some of them are probably better engineers than me.
 
-Leading is genuinely a different job. It is not the job those people signed up for, and it is not strictly better than the one it replaced. Plenty of excellent engineers take the promotion, discover they hate it, and go back to building, and that is a legitimate choice made by people who know themselves. What is not legitimate is what happened to the developers writing these posts: nobody offered them the promotion. The tooling arrived, the job quietly changed shape underneath them, and they were expected to be good at the new one immediately, with no training and no say. That is a real grievance. It is just pointed at the tool instead of at the people who restructured the work. I can't fix how the job was handed to you. What follows is the part that is in your hands.
+Leading is genuinely a different job. It is not the job those people signed up for, and it is not strictly better than the one it replaced. Plenty of excellent engineers take the promotion, discover they hate it, and go back to building, and that is a legitimate choice made by people who know themselves.
+
+What is not legitimate is what happened to the developers writing these posts: nobody offered them the promotion. The tooling arrived, the job quietly changed shape underneath them, and they were expected to be good at the new one immediately, with no training and no say. That is a real grievance. It is just pointed at the tool instead of at the people who restructured the work.
+
+I can't fix how the job was handed to you. What follows is the part that is in your hands.
 
 The other arguments in those posts, about training data and about what the data centers cost, are separate and legitimate, and they deserve their own hearing. This post is not about them.
 
@@ -77,33 +81,43 @@ The feedback arrives three days later, when someone has built half of it in a di
 So I stop and I ask someone to say it back to me, on the spot. Not a summary of the slides. Walk me through what you are going to build tomorrow morning. The gap between what I said and what comes back is the entire value of the meeting, and it shows up in about forty seconds instead of three days. The same thing happens with tickets: whatever we agreed in planning has evaporated by the time someone opens the editor, unless they had to reproduce it in their own words while I was still in the room.
 
 The agent fails this identically, and worse, because the forgetting compounds. A constraint you set ten messages ago goes quiet, then comes back misremembered, and everything downstream of it inherits the wrong premise while the confidence stays pinned at a hundred percent the entire way down.
+
 The fix is the same fix. Get the plan before the code. Make it restate the constraints and the boundaries in its own words before it touches a file, and read that restatement as the real signal, because where the restatement drifts is where the work was about to drift. Then re-establish the boundary the moment you see it slipping, because it will slip, and it will not tell you.
 
 The other half of this habit is the size of what you hand over. A lead who drops a vague twelve-part ticket on a junior and gets vague work back did that to themselves. I found the same line measuring extraction pipelines: [asking for twelve fields in one call is worse than asking for three fields four times](/posts/llm-speed-cost-accuracy), because accuracy falls off as the thing you are asking for gets more crowded. That is not an LLM quirk. That is what happens to anyone holding too many instructions at once.
 
-## Notes And Walls
+## Notes and Walls
 
 *I can't possibly review that much code.*
 
-You can't. Neither can any lead, and none of them are reading every line their team ships. The volume is real, and the answer to it is not to read faster.
+You can't. Neither can any lead, and none of them are reading every line their team ships. You cannot read your way out of the volume.
 
 There are two kinds of instruction, and mixing them up is what makes review feel like theater. There is the note and there is the wall. What I say in standup is a note. What CI does when you push is a wall. Notes are advice offered to something that gets to decide whether to follow them. Walls fail when violated, and nobody gets a vote.
 
 Your `CLAUDE.md` is a note. It is worth writing and I would not work without one, but it is prose handed to the thing that forgets prose, which means the line in it that says never do X will drift the same way the constraint you typed five messages ago drifted. Writing it down does not make the rule enforceable. It makes it more likely to be remembered.
 
-What actually binds is smaller and more boring. A hook that blocks the tool call. A test that goes red. A type that will not compile. A schema that rejects a malformed object before it poisons the next step. Those are walls. Building one costs more than writing a sentence in a file, and it is the only version that holds when the model forgets.
+What actually binds is smaller and more boring:
+
+- A hook that blocks the tool call.
+- A test that goes red.
+- A type that will not compile.
+- A schema that rejects a malformed object before it poisons the next step.
+
+Those are walls. Building one costs more than writing a sentence in a file, and it is the only version that holds when the model forgets.
 
 The conventions I got tired of repeating are the ones that became lint rules. The agent would follow a written rule for a while, then quietly stop, and I would catch it in review and say it again. Once the rule is in the linter, the run fails and neither of us has to remember it. Every hour you spend converting a convention from prose into something that fails loudly is an hour that buys back review time forever.
 
 Then spend what review you do have where it pays. Not line by line, top to bottom, but at the boundaries: what crosses between layers, what the shape of the data is on either side, what happens on the unhappy path.
 
-## One Voice In The Codebase
+## One Voice in the Codebase
 
 *None of this is mine. I don't know my own codebase anymore.*
 
-This is the complaint I think is most badly misdiagnosed, and the one I have the most sympathy for, because feeling lost in code you are responsible for is genuinely awful.
+This is the complaint I think is most badly misdiagnosed, and the one I have the most sympathy for, because feeling lost in code you are responsible for is awful.
 
-But a lead has never written most of the code they own. I usually have more than one project running at a time, which means that while I am deep in one codebase with my hands on it every day, there is another one I am responsible for and have barely touched in weeks. I can still open any file in that second one and find my way. Not because I memorized it. Because it reads as though one developer wrote all of it, when in reality several people did. Same naming, same layering, same file structure, same error handling, same shape of test. You open something you have never seen before and you already know where things are, because it looks like everything else.
+But a lead has never written most of the code they own. I usually have more than one project running at a time, which means that while I am deep in one codebase with my hands on it every day, there is another one I am responsible for and have barely touched in weeks. I can still open any file in that second one and find my way. Not because I memorized it. Because it reads as though one developer wrote all of it, when in reality several people did. Same naming, same layering, same file structure, same error handling, same shape of test.
+
+You open something you have never seen before and you already know where things are, because it looks like everything else.
 
 That is what a style guide is for, and it has nothing to do with AI. It was always about consistency, onboarding, and not relitigating the same five arguments every quarter. What changed is the volume. A team of six generating inconsistent code produces a mess you can absorb. The same inconsistency at agent throughput produces a codebase nobody can navigate, including the agent. An agent works by monkey see, monkey do: it reads the code around the thing it is about to write and imitates whatever pattern it lands on. In a consistent codebase that is a feature, and it picks up your conventions for free. In an inconsistent one it finds whichever local dialect happens to be nearest and spreads it further.
 
@@ -119,13 +133,17 @@ A junior grows. You spend six months explaining your boundaries and your convent
 
 An agent does not do that. It starts every session at zero, keeps nothing between them, and it is never going to become a senior. There is no month where it finally learns your codebase and you get the time back.
 
-So these are not onboarding habits. They are the job now, permanently, and that changes what they are worth. Every convention you turn from prose into a wall, every restatement you ask for before work starts, every question you learn to ask without the answer already inside it, keeps paying on the next session and the one after that, because nothing here ever outgrows the need for it.
+So these are not onboarding habits. They are the job now, permanently, and that changes what they are worth. Every convention you turn from prose into a wall, every restatement you ask for before work starts, and the questions you learn to ask without the answer already inside them, all keep paying on the next session and the one after that, because nothing here ever outgrows the need for it.
 
 Which brings me to the complaint I have not answered yet, and it is the one underneath all the others. I stopped doing the hard work, so I stopped learning, and I am getting worse.
 
-Half of that I read differently, and half of it is a real risk you have to manage on purpose.
+Half of that I read differently, and half of it is a risk you have to manage on purpose.
 
-The learning is the part I read differently. Writing the code is the mechanics, and the mechanics were never the part that made you understand the system. A novelist's work is deciding what to say. Putting the words down is how it gets out of their head. Code is the same. When someone says add a caching layer, the engineering is whether it should be cached at all, how stale the answer can get, and who owns invalidation. Handing that over does not excuse you from understanding anything. You still have to know what should be built, whether what came back is right, and why the thing it proposed on the third attempt was wrong. That is the same material it always was. What is new sits on top of it: working out what you actually want, precisely enough that something else can build it, which is a genuinely deep skill you did not have to learn five years ago.
+The learning is the part I read differently. Writing the code is the mechanics, and the mechanics were never the part that made you understand the system. A novelist's work is deciding what to say. Putting the words down is how it gets out of their head. Code is the same.
+
+When someone says add a caching layer, the engineering is whether it should be cached at all, how stale the answer can get, and who owns invalidation. Handing that over does not excuse you from understanding anything. You still have to know what should be built, whether what came back is right, and why the thing it proposed on the third attempt was wrong. That is the same material it always was.
+
+What is new sits on top of it: working out what you actually want, precisely enough that something else can build it, which is a deep skill you did not have to learn five years ago.
 
 The other half is real. Write none of it yourself for long enough and you will get slower at writing it. So keep some of the work. Sometimes you write code to find something out: you build the throwaway version because you do not know yet whether the architecture holds, and that only teaches you anything if you build it. If you already know what it says and you are just getting it down, it can go to the agent.
 
@@ -135,11 +153,11 @@ I wrote a post in 2015 called [Keeping Up with Technology](/posts/keeping-up-wit
 
 I have also [written about the walls](/posts/the-thread-that-didnt-break) in my own career, the moments where the way I had always worked stopped being enough. There have been three. The move has been the same every time: lean in, get your hands dirty, be worse than you are used to being for a few months, and come out the other side ahead. This one is the third wall, and it is happening right now, to all of us.
 
-You did not get worse at your job. You got handed a different one, without being asked, and without anyone teaching you how to do it. The new job is called leading, it is genuinely hard, and almost everyone who is good at it was bad at it first. The tool is not too agreeable, you are anchoring it with the question. Review stops being theater when you read boundaries instead of lines. And the code only feels unfamiliar because nobody made it speak with one voice.
+You did not get worse at your job. You got handed a different one, without being asked, and without anyone teaching you how to do it. The new job is called leading, it is hard, and almost everyone who is good at it was bad at it first. The tool is not too agreeable, you are anchoring it with the question. Review stops being theater when you read boundaries instead of lines. And the code only feels unfamiliar because nobody made it speak with one voice.
 
 So if you still want to be the one writing the code, write it. Nothing here took that away, and every good lead I have worked with kept their hands in the work. They were just deliberate about which parts they kept.
 
-There is really only one strategy for sitting a wave like this one out, and it involves turning into a goat and living out your days in Nepal.
+There is only one strategy for sitting a wave like this one out, and it involves turning into a goat and living out your days in Nepal.
 
 ![Prince George in Blackadder the Third: "I am therefore leaving immediately for Nepal, where I intend to live as a goat."](/posts/you-got-promoted/blackadder-goat.png)
 
